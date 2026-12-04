@@ -38,14 +38,15 @@ test("five service and about pages offer one quiet optional consultation text li
   assert.match(read("group-therapy.html"), /contact\.html\?service=teen-group#inquiry-form/);
 });
 
-test("fees introduction describes clinician/plan eligibility without changing the accepted network list", () => {
+test("fees introduction describes clinician/plan eligibility and lists the confirmed networks", () => {
   const fees = read("fees-insurance.html");
   assert.match(fees, /Insurance participation varies by clinician and plan\./);
   assert.match(fees, /out-of-pocket cost may depend on your plan’s deductible, copay, coinsurance, and covered services\./);
   assert.match(fees, /href="#payment-options">Review Accepted Insurance<\/a>/);
   assert.doesNotMatch(fees, /<span class="sb-utility-strip__item">Aetna \+ BCBSIL<\/span>/);
-  for(const name of ["Aetna", "Blue Cross Blue Shield of Illinois", "Medicaid FFS", "Guidehealth Behavioral Health Network - Advocate Medical Group West"]) {
-    assert.ok(fees.includes(name), name);
+  for(const name of ["Aetna", "Blue Cross Blue Shield of Illinois", "Blue Choice", "Blue High Performance", "Medicare Advantage", "PPO", "UnitedHealthcare", "Optum", "Illinois Medicaid FFS", "Guidehealth Behavioral Health Network - Advocate Medical Group West (Site 099)"]) {
+    const active = fees.slice(fees.indexOf("<h3>Currently accepted insurance</h3>"), fees.indexOf("<h3>Private pay and out-of-network benefits</h3>"));
+    assert.ok(active.includes(name), name);
   }
   assert.match(fees, /Not currently active or billable as in-network/);
   assert.match(fees, /\$275/);
@@ -60,4 +61,14 @@ test("consultation and appointment systems retain the original safe workflow", (
   assert.match(contact, /<h1 id="contact-page-title">Request a free consultation<\/h1>/);
   assert.match(read("consultation-request.js"), /receipt\.submitted!==true/);
   assert.match(read("api/consultation-request.mjs"), /https:\/\/api\.resend\.com\/emails/);
+});
+
+
+test("BCBS coverage details include Medicare Advantage consistently", () => {
+  const page = read("bcbs-therapy-illinois.html");
+  for (const line of page.split("\n").filter(line => /Blue High Performance/.test(line))) {
+    assert.match(line, /Medicare Advantage/);
+  }
+  assert.match(page, /Medicare Advantage/);
+  assert.doesNotMatch(page, /BCBS(?:IL| Illinois) commercial plans/i);
 });

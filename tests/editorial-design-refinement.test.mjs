@@ -12,7 +12,7 @@ test("homepage restores the original composition with a concise appointment-firs
     assert.match(html,/href="team\.html">Meet Our Clinicians<\/a>/);
     assert.match(html,/home-hero-room/);
     assert.match(html,/class="home-hero-facts"/);
-    assert.match(html,/Aetna &amp; BCBSIL — Plan and Clinician Eligibility Varies/);
+    assert.match(html,/Aetna, BCBSIL, UHC, Optum, Medicaid FFS &amp; Guidehealth — Eligibility Varies/);
     assert.match(html,/class="home-services-grid"/);
     assert.equal((html.match(/class="home-service-card"/g)||[]).length,6);
     assert.match(html,/href="adult-therapy\.html"/);
