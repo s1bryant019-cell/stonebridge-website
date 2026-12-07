@@ -24,7 +24,7 @@ test('both homepage sources and team render clinician-specific status with profi
   for (const path of ['home-current.html','index.html','team.html']) {
     const html = read(path);
     assert.ok(html.includes('data-clinician="bryant" data-availability="caseload-full">' + full));
-    assert.ok(html.includes('data-clinician="wilson" data-availability="accepting-new-clients">Accepting New Clients — confirm availability'));
+    assert.ok(html.includes('data-clinician="wilson" data-availability="accepting-new-clients">Accepting New Clients'));
     assert.match(html, /href="team-founder.html">Meet Dr. Bryant/);
     assert.ok(html.includes('href="team-jasmine-wilson.html"'));
     assert.ok(html.includes(booking));
@@ -58,4 +58,13 @@ test('stale or fabricated clinician preference is rejected before email delivery
     assert.equal(response.status,422);
     assert.deepEqual(await response.json(),{submitted:false});
   }
+});
+
+
+test('Jasmine accepts new clients without unconfirmed scheduling hours', () => {
+  const html = read('team-jasmine-wilson.html');
+  assert.equal(html.split('data-clinician="wilson" data-availability="accepting-new-clients">Accepting New Clients').length - 1, 2);
+  assert.match(html, /Friday and Saturday are planned practice days/);
+  assert.doesNotMatch(html, /<strong>(?:Tue|Tuesday|Fri|Friday|Sat|Saturday)<\/strong><span>\d/);
+  assert.ok(html.includes(booking));
 });
