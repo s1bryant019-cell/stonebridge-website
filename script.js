@@ -83,10 +83,11 @@
       return;
     }
     var group = page === 'group-therapy.html';
+    var founder = page === 'team-founder.html';
     header.querySelectorAll('.header-cta a, .home-header-cta a').forEach(function (link) {
-      link.textContent = group ? 'Request a Group Consultation' : 'Request an Appointment';
-      link.href = group ? 'contact.html?service=teen-group#inquiry-form' : 'https://www.therapyportal.com/p/stonebridge60634/appointments/availability/';
-      if (!group) link.setAttribute('rel', 'noreferrer');
+      link.textContent = founder ? 'Explore Care at Stonebridge' : group ? 'Request a Group Consultation' : 'Request an Appointment';
+      link.href = founder ? 'team.html#clinicians' : group ? 'contact.html?service=teen-group#inquiry-form' : 'https://www.therapyportal.com/p/stonebridge60634/appointments/availability/';
+      if (!group && !founder) link.setAttribute('rel', 'noreferrer');
       else link.removeAttribute('rel');
       link.removeAttribute('data-new-client-link');
       link.removeAttribute('data-conversion-event');
@@ -421,7 +422,7 @@
   function syncMobileConsultationCTAVisibility(cta) {
     if (!cta) return;
 
-    var appointmentUrl = 'https://www.therapyportal.com/p/stonebridge60634/appointments/availability/';
+    var appointmentUrl = cta.href;
     var mobile = window.matchMedia('(max-width: 760px)');
     var reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
     var main = document.querySelector('main');
@@ -585,9 +586,9 @@
     if (eligible.indexOf(page) === -1 || document.querySelector('.sb-mobile-consultation-cta')) return;
     var cta = document.createElement('a');
     cta.className = 'sb-mobile-consultation-cta';
-    cta.href = 'https://www.therapyportal.com/p/stonebridge60634/appointments/availability/';
-    cta.rel = 'noreferrer';
-    cta.textContent = 'Request an Appointment';
+    cta.href = page === 'team-founder.html' ? 'team.html#clinicians' : 'https://www.therapyportal.com/p/stonebridge60634/appointments/availability/';
+    if (page !== 'team-founder.html') cta.rel = 'noreferrer';
+    cta.textContent = page === 'team-founder.html' ? 'Explore Care at Stonebridge' : 'Request an Appointment';
     cta.setAttribute('aria-label', cta.textContent);
     // Never forward advertising identifiers or healthcare information to TherapyPortal.
     document.body.appendChild(cta);
