@@ -66,6 +66,14 @@ for(const [name,engine] of Object.entries({chromium,firefox,webkit})){
      const response=await page.goto(base+'/'+path,{waitUntil:'load'});
      assert.equal(response.status(),200,path);
      const menu=page.locator('header .menu a[href="careers.html"]');
+     // Paid campaign pages intentionally have a minimal logo/appointment header.
+     // Their permanent Careers access belongs in the Practice footer.
+     if(await page.locator('header.paid-search-header').count()){
+      assert.equal(await menu.count(),0,path+' preserved campaign header');
+      assert.equal(await page.locator('footer a[href="careers.html"]').count(),1,path+' footer');
+      console.log('PASS campaign footer '+path+' '+width);
+      continue;
+     }
      await menu.waitFor({state:'attached'});
      await page.waitForFunction(()=>document.getElementById('stonebridge-script-core'));
      assert.equal(await menu.count(),1,path);
@@ -77,7 +85,7 @@ for(const [name,engine] of Object.entries({chromium,firefox,webkit})){
      assert.deepEqual(overflow,[],path+' '+width+' header overflow');
      console.log('PASS nav/footer '+path+' '+width);
     }
-    await page.locator('header .menu a[href="careers.html"]').click();
+    await page.locator('footer a[href="careers.html"]').click();
     await page.waitForURL('**/careers.html');
     assert.equal(await page.locator('#lcpc-position-title').count(),1);
     await page.locator('.careers-future a[href="for-clinicians.html"]').click();
