@@ -91,13 +91,21 @@ test("all paid mobile landing paths use the direct appointment-availability scre
 
 test("ordinary psychotherapy pages and both New Clients URL forms open appointment availability", () => {
   for (const path of [
-    "/", "/index.html", "/about.html", "/team.html", "/team-founder.html",
+    "/", "/index.html", "/about.html", "/team.html",
     "/team-jasmine-wilson.html", "/services.html", "/individual-therapy.html",
     "/couples-therapy.html", "/family-therapy.html", "/parent-support.html",
     "/fees-insurance.html", "/new-clients.html", "/new-clients"
   ]) {
     expectPortalCTA(renderCTA({ path }));
   }
+});
+
+test("founder mobile CTA leads to clinician selection and not booking", () => {
+  const result = renderCTA({ path: "/team-founder.html", search: "?gclid=123" });
+  assert.equal(result.created.length, 1);
+  assert.equal(result.created[0].href, "team.html#clinicians");
+  assert.equal(result.created[0].textContent, "Explore Care at Stonebridge");
+  assert.equal(result.created[0]["aria-label"], "Explore Care at Stonebridge");
 });
 
 test("group, assessment, contact and other exception pages do not gain a general appointment sticky CTA", () => {
