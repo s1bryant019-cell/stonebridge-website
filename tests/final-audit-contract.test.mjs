@@ -6,12 +6,13 @@ const read = path => readFileSync(new URL("../" + path, import.meta.url), "utf8"
 const portal = "https://www.therapyportal.com/p/stonebridge60634/appointments/availability/";
 const consultation = "Prefer to speak first? Request a free consultation.";
 
-test("every HTML page loads the current sticky-visibility script with one shared cache version", () => {
+test("every HTML page loads the current sticky-visibility script with targeted current cache versions", () => {
   const paths = readdirSync(new URL("../", import.meta.url)).filter(p => p.endsWith(".html") && /src="script\.js\?v=/.test(read(p)));
   assert.ok(paths.length >= 24);
   for (const path of paths) {
     const found = read(path).match(/src="script\.js\?v=([^"]+)"/g) ?? [];
-    assert.deepEqual(found, ['src="script.js?v=20261028stickyvisible2"'], path);
+    const version = ["team-founder.html","for-clinicians.html"].includes(path) ? "20261207grouppractice1" : "20261028stickyvisible2";
+    assert.deepEqual(found, ['src="script.js?v=' + version + '"'], path);
     assert.ok(read(path).includes('<main'), path + " main present");
   }
 });

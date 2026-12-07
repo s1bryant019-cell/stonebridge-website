@@ -66,6 +66,8 @@ function validate(body) {
   if (!fullName || !email || !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) return null;
   if ([phone, preferredContact, preferredClinician, availability].some(x => x === null)) return null;
   if (preferredContact && !["Email", "Phone"].includes(preferredContact)) return null;
+  // Closed psychotherapy caseloads are not valid intake preferences. Reject stale forms rather than silently rerouting a request.
+  if (!["", "Jasmine Wilson, LPC"].includes(preferredClinician)) return null;
   if (![body.gclid, body.gbraid, body.wbraid].every(validClickId)) return null;
   if ([fullName, email, phone, preferredClinician, availability].some(x => /[\u0000-\u001f\u007f]/.test(x))) return null;
 

@@ -26,7 +26,7 @@ function harness(width, { path = "/index.html", hero = true, second = true } = {
   });
   const makeLink = (top, label = "See Available Appointments") => {
     const link = node();
-    link.href = APPOINTMENTS;
+    link.href = path === "/team-founder.html" ? "team.html#clinicians" : APPOINTMENTS;
     link.textContent = label;
     link.visibleTop = top;
     link.getBoundingClientRect = () => ({

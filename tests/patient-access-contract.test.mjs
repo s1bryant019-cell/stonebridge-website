@@ -79,7 +79,7 @@ test("sitemap lists canonical indexable paths without duplicates or stale modifi
 test("general patient pages link directly to available appointments, preserving consultation and specialized paths", () => {
   for (const page of [
     "index.html", "home-current.html", "about.html", "team.html",
-    "team-founder.html", "team-jasmine-wilson.html", "services.html",
+    "team-jasmine-wilson.html", "services.html",
     "individual-therapy.html", "couples-therapy.html", "family-therapy.html",
     "parent-support.html", "new-clients.html",
     "bcbs-therapy-illinois.html", "adolescent-therapy-illinois.html",
@@ -97,7 +97,7 @@ test("general patient pages link directly to available appointments, preserving 
   assert.match(read("group-therapy.html"), /Request a Group Consultation/);
 });
 
-test("clinician practical rails have direct named appointment requests with confirmation language", () => {
+test("clinician practical rails preserve available booking and closed-caseload referral", () => {
   for (const [page, rail, name, slot] of [
     ["team-jasmine-wilson.html", "jasmine-profile-rail", "Jasmine", "jasmine-sticky-rail-slot"],
     ["team-founder.html", "founder-profile-rail", "Dr. Bryant", "founder-sticky-rail-slot"]
@@ -105,9 +105,16 @@ test("clinician practical rails have direct named appointment requests with conf
     const html = read(page);
     const aside = html.match(new RegExp('<aside class="' + rail + '"[\\s\\S]*?<\\/aside>'))?.[0];
     assert.ok(aside, `profile rail missing: ${page}`);
-    assert.ok(aside.includes('class="' + rail + '-cta" href="' + PORTAL + 'appointments/availability/"'), `direct appointment rail link missing: ${page}`);
-    assert.ok(aside.includes('Request an Appointment with ' + name), `clinician name missing from rail CTA: ${page}`);
-    assert.match(aside, /Requests remain pending until clinician fit and availability are confirmed/);
+    if (page === "team-founder.html") {
+      assert.ok(aside.includes('class="founder-profile-rail-cta" href="team.html#clinicians"'));
+      assert.match(aside, /Explore Care at Stonebridge/);
+      assert.match(aside, /do not indicate availability for new psychotherapy clients/);
+      assert.ok(!aside.includes(PORTAL));
+    } else {
+      assert.ok(aside.includes('class="' + rail + '-cta" href="' + PORTAL + 'appointments/availability/"'), `direct appointment rail link missing: ${page}`);
+      assert.ok(aside.includes('Request an Appointment with ' + name), `clinician name missing from rail CTA: ${page}`);
+      assert.match(aside, /Requests remain pending until clinician fit and availability are confirmed/);
+    }
     const mobileStyle = html.slice(html.indexOf("@media(max-width:1099px){"));
     assert.ok(mobileStyle.includes("." + slot + "{") && mobileStyle.includes("display:none!important;"), `original mobile rail hiding must stay intact: ${page}`);
   }
