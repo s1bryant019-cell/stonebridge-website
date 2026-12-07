@@ -5142,6 +5142,7 @@ html body[data-static-hero-system] .sb-standard-hero.sb-standard-hero::before{
 html body.sbx-founder-page .founder-profile-rail-status span:first-child {white-space:normal; color:#213142;}
 html body.sbx-founder-page .founder-profile-rail-status span:first-child::before {background:#8a8174;}
 html body.sbx-founder-page .profile-subpage-actions {flex-wrap:wrap;}
+html body.sbx-founder-page section[aria-labelledby="founder-psychotherapy-availability-title"] .founder-availability-actions {display:flex;flex-wrap:wrap;align-items:center;gap:12px;justify-content:flex-start;}
 </style>
 </head>
 <body class="sbx-site sbx-founder-page" data-static-hero-system="true"><a class="skip-link" href="#main-content">Skip to main content</a>
@@ -5221,7 +5222,11 @@ html body.sbx-founder-page .profile-subpage-actions {flex-wrap:wrap;}
     <div>
       <p>Dr. Bryant's personal psychotherapy caseload is currently full. Stonebridge continues to welcome new client inquiries and can help prospective clients explore care with other clinicians within the practice, based on clinical needs, availability, and individual preferences.</p>
       <p>Dr. Bryant remains available for select professional consultation, external clinical supervision, educational engagements, assessment report review, and forensic consultation.</p>
-      <p><a href="team.html#clinicians">Explore Care at Stonebridge</a> · <a href="for-clinicians.html">Explore Professional Services</a></p>
+      <div class="founder-availability-actions">
+        <a class="btn btn-primary" href="team.html#clinicians">Explore Care at Stonebridge</a>
+        <a class="btn btn-secondary" href="for-clinicians.html">Explore Professional Services</a>
+        <a class="profile-consultation-link" href="portal.html">Client Portal</a>
+      </div>
     </div>
   </div>
 </section>
