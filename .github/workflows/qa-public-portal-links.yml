@@ -1,0 +1,25 @@
+name: Read-only public portal link verification
+on:
+  push:
+    branches: ['qa/portal-link-verification-20261207']
+permissions:
+  contents: read
+jobs:
+  public-links:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Verify unique TherapyPortal destinations from candidate source
+        run: |
+          python3 - <<'PY'
+          import pathlib,re,subprocess,sys
+          urls=set()
+          for p in pathlib.Path('.').glob('*.html'):
+              urls.update(re.findall(r'https://www\.therapyportal\.com/p/stonebridge60634/[^"\s\x27<>]*',p.read_text()))
+          expected={'https://www.therapyportal.com/p/stonebridge60634/','https://www.therapyportal.com/p/stonebridge60634/appointments/availability/'}
+          assert expected <= urls, urls
+          for url in sorted(urls):
+              result=subprocess.run(['curl','--silent','--show-error','--location','--max-time','30','--output','/dev/null','--write-out','%{http_code} %{url_effective}',url],capture_output=True,text=True)
+              print(url, '->', result.stdout, flush=True)
+              assert result.returncode==0 and result.stdout.startswith('200 ') and result.stdout.split(' ',1)[1].startswith('https://www.therapyportal.com/'), result.stderr or result.stdout
+          PY
