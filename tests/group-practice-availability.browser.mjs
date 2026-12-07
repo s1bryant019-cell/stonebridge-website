@@ -7,6 +7,31 @@ const professional = 'mailto:info@stonebridgepsychgroup.com?subject=Professional
 const browser = await chromium.launch({headless:true});
 await mkdir('artifacts/group-practice', {recursive:true});
 try {
+  // Check actual rendered containment, not merely visibility: the former fixed
+  // 500px panel returned visible links despite clipping them behind adjacent sections.
+  for (const width of [1880,1440,1400,1280,1024,901,900,768,390,320]) {
+    const context = await browser.newContext({viewport:{width,height:900}});
+    await context.route('**/*', route => route.request().url().startsWith(base + '/') ? route.continue() : route.abort());
+    const page = await context.newPage();
+    await page.goto(base + '/team.html',{waitUntil:'load'});
+    await page.evaluate(() => document.fonts.ready);
+    const problems = await page.locator('.team-consultation').evaluate(section => {
+      const bounds = section.getBoundingClientRect();
+      const copy = section.querySelector('.team-consultation-copy').getBoundingClientRect();
+      const result=[];
+      for(const el of section.querySelectorAll('.team-consultation-heading, .team-consultation-details, .team-consultation-details p, .team-consultation-actions a, .team-consultation-secondary, .team-consultation-secondary article, .team-consultation-secondary a')) {
+        const r=el.getBoundingClientRect();
+        if(r.top<bounds.top-1 || r.bottom>bounds.bottom+1 || r.left<copy.left-1 || r.right>copy.right+1 || r.width<=0 || r.height<=0) result.push({element:el.className||el.tagName,text:el.textContent.trim().slice(0,60),top:r.top,bottom:r.bottom,left:r.left,right:r.right});
+      }
+      if(section.scrollWidth>section.clientWidth+1) result.push({sectionOverflow:section.scrollWidth-section.clientWidth});
+      if(document.documentElement.scrollWidth>innerWidth+1) result.push({pageOverflow:document.documentElement.scrollWidth-innerWidth});
+      return result;
+    });
+    await page.locator('.team-consultation').screenshot({path:'artifacts/group-practice/team-consultation-'+width+'.png'});
+    assert.deepEqual(problems,[], 'Team consultation content clipped at '+width+'px');
+    console.log('PASS team consultation containment at '+width+'px');
+    await context.close();
+  }
   for (const viewport of [{width:1440,height:900},{width:390,height:844},{width:320,height:568}]) {
     const context = await browser.newContext({viewport});
     // No live portal, tracking, email delivery or real patient information.
