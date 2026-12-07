@@ -19,6 +19,7 @@
     if (page === 'contact.html') return 'new-clients';
     if (page === 'forensic.html') return 'services';
     if (page === 'for-clinicians.html') return 'professionals';
+    if (page === 'careers.html' || page === 'careers') return 'careers';
     if (page === 'portal.html') return 'portal';
     return '';
   }
@@ -46,6 +47,7 @@
       navLink('fees-insurance.html','Fees &amp; Insurance','fees',active),
       navLink('about.html','About','about',active),
       navLink('for-clinicians.html','Professionals','professionals',active),
+      navLink('careers.html','Careers','careers',active),
       navLink('portal.html','Portal','portal',active),
       '      </nav>',
       '      <div class="header-cta"><a class="btn btn-primary" href="https://www.therapyportal.com/p/stonebridge60634/appointments/availability/" rel="noreferrer">Request an Appointment</a></div>',
@@ -109,6 +111,7 @@
       ['fees-insurance.html','Fees & Insurance'],
       ['about.html','About'],
       ['for-clinicians.html','Professionals'],
+      ['careers.html','Careers'],
       ['portal.html','Portal']
     ];
     mainLinks.forEach(function(item){
@@ -125,6 +128,10 @@
           node.className='active';
           node.setAttribute('aria-current','page');
         }
+      }
+      if(href==='careers.html' && activeKey()==='careers'){
+        node.classList.add('active');
+        node.setAttribute('aria-current','page');
       }
       menu.appendChild(node);
     });
@@ -406,9 +413,7 @@
     }
     var script = document.createElement('script');
     script.id = 'stonebridge-script-core';
-    script.src = pageName() === 'team-founder.html'
-      ? 'script-core.js?v=20261021foundercontentfix1'
-      : 'script-core.js?v=20261207grouppractice1';
+    script.src = 'script-core.js?v=20261207careers1';
     script.async = false;
     if (typeof onReady === 'function') {
       script.addEventListener('load', onReady, { once: true });
