@@ -21,6 +21,11 @@ try {
       const result=[];
       for(const el of section.querySelectorAll('.team-consultation-heading, .team-consultation-details, .team-consultation-details p, .team-consultation-actions a, .team-consultation-secondary, .team-consultation-secondary article, .team-consultation-secondary a')) {
         const r=el.getBoundingClientRect();
+        // Existing mobile CTA policy intentionally hides inline appointment buttons.
+        if(innerWidth<=760 && el.matches('.team-consultation-actions a') && !el.getClientRects().length) {
+          const sticky=document.querySelector('.sb-mobile-consultation-cta');
+          if(sticky && sticky.getAttribute('href')==='https://www.therapyportal.com/p/stonebridge60634/appointments/availability/' && sticky.getClientRects().length) continue;
+        }
         if(r.top<bounds.top-1 || r.bottom>bounds.bottom+1 || r.left<copy.left-1 || r.right>copy.right+1 || r.width<=0 || r.height<=0) result.push({element:el.className||el.tagName,text:el.textContent.trim().slice(0,60),top:r.top,bottom:r.bottom,left:r.left,right:r.right});
       }
       if(section.scrollWidth>section.clientWidth+1) result.push({sectionOverflow:section.scrollWidth-section.clientWidth});
