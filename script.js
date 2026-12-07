@@ -586,7 +586,8 @@
     if (eligible.indexOf(page) === -1 || document.querySelector('.sb-mobile-consultation-cta')) return;
     var cta = document.createElement('a');
     cta.className = 'sb-mobile-consultation-cta';
-    cta.href = page === 'team-founder.html' ? 'team.html#clinicians' : 'https://www.therapyportal.com/p/stonebridge60634/appointments/availability/';
+    cta.href = 'https://www.therapyportal.com/p/stonebridge60634/appointments/availability/';
+    if (page === 'team-founder.html') cta.href = 'team.html#clinicians';
     if (page !== 'team-founder.html') cta.rel = 'noreferrer';
     cta.textContent = page === 'team-founder.html' ? 'Explore Care at Stonebridge' : 'Request an Appointment';
     cta.setAttribute('aria-label', cta.textContent);
