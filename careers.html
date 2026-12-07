@@ -889,6 +889,18 @@ html body[data-static-hero-system] .sb-standard-hero.sb-standard-hero::before{
 }
 </style>
 <style id="stonebridge-careers-opportunities-20261207">
+  /* Long recruitment terms must wrap at 200% text-only zoom, including 320px. */
+  body.careers-page main :is(h1,h2,h3,h4,p,li,a,button,.clinician-kicker,.clinician-role,.team-label,.team-kicker,.sb-utility-strip__item){overflow-wrap:anywhere}
+  body.careers-page .careers-position .clinician-details{min-width:0}
+  body.careers-page .careers-position .clinician-focus{grid-template-columns:repeat(2,minmax(0,1fr))}
+  @media(max-width:1080px){body.careers-page .careers-position .clinician-focus{grid-template-columns:minmax(0,1fr)}}
+  @media(max-width:760px){
+    body.careers-page .clinician-grid,
+    body.careers-page .clinician-card.featured,
+    body.careers-page .careers-future .clinician-focus{grid-template-columns:minmax(0,1fr)}
+    body.careers-page .careers-position .clinician-details{padding-inline:clamp(14px,5vw,22px)}
+    body.careers-page .team-hero-actions .btn{min-width:0;max-width:100%;white-space:normal}
+  }
   body.careers-page .careers-position-subtitle{margin:22px 0 0;color:var(--team-ink);font-family:"EB Garamond",Georgia,serif;font-size:1.4rem;line-height:1.2}
   body.careers-page .careers-position .clinician-details>p{margin-top:12px}
   body.careers-page .careers-position .clinician-focus li{overflow-wrap:anywhere}
