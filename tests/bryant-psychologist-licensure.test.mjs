@@ -43,15 +43,18 @@ test("founder profile retains education, adds licensure above LCPC, and preserve
   assert.match(founder, /forensic records review, attorney and guardian ad litem consultation, forensic case consultation, and expert witness services/);
   assert.match(founder, /<title>Dr\. Stephen W\. Bryant \| Licensed Clinical Psychologist \| Stonebridge<\/title>/);
   assert.match(founder, /<meta property="og:title" content="Dr\. Stephen W\. Bryant \| Licensed Clinical Psychologist \| Stonebridge">/);
-  assert.ok(founder.includes(portal));
+  assert.ok(!founder.includes(portal));
+  assert.ok(founder.includes('href="portal.html">Client Portal'));
+  assert.ok(founder.includes('Psychotherapy Caseload Currently Full'));
 });
 
-test("supervision disclosure remains about Dr. Bryant; contact form preserves clinician option value", () => {
+test("supervision disclosure remains about Dr. Bryant; contact form excludes closed caseload", () => {
   const jasmine = file("team-jasmine-wilson.html");
   assert.match(jasmine, /Jasmine provides services under the clinical supervision of Dr\. Stephen W\. Bryant, PsyD, LCPC, CCTP-I, a licensed clinical psychologist\./);
   assert.match(jasmine, /Jasmine Wilson, LPC/);
   const contact = file("contact.html");
-  assert.match(contact, /<option value="Dr\. Stephen W\. Bryant, PsyD, LCPC">Dr\. Stephen W\. Bryant — Licensed Clinical Psychologist<\/option>/);
+  assert.doesNotMatch(contact, /<option value="Dr\. Stephen W\. Bryant/);
+  assert.match(contact, /<option value="Jasmine Wilson, LPC">/);
   assert.match(contact, /id="consultation-request-form"/);
   assert.match(file("script.js"), /forceImage\(img, headshotSrc, 'Dr\. Stephen W\. Bryant, PsyD, LCPC, CCTP-I'\)/);
   assert.match(file("consultation-request.js"), /fetch\("\/api\/consultation-request"/);
