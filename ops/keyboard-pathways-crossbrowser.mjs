@@ -29,6 +29,13 @@ for(const [browserName,engine] of Object.entries({chromium,firefox,webkit})){
  await browser.close();
 }
 fs.mkdirSync('release-candidate-proof',{recursive:true});fs.writeFileSync('release-candidate-proof/keyboard-pathways.json',JSON.stringify(rows,null,2));
-const failures=rows.filter(x=>!x.skipFirst||x.paths.length!==2||x.paths.some(a=>a.tabIndex<0)||x.apiAttempts!==0||x.invalidRequiredControls<1||(x.width===390&&x.menuOpened!=='true'));
+// Two primary intake actions plus the approved clinician and insurance review links.
+const expectedPaths = new Map([
+ ['clinician profiles and availability','team.html#clinicians'],
+ ['insurance and fees','fees-insurance.html'],
+ ['Request an Appointment','https://www.therapyportal.com/p/stonebridge60634/appointments/availability/'],
+ ['Request a Free Consultation','contact.html']
+]);
+const failures=rows.filter(x=>!x.skipFirst||x.paths.length!==expectedPaths.size||x.paths.some(a=>a.tabIndex<0||expectedPaths.get(a.label)!==a.href)||new Set(x.paths.map(a=>a.label)).size!==expectedPaths.size||x.apiAttempts!==0||x.invalidRequiredControls<1||(x.width===390&&(x.menuOpened!=='true'||x.menuAfterEscape!=='false')));
 console.log(JSON.stringify({testCases:rows.length,failures,rows:rows.map(({browserName,width,skipFirst,menuOpened,menuAfterEscape,invalidRequiredControls,apiAttempts})=>({browserName,width,skipFirst,menuOpened,menuAfterEscape,invalidRequiredControls,apiAttempts}))},null,2));
 if(failures.length)process.exitCode=1;
