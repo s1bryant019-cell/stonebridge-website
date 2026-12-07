@@ -810,3 +810,10 @@ body.fit-safety-page .site-footer .footer-logo-right:not(.sb-pt-seal-static){
   }
   .home-footer .home-footer-bottom > div:last-child{text-align:left}
 }
+
+/* Keep the additional Careers link within the existing desktop header at its narrowest widths. */
+@media(min-width:1081px) and (max-width:1280px){
+  .site-header.sb-global-header .nav{gap:16px!important}
+  .site-header.sb-global-header .menu-wrap{gap:14px!important}
+  .site-header.sb-global-header .menu{gap:12px!important}
+}
