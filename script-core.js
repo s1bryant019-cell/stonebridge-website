@@ -64,31 +64,19 @@
     });
   }
 
+  // Keep Careers permanently discoverable in shared headers and both footer variants.
   function normalizeCareersNavigation() {
-    var currentPath = (window.location.pathname || '').toLowerCase();
-    var onCareersPage = currentPath.endsWith('/careers.html') || currentPath.endsWith('careers.html');
-
-    document.querySelectorAll('.menu').forEach(function (menu) {
-      Array.prototype.slice.call(menu.querySelectorAll('a[href="careers.html"]')).forEach(function (link) {
-        link.remove();
+    document.querySelectorAll('footer.site-footer, footer.home-footer').forEach(function (footer) {
+      if (footer.querySelector('a[href="careers.html"]')) return;
+      var practice = Array.prototype.slice.call(footer.querySelectorAll('.footer-title, .home-footer-title')).find(function (title) {
+        return (title.textContent || '').trim().toLowerCase() === 'practice';
       });
-
-      var homeLink = Array.prototype.slice.call(menu.querySelectorAll('a')).find(function (link) {
-        var href = (link.getAttribute('href') || '').toLowerCase();
-        var text = (link.textContent || '').trim().toLowerCase();
-        return text === 'home' && (href === 'index.html' || href === '/' || href === './' || href === '');
-      });
-
-      if (onCareersPage && !homeLink) {
-        homeLink = document.createElement('a');
-        homeLink.href = 'index.html';
-        homeLink.textContent = 'Home';
-        menu.insertBefore(homeLink, menu.firstChild);
-      }
-    });
-
-    document.querySelectorAll('.site-footer a[href="careers.html"]').forEach(function (link) {
-      link.remove();
+      var links = practice && practice.parentElement.querySelector('.footer-links, .home-footer-links');
+      if (!links) return;
+      var link = document.createElement('a');
+      link.href = 'careers.html';
+      link.textContent = 'Careers';
+      links.appendChild(link);
     });
   }
 
@@ -759,17 +747,6 @@
     }
   }
 
-  function initCareersPage() {
-    var page = document.querySelector('body.careers-page');
-    if (!page) return;
-    var cta = page.querySelector('.team-cta');
-    if (!cta) return;
-    var heading = cta.querySelector('h2');
-    var paragraph = cta.querySelector('p');
-    if (heading) heading.textContent = 'Interested in a future opportunity?';
-    if (paragraph) paragraph.textContent = 'Ask about future clinician or training opportunities.';
-  }
-
   function initSkipLinks() {
     document.querySelectorAll('.skip-link[href^="#"]').forEach(function (link) {
       link.addEventListener('click', function () {
@@ -870,7 +847,6 @@
     initTeamPage();
     initPortalPage();
     initParentSupportPage();
-    initCareersPage();
     normalizeImageLoading();
     initMenu();
     initSkipLinks();
