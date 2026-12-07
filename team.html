@@ -1750,7 +1750,8 @@ body.team-page .team-consultation{
 
   body.team-page .team-consultation-media{
     width:100%!important;
-    height:500px!important;
+    position:relative!important;
+    height:auto!important;
     min-height:500px!important;
     margin:0!important;
     overflow:hidden!important;
@@ -1762,7 +1763,9 @@ body.team-page .team-consultation{
   body.team-page .team-consultation-media img{
     display:block!important;
     width:100%!important;
-    height:500px!important;
+    position:absolute!important;
+    inset:0!important;
+    height:100%!important;
     min-height:0!important;
     object-fit:cover!important;
     object-position:center center!important;
@@ -1773,7 +1776,9 @@ body.team-page .team-consultation{
     width:100%!important;
     max-width:none!important;
     min-width:0!important;
-    height:500px!important;
+    height:auto!important;
+    min-height:500px!important;
+    box-sizing:border-box!important;
     margin:0!important;
     padding:46px clamp(46px,4vw,70px)!important;
     display:flex!important;
@@ -1784,9 +1789,10 @@ body.team-page .team-consultation{
 
   body.team-page .team-consultation-primary{
     display:grid!important;
-    grid-template-columns:minmax(250px,.9fr) minmax(340px,1.1fr)!important;
+    grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr)!important;
     gap:44px!important;
     align-items:start!important;
+    flex:0 0 auto!important;
     width:100%!important;
     min-width:0!important;
   }
@@ -1834,6 +1840,7 @@ body.team-page .team-consultation{
     gap:0!important;
     width:100%!important;
     min-width:0!important;
+    flex:0 0 auto!important;
     margin-top:30px!important;
     padding:22px 0 0!important;
     border-top:1px solid var(--team-line)!important;
@@ -1876,6 +1883,32 @@ body.team-page .team-consultation{
   body.team-page .team-consultation-secondary a:hover{
     text-decoration:underline!important;
     text-underline-offset:3px!important;
+  }
+}
+
+/* The expanded intake copy must size the section, not be clipped by the
+   former fixed 500px panel. Keep the original image and desktop split. */
+@media (min-width: 901px) and (max-width: 1399px) {
+  body.team-page .team-consultation-primary{
+    grid-template-columns:minmax(0,1fr)!important;
+    gap:20px!important;
+  }
+  body.team-page .team-consultation-heading h2{
+    max-width:none!important;
+  }
+}
+@media (min-width: 901px) and (max-width: 1100px) {
+  body.team-page .team-consultation-secondary{
+    grid-template-columns:minmax(0,1fr)!important;
+    gap:16px!important;
+  }
+  body.team-page .team-consultation-secondary article{
+    padding:0!important;
+  }
+  body.team-page .team-consultation-secondary article+article{
+    padding:16px 0 0!important;
+    border-left:0!important;
+    border-top:1px solid var(--team-line)!important;
   }
 }
 
