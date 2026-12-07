@@ -68,7 +68,7 @@ test("supporting pages distinguish pending appointments from consultation follow
   assert.match(newClients, /Prefer to Speak First\?/);
   assert.ok(newClients.includes('href="contact.html">Request a Free Consultation</a>'));
   const team = file("team.html");
-  assert.match(team, /Not Sure Which Clinician to Choose\?/);
+  assert.match(team, /Finding the Right Clinician at Stonebridge/);
   assert.ok(team.includes("Appointment requests are reviewed before confirmation."));
   const services = file("services.html");
   assert.match(services, /Not Sure Where to Start\?/);
