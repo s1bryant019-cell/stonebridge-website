@@ -15,6 +15,10 @@ try {
     const page = await context.newPage();
     await page.goto(base + '/team.html',{waitUntil:'load'});
     await page.evaluate(() => document.fonts.ready);
+    const chair=page.locator('.team-consultation-media img');
+    await chair.scrollIntoViewIfNeeded();
+    await chair.evaluate(async img=>{await img.decode();});
+    assert.equal(await chair.evaluate(img=>img.naturalWidth>0 && img.getBoundingClientRect().height>0),true,'Existing chair photograph must load and remain visible');
     const problems = await page.locator('.team-consultation').evaluate(section => {
       const bounds = section.getBoundingClientRect();
       const copy = section.querySelector('.team-consultation-copy').getBoundingClientRect();
