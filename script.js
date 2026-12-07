@@ -603,7 +603,7 @@
   }
 
   function init() {
-    ensureStylesheet('stonebridge-brand-sync', 'stonebridge-brand-sync.css?v=20261014access4');
+    ensureStylesheet('stonebridge-brand-sync', 'stonebridge-brand-sync.css?v=20261207careers1');
     ensureStylesheet('stonebridge-hotfix', 'stonebridge-hotfix.css?v=20261016hero-phase-fix1');
     normalizeHeader();
     normalizeFounderImages();
