@@ -44,7 +44,7 @@ test('intake is voluntary and professional route is distinct', () => {
   assert.ok(read('for-clinicians.html').includes('mailto:info@stonebridgepsychgroup.com?subject=Professional%20Services%20Inquiry'));
   assert.ok(read('portal.html').includes('https://www.therapyportal.com/p/stonebridge60634/'));
   const script = read('script.js');
-  assert.ok(script.includes("page === 'team-founder.html' ? 'team.html#clinicians'"));
+  assert.ok(script.includes("if (page === 'team-founder.html') cta.href = 'team.html#clinicians'"));
   assert.ok(script.includes("professional ? 'Professional Services Inquiry'"));
 });
 
