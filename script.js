@@ -72,8 +72,7 @@
   function configureHeaderAccess(header) {
     if (!header) return;
     var page = pageName();
-    // Professional consultations retain their own inquiry path, while the
-    // Professionals page also offers the standard public appointment link.
+    // Founder and professional pages use their own context-appropriate paths.
     var contextualOnly = [
       'contact.html', 'assessment.html', 'forensic.html',
       'careers.html', 'privacy-information.html'
@@ -84,10 +83,11 @@
     }
     var group = page === 'group-therapy.html';
     var founder = page === 'team-founder.html';
+    var professional = page === 'for-clinicians.html';
     header.querySelectorAll('.header-cta a, .home-header-cta a').forEach(function (link) {
-      link.textContent = founder ? 'Explore Care at Stonebridge' : group ? 'Request a Group Consultation' : 'Request an Appointment';
-      link.href = founder ? 'team.html#clinicians' : group ? 'contact.html?service=teen-group#inquiry-form' : 'https://www.therapyportal.com/p/stonebridge60634/appointments/availability/';
-      if (!group && !founder) link.setAttribute('rel', 'noreferrer');
+      link.textContent = professional ? 'Professional Services Inquiry' : founder ? 'Explore Care at Stonebridge' : group ? 'Request a Group Consultation' : 'Request an Appointment';
+      link.href = professional ? 'mailto:info@stonebridgepsychgroup.com?subject=Professional%20Services%20Inquiry' : founder ? 'team.html#clinicians' : group ? 'contact.html?service=teen-group#inquiry-form' : 'https://www.therapyportal.com/p/stonebridge60634/appointments/availability/';
+      if (!group && !founder && !professional) link.setAttribute('rel', 'noreferrer');
       else link.removeAttribute('rel');
       link.removeAttribute('data-new-client-link');
       link.removeAttribute('data-conversion-event');
@@ -408,7 +408,7 @@
     script.id = 'stonebridge-script-core';
     script.src = pageName() === 'team-founder.html'
       ? 'script-core.js?v=20261021foundercontentfix1'
-      : 'script-core.js?v=20261014access4';
+      : 'script-core.js?v=20261207grouppractice1';
     script.async = false;
     if (typeof onReady === 'function') {
       script.addEventListener('load', onReady, { once: true });
