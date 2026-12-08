@@ -7,7 +7,10 @@ const source = readFileSync(new URL("../script.js", import.meta.url), "utf8");
 const start = source.indexOf("  function syncMobileConsultationCTAVisibility(cta) {");
 const end = source.indexOf("\n  function init() {", start);
 assert.ok(start > 0 && end > start, "Must use the sitewide mobile visibility controller");
-const code = source.slice(start, end) + "\nensureMobileConsultationCTA();";
+const helperStart = source.indexOf("  function isAvailabilityInquiryPage(page) {");
+const helperEnd = source.indexOf("  function configureHeaderAccess(header) {", helperStart);
+assert.ok(helperStart>0&&helperEnd>helperStart);
+const code = source.slice(helperStart,helperEnd)+source.slice(start, end) + "\nensureMobileConsultationCTA();";
 const APPOINTMENTS = "https://www.therapyportal.com/p/stonebridge60634/appointments/availability/";
 
 function harness(width, { path = "/index.html", hero = true, second = true } = {}) {
@@ -26,7 +29,7 @@ function harness(width, { path = "/index.html", hero = true, second = true } = {
   });
   const makeLink = (top, label = "See Available Appointments") => {
     const link = node();
-    link.href = path === "/team-founder.html" ? "team.html#clinicians" : APPOINTMENTS;
+    link.href = path === "/team-founder.html" ? "team.html#clinicians" : ["/couples-therapy.html","/family-therapy.html","/parent-support.html"].includes(path) ? "contact.html#inquiry-form" : APPOINTMENTS;
     link.textContent = label;
     link.visibleTop = top;
     link.getBoundingClientRect = () => ({
@@ -218,3 +221,14 @@ test("only the sanctioned appointment URL is used; no other script or form chang
   assert.match(css, /padding-bottom:calc\(82px \+ env\(safe-area-inset-bottom\)\)/);
   assert.match(css, /\.sb-mobile-consultation-cta:focus-visible/);
 });
+
+for(const path of ["/couples-therapy.html","/family-therapy.html","/parent-support.html"]){
+ test("inquiry-only sticky follows in-page visibility on "+path,()=>{
+  const h=harness(390,{path});
+  assert.equal(h.cta.href,"contact.html#inquiry-form");
+  assert.equal(h.cta.textContent,"Inquire About Availability");
+  assert.equal(h.cta.getAttribute("aria-label"),"Inquire About Availability");
+  h.scroll(600,{heroTop:-300,finalTop:1600});h.tick();assert.equal(h.visible(),true);
+  h.scroll(3000,{finalTop:630});assert.equal(h.visible(),false);
+ });
+}
