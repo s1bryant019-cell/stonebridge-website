@@ -57,7 +57,7 @@
       });
 
       window.addEventListener('resize', function () {
-        if (window.innerWidth > 1080 && toggle.getAttribute('aria-expanded') === 'true') {
+        if (getComputedStyle(toggle).display === 'none' && toggle.getAttribute('aria-expanded') === 'true') {
           setOpen(false, false);
         }
       });
@@ -67,16 +67,31 @@
   // Keep Careers permanently discoverable in shared headers and both footer variants.
   function normalizeCareersNavigation() {
     document.querySelectorAll('footer.site-footer, footer.home-footer').forEach(function (footer) {
-      if (footer.querySelector('a[href="careers.html"]')) return;
       var practice = Array.prototype.slice.call(footer.querySelectorAll('.footer-title, .home-footer-title')).find(function (title) {
         return (title.textContent || '').trim().toLowerCase() === 'practice';
       });
       var links = practice && practice.parentElement.querySelector('.footer-links, .home-footer-links');
       if (!links) return;
-      var link = document.createElement('a');
-      link.href = 'careers.html';
-      link.textContent = 'Careers';
-      links.appendChild(link);
+      var professional = links.querySelector('a[href="for-clinicians.html"]');
+      if (!professional) {
+        professional = document.createElement('a');
+        professional.href = 'for-clinicians.html';
+        links.appendChild(professional);
+      }
+      professional.textContent = 'Professional Services';
+      var forensic = links.querySelector('a[href="forensic.html"]');
+      if (!forensic) {
+        forensic = document.createElement('a');
+        forensic.href = 'forensic.html';
+      }
+      forensic.textContent = 'Forensic Services';
+      professional.after(forensic);
+      if (!links.querySelector('a[href="careers.html"]')) {
+        var link = document.createElement('a');
+        link.href = 'careers.html';
+        link.textContent = 'Careers';
+        links.appendChild(link);
+      }
     });
   }
 
