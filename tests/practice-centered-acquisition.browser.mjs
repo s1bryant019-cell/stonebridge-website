@@ -108,6 +108,9 @@ for(const [browserName,engine] of Object.entries({chromium,firefox,webkit})){
     }
     const geometry=await s.evaluate(e=>{
      const bad=[];for(const el of e.querySelectorAll('h2,h3,p,a,img')){
+      // The existing Lobby accessible name is intentionally visually clipped.
+      // Its semantic presence is checked by axe; it is not a rendered layout box.
+      if(el.matches('h2.visually-hidden')&&el.closest('.lobby-showcase-brand'))continue;
       const r=el.getBoundingClientRect();if(!r.width||!r.height)continue;
       if(r.left< -1||r.right>innerWidth+1||el.scrollWidth>el.clientWidth+2&&el.tagName!=='A')bad.push(el.textContent.trim().slice(0,80)||el.tagName);
      }
