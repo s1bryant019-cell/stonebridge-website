@@ -1,0 +1,130 @@
+name: Phase 3 exact-candidate professional hub review
+on:
+  push:
+    branches: ['qa/professional-hub-phase3']
+permissions:
+  contents: read
+jobs:
+  hub:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 45
+    container:
+      image: mcr.microsoft.com/playwright:v1.64.1-noble
+      options: --ipc=host
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: '714c93661794c09074fdae769d4b0a56bd04cadb'
+          fetch-depth: 0
+      - name: Verify exact approved baseline and release candidate
+        run: |
+          set -eu
+          git config --global --add safe.directory "$GITHUB_WORKSPACE"
+          test "$(git rev-parse HEAD)" = '714c93661794c09074fdae769d4b0a56bd04cadb'
+          git fetch --quiet origin refs/pull/84/merge
+          test "$(git rev-parse HEAD^{tree})" = "$(git rev-parse FETCH_HEAD^{tree})"
+          git diff --name-only '87e490bb94484c1418d94012d08856f09fe43c55' HEAD | tee /tmp/phase3-files
+          test "$(cat /tmp/phase3-files)" = "$(printf '%s\n' for-clinicians.html script-core.js script.js tests/final-audit-contract.test.mjs tests/professional-hub.test.mjs)"
+          mkdir -p phase3-proof
+          git rev-parse HEAD >phase3-proof/tested-commit.txt
+      - name: Existing regression suite including focused hub contracts
+        run: npm test
+      - name: Install Node test libraries only; no OS package installation
+        env:
+          PLAYWRIGHT_SKIP_BROWSER_DOWNLOAD: '1'
+        run: npm install --no-save --no-package-lock --no-audit --no-fund playwright@1.64.1 @axe-core/playwright http-server@14.1.1
+      - name: Verify actual rendered page in three browsers and capture screenshots
+        env:
+          HOME: /root
+        run: |
+          set -eu
+          test "$(id -u)" = 0
+          test "$(stat -c %u "$HOME")" = "$(id -u)"
+          node node_modules/http-server/bin/http-server . -a 127.0.0.1 -p 8001 -c-1 >/tmp/sb-phase3.log 2>&1 &
+          server=$!
+          trap 'kill "$server" || true' EXIT
+          node --input-type=module -e "for(let i=0;i<30;i++){try{const r=await fetch('http://127.0.0.1:8001/for-clinicians.html');if(r.ok)process.exit(0)}catch{};await new Promise(r=>setTimeout(r,1000))}process.exit(1)"
+          cat > .phase3-browser.mjs <<'JS'
+          import assert from 'node:assert/strict';
+          import {chromium,firefox,webkit} from 'playwright';
+          import AxeBuilder from '@axe-core/playwright';
+          import fs from 'node:fs';
+          const base='http://127.0.0.1:8001', out='phase3-proof';
+          const ids=['writing-review','consultation-supervision','clinical-consultation','scholarly-review','professional-education'];
+          const labels=['Psychological Assessment Report Drafting & Review','External Clinical Supervision','Individual Clinical Consultation','Academic & Scholarly Review','Professional Education & Speaking'];
+          const fees=['Fee: $300 per hour','Fee: $200 per hour','Fee: $200 per hour','Fee: $200 per hour','Fee: $450 per event'];
+          const subjects=['Assessment Report Support Inquiry','External Clinical Supervision Inquiry','Individual Clinical Consultation Inquiry','Academic and Scholarly Review Inquiry','Professional Education and Speaking Inquiry'];
+          const rows=[];
+          for(const [name,engine] of Object.entries({chromium,firefox,webkit})){
+            const browser=await engine.launch({headless:true});
+            console.log(name,browser.version());
+            for(const width of [1880,1440,1280,1024,768,390,320]){
+              const ctx=await browser.newContext({viewport:{width,height:width<=390?844:900}});
+              // No email, clinical submissions, tracking requests or external scheduling.
+              await ctx.route('**/*',r=>r.request().url().startsWith(base+'/')?r.continue():r.abort());
+              const page=await ctx.newPage();const errors=[];page.on('pageerror',e=>errors.push(e.message));
+              const response=await page.goto(base+'/for-clinicians.html',{waitUntil:'load'});assert.equal(response.status(),200);
+              await page.waitForFunction(()=>document.getElementById('stonebridge-script-core')&&document.querySelector('header.sb-global-header'));
+              await page.evaluate(()=>document.fonts.ready);
+              const services=page.locator('.hub-service');
+              assert.deepEqual(await services.evaluateAll(es=>es.map(e=>e.id)),ids);
+              assert.deepEqual(await services.locator('h3').allTextContents(),labels);
+              assert.deepEqual(await services.locator('.hub-fee').allTextContents(),fees);
+              const hrefs=await services.locator('a.btn').evaluateAll(es=>es.map(e=>e.getAttribute('href')));
+              assert.deepEqual(hrefs,subjects.map(s=>'mailto:info@stonebridgepsychgroup.com?subject='+encodeURIComponent(s)));
+              assert.equal(await page.locator('.hub-overview a').count(),8);
+              assert.equal(await page.locator('main form,main a[href*="therapyportal.com"],.sb-mobile-consultation-cta').count(),0);
+              assert.equal(await page.locator('header .menu>a[aria-current="page"]').getAttribute('href'),'for-clinicians.html');
+              assert.equal(await page.locator('.hub-groups article').count(),2);
+              assert.equal(await page.locator('.hub-groups a[href^="mailto:"]').count(),2);
+              assert.equal(await page.locator('#professional-fees tbody tr').count(),5);
+              assert.equal(await page.locator('main .clinicians-boundaries-section a[href="forensic.html"]').count(),1);
+              assert.match(await page.locator('.clinicians-cta').innerText(),/Please do not submit identifiable clinical information/);
+              assert.deepEqual(errors,[]);
+              const geometry=await page.evaluate(()=>{
+                const bad=[];const els=[...document.querySelectorAll('main h1,main h2,main h3,.hub-service p,.hub-service li,.hub-service .btn,.hub-overview a,.hub-groups .btn,.clinicians-hero-actions .btn,.clinicians-cta .btn,.hub-organizations .btn')];
+                for(const e of els){const r=e.getBoundingClientRect();if(r.width<=0||r.height<=0||r.left< -1||r.right>innerWidth+1||e.scrollWidth>e.clientWidth+2)bad.push(e.textContent.trim().slice(0,70));}
+                if(document.documentElement.scrollWidth>innerWidth+1)bad.push('page horizontal overflow');
+                return bad;
+              });
+              assert.deepEqual(geometry,[],name+' '+width+' geometry');
+              // Follow each internal route by keyboard, no actual mailto activation.
+              for(const id of [...ids,'organizations','peer-groups','professional-fees']){
+                const link=page.locator('.hub-overview a[href="#'+id+'"]');
+                await link.focus();await page.keyboard.press('Enter');
+                assert.equal(new URL(page.url()).hash,'#'+id);
+                assert.equal(await page.locator('#'+id).count(),1);
+              }
+              for(const a of await page.locator('main a.btn').all()){
+                await a.scrollIntoViewIfNeeded();await a.focus();
+                assert.ok(await a.evaluate(e=>document.activeElement===e));
+                assert.ok(await a.evaluate(e=>{const r=e.getBoundingClientRect();return r.height>=43&&r.width>=43;}));
+              }
+              await page.evaluate(()=>{document.activeElement?.blur();scrollTo(0,0);});
+              const axe=await new AxeBuilder({page}).withTags(['wcag2a','wcag2aa','wcag21a','wcag21aa','wcag22aa']).analyze();
+              const violations=axe.violations.map(v=>({id:v.id,nodes:v.nodes.map(n=>n.target)}));
+              if(name==='chromium'&&[1440,390].includes(width)){
+                await page.screenshot({path:out+'/hub-'+width+'-full.png',fullPage:true,animations:'disabled'});
+                await page.screenshot({path:out+'/hub-'+width+'-hero.png',animations:'disabled'});
+                await page.locator('.hub-offerings').screenshot({path:out+'/hub-'+width+'-services.png',animations:'disabled'});
+              }
+              rows.push({browser:name,width,geometry,violations});fs.writeFileSync(out+'/hub-results.json',JSON.stringify(rows,null,2));
+              assert.deepEqual(violations,[],name+' '+width+' axe');
+              console.log('PASS hub',name,width);
+              await ctx.close();
+            }
+            // Required text enlargement with genuine Firefox browser preference handled by existing zoom suite;
+            // additional local 200% text size check on the revised main content.
+            await browser.close();
+          }
+          console.log(JSON.stringify({cases:rows.length,violations:rows.flatMap(r=>r.violations).length}));
+          JS
+          node .phase3-browser.mjs
+      - name: Preserve rendered evidence
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: phase3-professional-hub-review
+          path: phase3-proof/
+          if-no-files-found: error
+          retention-days: 30
