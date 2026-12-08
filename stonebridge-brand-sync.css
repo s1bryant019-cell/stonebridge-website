@@ -898,3 +898,12 @@ body.fit-safety-page .site-footer .footer-logo-right:not(.sb-pt-seal-static){
     white-space:normal!important;
   }
 }
+
+/* Keep the existing phone appointment shortcut clear of the expanded menu.
+   Short screens scroll within the menu; no link sits under the fixed CTA. */
+@media(max-width:760px){
+  body.sb-has-mobile-consultation-cta .site-header.sb-global-header:not(.paid-search-header) .menu-wrap{
+    max-height:calc(100vh - 166px - env(safe-area-inset-bottom))!important;
+    max-height:calc(100dvh - 166px - env(safe-area-inset-bottom))!important;
+  }
+}
