@@ -20,6 +20,7 @@ jobs:
       - name: Verify exact candidate and source identity with PR merge-test
         run: |
           set -eu
+          git config --global --add safe.directory "$GITHUB_WORKSPACE"
           test "$(git rev-parse HEAD)" = 'b88e4f7d8974b64d6ca253f298e29ffde9865343'
           git fetch --quiet origin refs/pull/83/merge
           test "$(git rev-parse HEAD^{tree})" = "$(git rev-parse FETCH_HEAD^{tree})"
