@@ -78,8 +78,8 @@ test("owner-approved three inquiry-only pages have exact availability copy and n
     assert.ok(!h.includes(portal),path);
     assert.equal(h.split('href="contact.html#inquiry-form">Inquire About Availability</a>').length-1,3,path);
     assert.ok(h.includes('<span class="sb-utility-strip__item">Inquire About Availability</span>'));
-    assert.ok(h.includes('Please inquire about '+service+' availability. Clinician availability and clinical fit must be confirmed before scheduling.'));
-    assert.ok(h.includes('Request a free 10–15 minute consultation to discuss availability, clinical fit, and possible next steps. An inquiry does not confirm an appointment.'));
+    assert.ok(h.includes('Please inquire about '+service+' availability. Clinician availability and clinical fit must be confirmed before scheduling. An inquiry does not confirm an appointment.'));
+    assert.ok(h.includes('Request a free 10–15 minute consultation to discuss availability, clinical fit, and possible next steps.'));
     assert.ok(h.includes('href="fees-insurance.html"'));
     assert.doesNotMatch(h,/href="contact.html\?service=/);
   }

@@ -30,28 +30,52 @@ for(const [browserName,engine] of Object.entries({chromium,firefox,webkit})){
     if(modality){
      const hero=s, final=p.locator('.'+modality+'-cta');
      assert.equal(await p.locator('main .sb-utility-strip__item').filter({hasText:'Inquire About Availability'}).count(),1);
-     assert.match(await hero.innerText(),/Clinician availability and clinical fit must be confirmed before scheduling/);
-     assert.match(await final.innerText(),/An inquiry does not confirm an appointment/);
-     assert.equal(await p.locator('a[href="'+booking+'"]').count(),0);
+     const conditions='Clinician availability and clinical fit must be confirmed before scheduling. An inquiry does not confirm an appointment.';
+     const conditionCopy=hero.locator('p').filter({hasText:conditions});
+     assert.equal(await conditionCopy.count(),1,path+' visible availability copy');
+     assert.equal(await conditionCopy.isVisible(),true);
+     assert.match(await final.textContent(),/Request a free 10–15 minute consultation/);
+     assert.equal(await p.locator('a[href*="/appointments/availability"]').count(),0);
      assert.doesNotMatch(await p.locator('main').innerText(),/Accepting new clients|Request an Appointment/i);
-     for(const a of [p.locator('header .header-cta a'),hero.getByRole('link',{name:'Inquire About Availability',exact:true}),final.getByRole('link',{name:'Inquire About Availability',exact:true}),p.locator('.sb-mobile-consultation-cta')]){
-      assert.equal(await a.count(),1);
-      assert.equal(await a.evaluate(e=>new URL(e.href).pathname+new URL(e.href).hash),'/contact.html#inquiry-form');
-      assert.equal(await a.textContent(),'Inquire About Availability');
+     const header=p.locator('header .header-cta a'), heroLink=hero.locator('a').filter({hasText:'Inquire About Availability'}),
+       finalLink=final.locator('a').filter({hasText:'Inquire About Availability'}), sticky=p.locator('.sb-mobile-consultation-cta');
+     for(const [name,a] of [['header',header],['hero',heroLink],['closing',finalLink],['sticky',sticky]]){
+      assert.equal(await a.count(),1,path+' '+name+' link exists');
+      assert.equal(await a.evaluate(e=>new URL(e.href).pathname+new URL(e.href).hash),'/contact.html#inquiry-form',name);
+      assert.equal(await a.textContent(),'Inquire About Availability',name);
      }
-     const sticky=p.locator('.sb-mobile-consultation-cta');
+     // Require the same focusability, visible geometry and accessible name for
+     // each rendered control; hidden desktop alternatives must stay hidden.
+     const checkRendered=async(a,name)=>{
+      assert.equal(await a.isVisible(),true,path+' '+name+' rendered');
+      assert.equal(await a.evaluate(e=>e.tabIndex>=0&&!e.closest('[inert],[aria-hidden="true"]')),true,name+' keyboard reachable');
+      assert.equal(await a.and(p.getByRole('link',{name:'Inquire About Availability',exact:true})).count(),1,name+' accessible name');
+      await a.evaluate(e=>e.scrollIntoView({block:'center',behavior:'instant'}));
+      await a.focus();assert.ok(await a.evaluate(e=>document.activeElement===e),name+' focus');
+      const r=await a.boundingBox();assert.ok(r&&r.width>0&&r.height>0&&r.x>=-1&&r.x+r.width<=width+1,name+' fits viewport');
+      await a.evaluate(e=>e.blur());
+     };
+     await checkRendered(heroLink,'hero');
      if(width<=760){
-      await p.evaluate(()=>window.scrollTo(0,Math.round(document.documentElement.scrollHeight*.35)));
-      await p.waitForFunction(()=>getComputedStyle(document.querySelector('.sb-mobile-consultation-cta')).visibility==='visible');
-      assert.equal(await sticky.getAttribute('aria-hidden'),null);
-      await final.getByRole('link',{name:'Inquire About Availability',exact:true}).scrollIntoViewIfNeeded();
-      await p.waitForFunction(()=>getComputedStyle(document.querySelector('.sb-mobile-consultation-cta')).visibility==='hidden');
+      assert.equal(await final.isVisible(),false,'existing phone closing-section policy');
+      assert.equal(await header.isVisible(),false,'existing phone header policy');
+      const visible=()=>p.waitForFunction(()=>{const e=document.querySelector('.sb-mobile-consultation-cta');return getComputedStyle(e).visibility==='visible'&&!e.hasAttribute('aria-hidden')&&!e.hasAttribute('inert');});
+      const hidden=()=>p.waitForFunction(()=>{const e=document.querySelector('.sb-mobile-consultation-cta');return getComputedStyle(e).visibility==='hidden'&&e.getAttribute('aria-hidden')==='true'&&e.tabIndex===-1&&e.hasAttribute('inert');});
+      await p.evaluate(()=>window.scrollTo({top:0,behavior:'instant'}));await hidden();
+      await p.evaluate(()=>{const main=document.querySelector('main'),hero=main.querySelector('.sb-standard-hero'),footer=document.querySelector('footer');const start=hero.getBoundingClientRect().bottom+scrollY,end=footer.getBoundingClientRect().top+scrollY-innerHeight;window.scrollTo({top:Math.round((start+end)/2),behavior:'instant'});});
+      await visible();await checkRendered(sticky,'sticky');
+      await heroLink.evaluate(e=>e.scrollIntoView({block:'center',behavior:'instant'}));await hidden();
+      await p.evaluate(()=>window.scrollTo({top:document.documentElement.scrollHeight,behavior:'instant'}));await hidden();
      }else{
       assert.equal(await sticky.isVisible(),false);
-     }
-     for(const a of [hero.getByRole('link',{name:'Inquire About Availability',exact:true}),final.getByRole('link',{name:'Inquire About Availability',exact:true})]){
-      await a.scrollIntoViewIfNeeded();await a.focus();assert.ok(await a.evaluate(e=>document.activeElement===e));
-      const r=await a.boundingBox();assert.ok(r&&r.x>=-1&&r.x+r.width<=width+1,'inquiry action must fit viewport');
+      const menu=p.locator('header .mobile-toggle');
+      if(!await header.isVisible()){
+       assert.equal(await menu.isVisible(),true,'compact header menu');
+       await menu.focus();await p.keyboard.press('Enter');
+       await checkRendered(header,'expanded header');
+       await menu.click();
+      }else await checkRendered(header,'desktop header');
+      await checkRendered(finalLink,'closing');
      }
     }else if(path==='group-therapy.html'){
      assert.match(await s.innerText(),/Currently Gathering Interest/i);
