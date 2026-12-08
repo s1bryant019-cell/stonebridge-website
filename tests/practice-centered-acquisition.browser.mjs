@@ -38,12 +38,23 @@ for(const [browserName,engine] of Object.entries({chromium,firefox,webkit})){
      assert.equal(await s.locator('a[href="team-founder.html"]').count(),1);
      if(path!=='team.html')assert.equal(await p.locator('#home-professional-services-title').count(),1);
     }else if(path==='team-jasmine-wilson.html'){
-     for(const selector of ['.jasmine-profile-rail-availability','#practical-details']){
-      const t=await p.locator(selector).innerText();
+     const schedules=p.locator('.jasmine-profile-rail-hours,#practical-details .cp-availability');
+     assert.equal(await schedules.count(),2);
+     let visibleSchedules=0;
+     for(const schedule of await schedules.all()){
+      const t=await schedule.evaluate(e=>e.textContent);
       assert.match(t,/Friday\s*4:00–6:00 PM CT/);
       assert.match(t,/Saturday\s*8:00 AM–12:00 PM CT/);
       assert.doesNotMatch(t,/Tuesday|planned practice|Hours pending|3:00–4:00 PM/i);
+      if(await schedule.isVisible()){
+       visibleSchedules++;
+       const box=await schedule.boundingBox();
+       assert.ok(box&&box.x>=-1&&box.x+box.width<=width+1,'visible schedule must fit viewport');
+       assert.match(await schedule.innerText(),/Friday\s*4:00–6:00 PM CT/i);
+       assert.match(await schedule.innerText(),/Saturday\s*8:00 AM–12:00 PM CT/i);
+      }
      }
+     assert.ok(visibleSchedules>0,'at least one schedule is rendered at every viewport');
      assert.match(await s.innerText(),/telehealth only/i);
      assert.match(await s.innerText(),/individual psychotherapy for adolescents ages 12 and older and adults/i);
      assert.match(await s.innerText(),/clinical fit and confirmed availability/);
