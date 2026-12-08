@@ -1,0 +1,67 @@
+name: Phase 3 exact-candidate remaining browser acceptance
+on:
+  push:
+    branches: ['qa/phase3-final-browser-recovery']
+permissions:
+  contents: read
+jobs:
+  browser:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 45
+    container:
+      image: mcr.microsoft.com/playwright:v1.64.1-noble
+      options: --ipc=host
+    steps:
+      - name: Check out approved candidate (not the QA workflow commit)
+        uses: actions/checkout@v4
+        with:
+          ref: '2723ead63d379c3e0944953b8aec6b5bc8699c56'
+          fetch-depth: 0
+      - name: Verify exact candidate and source identity with PR merge-test
+        run: |
+          set -eu
+          git config --global --add safe.directory "$GITHUB_WORKSPACE"
+          test "$(git rev-parse HEAD)" = '2723ead63d379c3e0944953b8aec6b5bc8699c56'
+          git fetch --quiet origin refs/pull/84/merge
+          test "$(git rev-parse HEAD^{tree})" = "$(git rev-parse FETCH_HEAD^{tree})"
+          mkdir -p release-candidate-proof
+          git rev-parse HEAD | tee release-candidate-proof/tested-commit.txt
+          git rev-parse HEAD^{tree} | tee release-candidate-proof/tested-tree.txt
+      - name: Install temporary Node test libraries only (browsers and OS dependencies preinstalled)
+        env:
+          PLAYWRIGHT_SKIP_BROWSER_DOWNLOAD: '1'
+        run: npm install --no-save --no-package-lock --no-audit --no-fund playwright@1.64.1 @axe-core/playwright http-server@14.1.1
+      - name: Confirm matching browser binaries
+        env:
+          HOME: /root
+        run: |
+          test "$(id -u)" = 0
+          test -d "$HOME" && test "$(stat -c %u "$HOME")" = "$(id -u)"
+          node --input-type=module -e "import {chromium,firefox,webkit} from 'playwright'; for(const [name,engine] of Object.entries({chromium,firefox,webkit})){const browser=await engine.launch({headless:true});console.log(name,browser.version());await browser.close()}"
+      - name: Execute only outstanding existing cross-browser and keyboard scripts
+        env:
+          HOME: /root
+        run: |
+          set -eu
+          node node_modules/http-server/bin/http-server . -a 127.0.0.1 -p 8001 -c-1 >/tmp/sb-remaining-qa.log 2>&1 &
+          server=$!
+          trap 'kill "$server" || true' EXIT
+          node --input-type=module -e "for(let i=0;i<30;i++){try{const r=await fetch('http://127.0.0.1:8001/new-clients.html');if(r.ok)process.exit(0)}catch{};await new Promise(r=>setTimeout(r,1000))}process.exit(1)"
+          mkdir -p /tmp/phase3-base
+          git archive '87e490bb94484c1418d94012d08856f09fe43c55' | tar -x -C /tmp/phase3-base
+          node node_modules/http-server/bin/http-server /tmp/phase3-base -a 127.0.0.1 -p 8882 -c-1 >/tmp/sb-phase3-base.log 2>&1 &
+          base_server=$!
+          trap 'kill "$server" "$base_server" || true' EXIT
+          node ops/capture-integrated-acceptance.mjs
+          node ops/release-candidate-crossbrowser.mjs
+          node ops/keyboard-pathways-crossbrowser.mjs
+      - name: Preserve exact candidate and browser evidence
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: phase3-remaining-browser-acceptance
+          path: |
+            release-candidate-proof/
+            visual-integrated-proof/
+          if-no-files-found: error
+          retention-days: 30
