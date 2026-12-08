@@ -1,0 +1,16 @@
+name: Phase 4 exact-candidate review using reusable infrastructure
+on:
+  push:
+    branches: ['qa/reusable-release-validation']
+    paths: ['.github/workflows/phase4-review.yml']
+permissions:
+  contents: read
+jobs:
+  acceptance:
+    uses: ./.github/workflows/reusable-browser-acceptance.yml
+    with:
+      candidate_sha: 'ed52d5e2f177f0173259121dc5e70d712effa173'
+      baseline_sha: '73f4ad3af5ff697c4b513f88cef21d26a9f5bdd1'
+      pr_number: 85
+      focused_script: 'tests/practice-centered-acquisition.browser.mjs'
+      evidence_name: 'phase4-exact-candidate-review'
