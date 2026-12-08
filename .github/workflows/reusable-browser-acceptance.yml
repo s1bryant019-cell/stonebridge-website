@@ -1,0 +1,103 @@
+name: Reusable exact-candidate browser acceptance
+on:
+  workflow_call:
+    inputs:
+      candidate_sha:
+        required: true
+        type: string
+      baseline_sha:
+        required: true
+        type: string
+      pr_number:
+        required: true
+        type: number
+      focused_script:
+        required: false
+        default: ''
+        type: string
+      evidence_name:
+        required: true
+        type: string
+permissions:
+  contents: read
+jobs:
+  browser:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 45
+    container:
+      image: mcr.microsoft.com/playwright:v1.64.1-noble
+      options: --ipc=host
+    defaults:
+      run:
+        shell: bash
+    env:
+      HOME: /root
+      CANDIDATE_SHA: ${{ inputs.candidate_sha }}
+      BASELINE_SHA: ${{ inputs.baseline_sha }}
+      PR_NUMBER: ${{ inputs.pr_number }}
+      FOCUSED_SCRIPT: ${{ inputs.focused_script }}
+    steps:
+      - name: Check out exact candidate
+        uses: actions/checkout@v4
+        with:
+          ref: ${{ inputs.candidate_sha }}
+          fetch-depth: 0
+      - name: Establish consistent Git and browser ownership and verify source identity
+        run: |
+          set -euo pipefail
+          export HOME=/root
+          test "$(id -u)" = 0
+          test -d "$HOME" && test "$(stat -c %u "$HOME")" = "$(id -u)"
+          git config --global --add safe.directory "$GITHUB_WORKSPACE"
+          git rev-parse --is-inside-work-tree
+          test "$(git rev-parse --show-toplevel)" = "$GITHUB_WORKSPACE"
+          test "$(git rev-parse HEAD)" = "$CANDIDATE_SHA"
+          git cat-file -e "$BASELINE_SHA^{commit}"
+          git fetch --quiet origin "refs/pull/$PR_NUMBER/merge"
+          test "$(git rev-parse HEAD^{tree})" = "$(git rev-parse FETCH_HEAD^{tree})"
+          mkdir -p release-candidate-proof visual-integrated-proof
+          git rev-parse HEAD | tee release-candidate-proof/tested-commit.txt
+          git rev-parse HEAD^{tree} | tee release-candidate-proof/tested-tree.txt
+          git diff --name-only "$BASELINE_SHA" HEAD | tee release-candidate-proof/changed-files.txt
+      - name: Install temporary Node test libraries only
+        env:
+          PLAYWRIGHT_SKIP_BROWSER_DOWNLOAD: '1'
+        run: npm install --no-save --no-package-lock --no-audit --no-fund playwright@1.64.1 @axe-core/playwright http-server@14.1.1
+      - name: Confirm all three installed engines
+        run: |
+          export HOME=/root
+          node --input-type=module -e "import {chromium,firefox,webkit} from 'playwright'; for(const [name,engine] of Object.entries({chromium,firefox,webkit})){const browser=await engine.launch({headless:true});console.log(name,browser.version());await browser.close()}"
+      - name: Serve exact candidate and baseline, execute acceptance without external submissions
+        run: |
+          set -euo pipefail
+          export HOME=/root
+          git config --global --add safe.directory "$GITHUB_WORKSPACE"
+          git rev-parse --is-inside-work-tree
+          test "$(git rev-parse HEAD)" = "$CANDIDATE_SHA"
+          git cat-file -e "$BASELINE_SHA^{commit}"
+          baseline="$(mktemp -d)"
+          git archive "$BASELINE_SHA" | tar -x -C "$baseline"
+          node node_modules/http-server/bin/http-server . -a 127.0.0.1 -p 8001 -c-1 >/tmp/sb-candidate.log 2>&1 &
+          server=$!
+          node node_modules/http-server/bin/http-server "$baseline" -a 127.0.0.1 -p 8882 -c-1 >/tmp/sb-baseline.log 2>&1 &
+          base_server=$!
+          trap 'kill "$server" "$base_server" || true' EXIT
+          node --input-type=module -e "for(const port of [8001,8882]){let ok=false;for(let i=0;i<30;i++){try{const r=await fetch('http://127.0.0.1:'+port+'/new-clients.html');if(r.ok){ok=true;break}}catch{};await new Promise(r=>setTimeout(r,1000))}if(!ok)process.exit(1)}"
+          if [ -n "$FOCUSED_SCRIPT" ]; then
+            test -f "$FOCUSED_SCRIPT"
+            node "$FOCUSED_SCRIPT"
+          fi
+          node ops/capture-integrated-acceptance.mjs
+          node ops/release-candidate-crossbrowser.mjs
+          node ops/keyboard-pathways-crossbrowser.mjs
+      - name: Preserve exact-candidate evidence
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: ${{ inputs.evidence_name }}
+          path: |
+            release-candidate-proof/
+            visual-integrated-proof/
+            phase*-proof/
+          retention-days: 30
+          if-no-files-found: error
