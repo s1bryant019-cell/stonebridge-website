@@ -1361,6 +1361,43 @@ html body.clinicians-page[data-professional-hub] .clinicians-hero.sb-standard-he
   .clinicians-page .hub-service-heading .hub-fee{margin-top:8px}
   .clinicians-page .hub-service .btn,.clinicians-page .hub-organizations .btn,.clinicians-page .hub-groups .clinicians-group-option .btn{width:100%;justify-content:center}
   .clinicians-page .hub-groups .clinicians-group-options{grid-template-columns:minmax(0,1fr)}
+  /* Allow enlarged text to wrap rather than impose a min-content width on
+     narrow grids or overflow the existing hero and inquiry controls. */
+  .clinicians-page[data-professional-hub] main,
+  .clinicians-page[data-professional-hub] main section,
+  .clinicians-page[data-professional-hub] main nav,
+  .clinicians-page[data-professional-hub] main .clinicians-shell,
+  .clinicians-page[data-professional-hub] main .clinicians-cta-inner,
+  .clinicians-page[data-professional-hub] main .clinicians-cta-inner > *,
+  .clinicians-page[data-professional-hub] main .hub-overview-grid > *,
+  .clinicians-page[data-professional-hub] main .hub-section-heading,
+  .clinicians-page[data-professional-hub] main .hub-service-content,
+  .clinicians-page[data-professional-hub] main .clinicians-consultation-cta,
+  .clinicians-page[data-professional-hub] main .clinicians-group-option > *,
+  .clinicians-page[data-professional-hub] main .clinicians-scope-layout > *,
+  .clinicians-page[data-professional-hub] main .clinicians-scope-row > *{
+    min-width:0;overflow-wrap:anywhere;word-break:normal;
+  }
+  .clinicians-page[data-professional-hub] main h1,
+  .clinicians-page[data-professional-hub] main h2,
+  .clinicians-page[data-professional-hub] main h3,
+  .clinicians-page[data-professional-hub] main p,
+  .clinicians-page[data-professional-hub] main li,
+  .clinicians-page[data-professional-hub] main a,
+  .clinicians-page[data-professional-hub] main .clinicians-group-audience{
+    overflow-wrap:anywhere;min-width:0;
+  }
+  .clinicians-page[data-professional-hub] main .clinicians-cta-inner{grid-template-columns:minmax(0,1fr)}
+  .clinicians-page[data-professional-hub] main .clinicians-hero-actions{max-width:100%;min-width:0}
+  .clinicians-page[data-professional-hub] main .clinicians-hero-actions .btn,
+  .clinicians-page[data-professional-hub] main .clinicians-cta .btn,
+  .clinicians-page[data-professional-hub] main .hub-service .btn,
+  .clinicians-page[data-professional-hub] main .hub-organizations .btn,
+  .clinicians-page[data-professional-hub] main .hub-groups .btn{
+    display:flex;min-width:0;max-width:100%;white-space:normal!important;
+    overflow-wrap:anywhere;flex-shrink:1;
+  }
+
   .clinicians-page .hub-service .clinicians-service-details{grid-template-columns:minmax(0,1fr)}
 }
 </style>
