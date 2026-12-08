@@ -372,6 +372,8 @@
   }
 
   function refineProfessionals() {
+    // The hub's static HTML is authoritative, including its service anchors and inquiry links.
+    if (document.body && document.body.hasAttribute('data-professional-hub')) return;
     var overview = document.querySelector('.clinicians-overview-grid');
     if (overview) {
       overview.classList.add('refined-professional-nav');
@@ -416,7 +418,8 @@
     }
     var script = document.createElement('script');
     script.id = 'stonebridge-script-core';
-    script.src = 'script-core.js?v=20261208navphase2';
+    script.src = document.body && document.body.hasAttribute('data-professional-hub')
+      ? 'script-core.js?v=20261208navphase2-hubphase3' : 'script-core.js?v=20261208navphase2';
     script.async = false;
     if (typeof onReady === 'function') {
       script.addEventListener('load', onReady, { once: true });

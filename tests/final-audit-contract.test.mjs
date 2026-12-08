@@ -11,7 +11,7 @@ test("every HTML page loads the current sticky-visibility script with targeted c
   assert.ok(paths.length >= 24);
   for (const path of paths) {
     const found = read(path).match(/src="script\.js\?v=([^"]+)"/g) ?? [];
-    const version = "20261208navphase2";
+    const version = path === "for-clinicians.html" ? "20261208navphase2-hubphase3" : "20261208navphase2";
     assert.deepEqual(found, ['src="script.js?v=' + version + '"'], path);
     assert.ok(read(path).includes('<main'), path + " main present");
   }
