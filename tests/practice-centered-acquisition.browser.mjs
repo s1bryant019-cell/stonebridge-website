@@ -4,7 +4,7 @@ import AxeBuilder from '@axe-core/playwright';
 import fs from 'node:fs';
 const base='http://127.0.0.1:8001',out='phase4-proof';
 const booking='https://www.therapyportal.com/p/stonebridge60634/appointments/availability/';
-const paths=['team-founder.html','home-current.html','index.html','team.html','adult-therapy.html','adolescent-therapy.html','new-clients.html'];
+const paths=['team-founder.html','home-current.html','index.html','team.html','adult-therapy.html','adolescent-therapy.html','new-clients.html','team-jasmine-wilson.html'];
 const widths=[1440,1280,768,390,320];
 const rows=[];
 fs.mkdirSync(out,{recursive:true});
@@ -20,7 +20,7 @@ for(const [browserName,engine] of Object.entries({chromium,firefox,webkit})){
     const response=await p.goto(base+'/'+path,{waitUntil:'load'});assert.equal(response.status(),200);
     await p.waitForFunction(()=>document.getElementById('stonebridge-script-core')&&document.querySelector('header.sb-global-header'));
     await p.evaluate(()=>document.fonts.ready);
-    const section=path==='team-founder.html'?'section[aria-labelledby="founder-psychotherapy-availability-title"]':path==='team.html'?'#clinicians':path==='index.html'||path==='home-current.html'?'.home-clinicians':path==='new-clients.html'?'.access-template-section':'section[aria-labelledby="individual-clinicians-title"]';
+    const section=path==='team-founder.html'?'section[aria-labelledby="founder-psychotherapy-availability-title"]':path==='team.html'?'#clinicians':path==='index.html'||path==='home-current.html'?'.home-clinicians':path==='new-clients.html'?'.access-template-section':path==='team-jasmine-wilson.html'?'#practical-details':'section[aria-labelledby="individual-clinicians-title"]';
     const s=p.locator(section);
     assert.equal(await s.count(),1,path);
     if(path==='team-founder.html'){
@@ -33,10 +33,21 @@ for(const [browserName,engine] of Object.entries({chromium,firefox,webkit})){
       const r=await a.boundingBox();assert.ok(r.width>0&&r.height>0&&r.x>=-1&&r.x+r.width<=width+1,label+' visible');
      }
     }else if(['team.html','home-current.html','index.html'].includes(path)){
-     assert.deepEqual(await s.locator('[data-clinician]').evaluateAll(es=>es.map(e=>[e.dataset.clinician,e.dataset.availability])),[['wilson','accepting-new-clients'],['bryant','caseload-full']]);
+     assert.deepEqual(await s.locator('[data-clinician]').evaluateAll(es=>es.map(e=>[e.dataset.clinician,e.dataset.availability])),[['bryant','caseload-full'],['wilson','accepting-new-clients']]);
      assert.equal(await s.locator('a[href="team-jasmine-wilson.html"]').count(),1);
      assert.equal(await s.locator('a[href="team-founder.html"]').count(),1);
      if(path!=='team.html')assert.equal(await p.locator('#home-professional-services-title').count(),1);
+    }else if(path==='team-jasmine-wilson.html'){
+     for(const selector of ['.jasmine-profile-rail-availability','#practical-details']){
+      const t=await p.locator(selector).innerText();
+      assert.match(t,/Friday\s*4:00–6:00 PM CT/);
+      assert.match(t,/Saturday\s*8:00 AM–12:00 PM CT/);
+      assert.doesNotMatch(t,/Tuesday|planned practice|Hours pending|3:00–4:00 PM/i);
+     }
+     assert.match(await s.innerText(),/telehealth only/i);
+     assert.match(await s.innerText(),/individual psychotherapy for adolescents ages 12 and older and adults/i);
+     assert.match(await s.innerText(),/clinical fit and confirmed availability/);
+     assert.equal(await p.locator('main [data-clinician="wilson"][data-availability="accepting-new-clients"]').count(),2);
     }else if(path==='new-clients.html'){
      assert.match(await p.locator('.access-hero').innerText(),/Stonebridge welcomes new psychotherapy inquiries/);
      assert.match(await p.locator('.access-hero').innerText(),/Dr. Bryant's personal psychotherapy caseload is currently full/);
@@ -45,7 +56,7 @@ for(const [browserName,engine] of Object.entries({chromium,firefox,webkit})){
      assert.match(await s.innerText(),/without your knowledge and consent/);
     }else{
      const links=await s.locator('a').evaluateAll(es=>es.map(e=>e.getAttribute('href')));
-     assert.deepEqual(links,['team-jasmine-wilson.html','team-founder.html']);
+     assert.deepEqual(links,['team-founder.html','team-jasmine-wilson.html']);
      assert.match(await s.innerText(),/Accepting New Clients/);
      assert.match(await s.innerText(),/subject to clinical fit and confirmed availability/);
      assert.match(await s.innerText(),/Psychotherapy Caseload Currently Full/);
