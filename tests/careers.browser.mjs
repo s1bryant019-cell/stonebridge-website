@@ -18,8 +18,20 @@ for(const [name,engine] of Object.entries({chromium,firefox,webkit})){
    await page.evaluate(()=>document.fonts.ready);
    const role=page.locator('.careers-position');
    assert.equal(await role.count(),1);
-   assert.equal(await role.locator('button').isDisabled(),true);
-   assert.equal(await role.locator('a[href*="indeed.com"]').count(),0);
+   const apply=role.getByRole('link',{name:'View Full Position & Apply on Indeed'});
+   assert.equal(await apply.count(),1);
+   assert.equal(await apply.getAttribute('href'),'https://www.indeed.com/viewjob?jk=c611e2a12b9f6895&from=shareddesktop_copy');
+   assert.equal(await apply.getAttribute('target'),'_blank');
+   assert.match(await apply.getAttribute('rel'),/noopener noreferrer/);
+   assert.equal(await apply.isEnabled(),true);
+   assert.equal(await role.getAttribute('data-application-status'),'open');
+   if(width===1440||width===390){
+    await ctx.route('https://www.indeed.com/viewjob?jk=c611e2a12b9f6895&from=shareddesktop_copy',route=>route.fulfill({status:200,contentType:'text/html',body:'<h1>Mock Indeed destination — no application submitted</h1>'}));
+    const [popup]=await Promise.all([page.waitForEvent('popup'),apply.click()]);
+    await popup.waitForLoadState('domcontentloaded');
+    assert.equal(popup.url(),'https://www.indeed.com/viewjob?jk=c611e2a12b9f6895&from=shareddesktop_copy');
+    await popup.close();
+   }
    assert.equal(await page.locator('main form').count(),0);
    assert.equal(await page.locator('main h1').count(),1);
    const title=page.locator('#lcpc-position-title');
@@ -27,7 +39,7 @@ for(const [name,engine] of Object.entries({chromium,firefox,webkit})){
    const img=role.locator('img');await img.scrollIntoViewIfNeeded();await img.evaluate(async e=>{await e.decode()});
    const failures=await page.locator('main').evaluate(main=>{
     const errors=[];
-    for(const el of main.querySelectorAll('.careers-position .clinician-details h3,.careers-position .clinician-focus li,.careers-position .clinician-details p,.careers-application button,.careers-future h2,.careers-future li,.careers-future p')){
+    for(const el of main.querySelectorAll('.careers-position .clinician-details h3,.careers-position .clinician-focus li,.careers-position .clinician-details p,.careers-application a,.careers-future h2,.careers-future li,.careers-future p')){
      const r=el.getBoundingClientRect(); const panel=el.closest('.careers-position,.careers-future').getBoundingClientRect();
      if(r.width<=0||r.height<=0||r.left<panel.left-1||r.right>panel.right+1||r.top<panel.top-1||r.bottom>panel.bottom+1||el.scrollWidth>el.clientWidth+2) errors.push(el.textContent.trim().slice(0,80));
     }
