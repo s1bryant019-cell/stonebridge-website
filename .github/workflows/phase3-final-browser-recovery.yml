@@ -47,11 +47,13 @@ jobs:
           server=$!
           trap 'kill "$server" || true' EXIT
           node --input-type=module -e "for(let i=0;i<30;i++){try{const r=await fetch('http://127.0.0.1:8001/new-clients.html');if(r.ok)process.exit(0)}catch{};await new Promise(r=>setTimeout(r,1000))}process.exit(1)"
+          git config --global --add safe.directory "$GITHUB_WORKSPACE"
           mkdir -p /tmp/phase3-base
           git archive '87e490bb94484c1418d94012d08856f09fe43c55' | tar -x -C /tmp/phase3-base
           node node_modules/http-server/bin/http-server /tmp/phase3-base -a 127.0.0.1 -p 8882 -c-1 >/tmp/sb-phase3-base.log 2>&1 &
           base_server=$!
           trap 'kill "$server" "$base_server" || true' EXIT
+          node --input-type=module -e "for(let i=0;i<30;i++){try{const r=await fetch('http://127.0.0.1:8882/new-clients.html');if(r.ok)process.exit(0)}catch{};await new Promise(r=>setTimeout(r,1000))}process.exit(1)"
           node ops/capture-integrated-acceptance.mjs
           node ops/release-candidate-crossbrowser.mjs
           node ops/keyboard-pathways-crossbrowser.mjs
