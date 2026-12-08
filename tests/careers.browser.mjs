@@ -8,7 +8,7 @@ fs.mkdirSync('artifacts/careers',{recursive:true});
 for(const [name,engine] of Object.entries({chromium,firefox,webkit})){
  const browser=await engine.launch();
  try {
-  for(const width of [1880,1440,1280,1081,1080,768,390,320]){
+  for(const width of [1880,1440,1439,1280,1081,1080,768,390,320]){
    const ctx=await browser.newContext({viewport:{width,height:900}});
    await ctx.route('**/*',route=>route.request().url().startsWith(base+'/')?route.continue():route.abort());
    const page=await ctx.newPage();
@@ -69,6 +69,83 @@ for(const [name,engine] of Object.entries({chromium,firefox,webkit})){
    console.log('PASS careers '+name+' '+width);
    await ctx.close();
   }
+  // Phase 2: exercise the actual shared navigation in every supported engine.
+  const expected=['index.html','about.html','team.html','services.html','new-clients.html','fees-insurance.html','for-clinicians.html','forensic.html','careers.html','portal.html'];
+  for(const width of [1880,1440,1439,1280,1081,768,390,320]){
+   const ctx=await browser.newContext({viewport:{width,height:width===390?844:width===320?568:900}});
+   await ctx.route('**/*',route=>route.request().url().startsWith(base+'/')?route.continue():route.abort());
+   const page=await ctx.newPage();
+   for(const path of ['home-current.html','for-clinicians.html','forensic.html','new-clients.html']){
+    const response=await page.goto(base+'/'+path,{waitUntil:'load'});
+    assert.equal(response.status(),200,path);
+    await page.waitForFunction(()=>document.getElementById('stonebridge-script-core')&&document.querySelector('header .menu > a[href="forensic.html"]'));
+    await page.evaluate(()=>document.fonts.ready);
+    const header=page.locator('header.site-header');
+    const links=header.locator('.menu > a');
+    assert.deepEqual(await links.evaluateAll(es=>es.map(e=>e.getAttribute('href'))),expected,path);
+    assert.equal(await header.locator('.menu > a[href="for-clinicians.html"]').innerText(),'Professional Services');
+    assert.equal(await header.locator('.menu > a[href="forensic.html"]').innerText(),'Forensic Services');
+    assert.equal(await page.locator('footer a[href="for-clinicians.html"]').innerText(),'Professional Services');
+    assert.equal(await page.locator('footer a[href="forensic.html"]').innerText(),'Forensic Services');
+    if(path==='home-current.html')assert.equal(await page.locator('.home-professional-services').count(),1);
+    else {
+      assert.equal(await header.locator('.menu > a[aria-current="page"]').count(),1);
+      assert.equal(await header.locator('.menu > a[aria-current="page"]').getAttribute('href'),path);
+    }
+    const toggle=header.locator('.mobile-toggle');
+    const compact=width<1440;
+    assert.equal(await toggle.isVisible(),compact,name+' '+width+' breakpoint');
+    if(compact){
+      await toggle.focus();await page.keyboard.press('Enter');
+      assert.equal(await toggle.getAttribute('aria-expanded'),'true');
+      const controlled=await toggle.getAttribute('aria-controls');
+      assert.equal(await header.locator('#'+controlled).count(),1);
+    }
+    const geometry=await header.evaluate(el=>{
+      const links=[...el.querySelectorAll('.menu > a,.brand-link,.header-cta a,.mobile-toggle')].filter(a=>a.getClientRects().length&&getComputedStyle(a).visibility!=='hidden');
+      const rects=links.map(a=>({name:a.textContent.trim()||a.getAttribute('aria-label'),r:a.getBoundingClientRect()}));
+      const bad=rects.filter(x=>x.r.left<0||x.r.right>innerWidth+1||x.r.width<=0||x.r.height<=0).map(x=>x.name);
+      if(document.documentElement.scrollWidth>innerWidth+1)bad.push('page overflow');
+      if(innerWidth>=1440){
+       for(let i=0;i<rects.length;i++)for(let j=i+1;j<rects.length;j++){
+        const a=rects[i].r,b=rects[j].r;
+        if(Math.min(a.right,b.right)-Math.max(a.left,b.left)>1&&Math.min(a.bottom,b.bottom)-Math.max(a.top,b.top)>1)bad.push(rects[i].name+' overlaps '+rects[j].name);
+       }
+      }
+      return bad;
+    });
+    assert.deepEqual(geometry,[],name+' '+path+' '+width+' geometry');
+    for(const href of ['for-clinicians.html','forensic.html','careers.html','portal.html','new-clients.html']){
+      const a=header.locator('.menu > a[href="'+href+'"]');
+      await a.scrollIntoViewIfNeeded();await a.focus();
+      assert.equal(await a.evaluate(e=>document.activeElement===e),true);
+      assert.ok(await a.evaluate(e=>{const r=e.getBoundingClientRect();const x=Math.max(0,Math.min(innerWidth-1,r.left+r.width/2)),y=Math.max(0,Math.min(innerHeight-1,r.top+r.height/2));return e.contains(document.elementFromPoint(x,y));}),name+' '+path+' '+width+' '+href+' unobstructed');
+    }
+    if(path==='home-current.html'&&[1440,1280,390].includes(width)){
+      await page.evaluate(()=>{document.activeElement?.blur();scrollTo(0,0);const m=document.querySelector('header .menu-wrap');if(m)m.scrollTop=0;});
+      const axe=await new AxeBuilder({page}).include('header.site-header').withTags(['wcag2a','wcag2aa','wcag21a','wcag21aa']).analyze();
+      assert.deepEqual(axe.violations.map(v=>({id:v.id,nodes:v.nodes.map(n=>n.target)})),[],name+' '+width+' navigation accessibility');
+      await page.screenshot({path:'artifacts/careers/phase2-nav-'+name+'-'+width+'.png',animations:'disabled'});
+    }
+    if(compact){
+      await page.keyboard.press('Escape');
+      assert.equal(await toggle.getAttribute('aria-expanded'),'false');
+      assert.equal(await toggle.evaluate(e=>document.activeElement===e),true);
+      assert.equal(await header.locator('.menu > a[href="forensic.html"]').isVisible(),false);
+    }
+    console.log('PASS phase2 navigation '+name+' '+path+' '+width);
+   }
+   // Prove both new navigation routes work, rather than checking only hrefs.
+   await page.goto(base+'/home-current.html',{waitUntil:'load'});
+   const toggle=page.locator('header .mobile-toggle');
+   if(await toggle.isVisible())await toggle.click();
+   await page.locator('header .menu > a[href="for-clinicians.html"]').click();
+   await page.waitForURL('**/for-clinicians.html');
+   if(await toggle.isVisible())await toggle.click();
+   await page.locator('header .menu > a[href="forensic.html"]').click();
+   await page.waitForURL('**/forensic.html');
+   await ctx.close();
+  }
   if(name==='chromium'){
    for(const width of [1440,1081,390]){
     const ctx=await browser.newContext({viewport:{width,height:900}});
@@ -93,6 +170,9 @@ for(const [name,engine] of Object.entries({chromium,firefox,webkit})){
      const toggle=page.locator('header .mobile-toggle');
      if(await toggle.isVisible()){await toggle.click();await menu.scrollIntoViewIfNeeded();}
      assert.equal(await menu.isVisible(),true,path+' '+width+' link');
+     assert.deepEqual(await page.locator('header .menu > a').evaluateAll(es=>es.map(e=>e.getAttribute('href'))),expected,path);
+     assert.equal(await page.locator('footer a[href="for-clinicians.html"]').innerText(),'Professional Services');
+     assert.equal(await page.locator('footer a[href="forensic.html"]').innerText(),'Forensic Services');
      const overflow=await page.locator('header').evaluate(header=>Array.from(header.querySelectorAll('.menu>a, .brand-link, .header-cta a')).filter(e=>e.getClientRects().length&&(e.getBoundingClientRect().left<0||e.getBoundingClientRect().right>innerWidth+1)).map(e=>e.textContent));
      assert.deepEqual(overflow,[],path+' '+width+' header overflow');
      console.log('PASS nav/footer '+path+' '+width);
