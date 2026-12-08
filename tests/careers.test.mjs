@@ -2,13 +2,14 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import fs from 'node:fs';
 const read = path => fs.readFileSync(new URL('../'+path,import.meta.url),'utf8');
-const listing='https://www.indeed.com/job/licensed-clinical-professional-counselor-lcpc-c611e2a12b9f6895';
+const listing='https://www.indeed.com/viewjob?jk=c611e2a12b9f6895&amp;from=shareddesktop_copy';
 const pages=['home-current.html','index.html','about.html','team.html','team-founder.html','team-jasmine-wilson.html','services.html','adult-therapy.html','adolescent-therapy.html','individual-therapy.html','couples-therapy.html','family-therapy.html','parent-support.html','group-therapy.html','fees-insurance.html','for-clinicians.html','portal.html','contact.html','privacy-information.html','careers.html','new-clients.html','assessment.html','forensic.html'];
-test('LCPC opportunity has owner-approved details and a pending, non-navigable Indeed action',()=>{
+test('LCPC opportunity has owner-approved details and an active Indeed application link',()=>{
  const h=read('careers.html');
- for(const expected of ['Licensed Clinical Professional Counselor (LCPC)','Private Practice &amp; Clinical Leadership Opportunity','Oak Brook, Illinois','Part-time with potential for growth','Anticipated start: February 2027','Estimated $65–$95 per reimbursed clinical session','Telehealth and anticipated in-person opportunities','Additional compensation for approved clinical supervision and training responsibilities','independently licensed LCPC','referral relationships','billing, credentialing, administrative infrastructure','office availability and caseload volume are not guaranteed','data-application-status="pending"','data-application-url="'+listing+'"','Applications are not yet open.']) assert.ok(h.includes(expected),expected);
- assert.match(h,/<button[^>]*disabled[^>]*>View Full Position &amp; Apply on Indeed<\/button>/);
- assert.doesNotMatch(h,/<a[^>]*href="https:\/\/www\.indeed\.com|therapist-dcc3ac4028419732|\$55–\$95\/hour/);
+ for(const expected of ['Licensed Clinical Professional Counselor (LCPC)','Private Practice &amp; Clinical Leadership Opportunity','Oak Brook, Illinois','Part-time with potential for growth','Anticipated start: February 2027','Estimated $65–$95 per reimbursed clinical session','Telehealth and anticipated in-person opportunities','Additional compensation for approved clinical supervision and training responsibilities','independently licensed LCPC','referral relationships','billing, credentialing, administrative infrastructure','office availability and caseload volume are not guaranteed','data-application-status="open"','data-application-url="'+listing+'"','Applications are managed through Indeed.']) assert.ok(h.includes(expected),expected);
+ assert.ok(h.includes('href="'+listing+'" target="_blank" rel="noopener noreferrer" aria-describedby="lcpc-application-status">View Full Position &amp; Apply on Indeed</a>'));
+ assert.equal((h.match(/<a[^>]*href="https:\/\/www\.indeed\.com/g)||[]).length,1);
+ assert.doesNotMatch(h,/therapist-dcc3ac4028419732|\$55–\$95\/hour|Applications pending|Applications are not yet open/);
  assert.doesNotMatch(h,/<form\b/);
 });
 test('future pathways are separate from current recruitment and not advertised as open',()=>{
