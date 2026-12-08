@@ -1,0 +1,122 @@
+name: Phase 1 homepage professional services focused QA
+on:
+  push:
+    branches: ['qa/home-professional-services-phase1']
+permissions:
+  contents: read
+jobs:
+  validate:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Verify exact additive changes and preserved homepage structure
+        run: |
+          node --input-type=module <<'JS'
+          import assert from 'node:assert/strict';
+          import fs from 'node:fs';
+          import {execFileSync} from 'node:child_process';
+          const base='2b3210b516d5851e3a033fdcf255c3357cdb723f';
+          const target='31f630e7add4f8ec85dc9ef94578398200c18c16';
+          assert.deepEqual(execFileSync('git',['diff','--name-only',base,target],{encoding:'utf8'}).trim().split('\n'),['home-current.html','index.html']);
+          for(const file of ['home-current.html','index.html']){
+            const source=fs.readFileSync(file,'utf8');
+            const original=execFileSync('git',['show',base+':'+file],{encoding:'utf8'});
+            const section=source.match(/    <section class="home-professional-services"[\s\S]*?<\/section>\n\n/)?.[0];
+            const css=source.match(/<style id="stonebridge-home-professional-services-phase1">[\s\S]*?<\/style>\n/)?.[0];
+            assert.ok(section && css);
+            assert.equal(source.replace(section,'').replace(css,''),original,file+' unchanged original');
+            assert.match(section,/href="\/for-clinicians\.html">Explore Professional Services/);
+            assert.match(section,/href="\/forensic\.html">Explore Forensic Services/);
+            assert.equal((section.match(/<li>/g)||[]).length,10);
+            assert.ok(source.indexOf('class="home-clinicians"')<source.indexOf(section)&&source.indexOf(section)<source.indexOf('class="home-perspective"'));
+            assert.ok(source.includes('Psychotherapy Caseload Currently Full'));
+            console.log('PASS additive-only '+file);
+          }
+          JS
+      - run: npm test
+      - run: npm install --no-save --no-package-lock playwright@1.64.1 @axe-core/playwright
+      - run: npx playwright install --with-deps chromium
+      - name: Browser containment, semantic structure, keyboard focus and link destinations
+        run: |
+          python3 -m http.server 4173 --bind 127.0.0.1 >/tmp/phase1-http.log 2>&1 &
+          for i in {1..20}; do curl -fsS http://127.0.0.1:4173/home-current.html >/dev/null && break; sleep 1; done
+          mkdir -p artifacts/phase1
+          node --input-type=module <<'JS'
+          import assert from 'node:assert/strict';
+          import {chromium} from 'playwright';
+          import AxeBuilder from '@axe-core/playwright';
+          const base='http://127.0.0.1:4173';
+          const browser=await chromium.launch();
+          try{
+            for(const file of ['home-current.html','index.html']){
+              for(const width of [1880,1440,1024,861,860,768,390,320]){
+                const context=await browser.newContext({viewport:{width,height:900}});
+                await context.route('**/*',route=>route.request().url().startsWith(base+'/')?route.continue():route.abort());
+                const page=await context.newPage();
+                const response=await page.goto(base+'/'+file,{waitUntil:'load'});
+                assert.equal(response.status(),200);
+                await page.evaluate(()=>document.fonts.ready);
+                const section=page.locator('.home-professional-services');
+                assert.equal(await section.count(),1);
+                assert.equal(await page.locator('main h1').count(),1);
+                assert.equal(await section.locator('h2').count(),1);
+                assert.equal(await section.locator('h3').count(),2);
+                assert.equal(await section.locator('li').count(),10);
+                const result=await section.evaluate(el=>{
+                  const bounds=el.getBoundingClientRect();
+                  const cards=Array.from(el.querySelectorAll('.home-professional-card'));
+                  const rects=cards.map(x=>x.getBoundingClientRect());
+                  const out=[];
+                  for(const node of el.querySelectorAll('h2,h3,p,li,a')){
+                    const r=node.getBoundingClientRect();
+                    const parent=node.closest('.home-professional-card')?.getBoundingClientRect()||bounds;
+                    if(r.left<parent.left-1||r.right>parent.right+1||r.top<parent.top-1||r.bottom>parent.bottom+1||r.width<=0||r.height<=0||node.scrollWidth>node.clientWidth+2)out.push(node.textContent.trim().slice(0,80));
+                  }
+                  if(document.documentElement.scrollWidth>innerWidth+1)out.push('page overflow');
+                  const prev=el.previousElementSibling.getBoundingClientRect(),next=el.nextElementSibling.getBoundingClientRect();
+                  if(prev.bottom>bounds.top+1||next.top<bounds.bottom-1)out.push('adjacent section overlap');
+                  return {out,columns:Math.abs(rects[0].top-rects[1].top)<2?2:1,alignment:Math.abs(rects[0].bottom-rects[1].bottom)<2};
+                });
+                assert.deepEqual(result.out,[],file+' '+width);
+                assert.equal(result.columns,width>860?2:1);
+                if(width>860)assert.equal(result.alignment,true);
+                const links=section.getByRole('link');
+                assert.equal(await links.count(),2);
+                for(const [i,dest] of ['/for-clinicians.html','/forensic.html'].entries()){
+                  const a=links.nth(i);
+                  assert.equal(await a.getAttribute('href'),dest);
+                  assert.equal(await a.evaluate(e=>e.tabIndex),0);
+                  assert.equal(await a.isVisible(),true);
+                  await a.focus();
+                  assert.equal(await a.evaluate(e=>document.activeElement===e),true);
+                  assert.ok(await a.evaluate(e=>e.getBoundingClientRect().height)>=44);
+                  if(width===1440){
+                    const nav=await Promise.all([page.waitForURL(base+dest),a.press('Enter')]);
+                    assert.equal(page.url(),base+dest);
+                    await page.goBack({waitUntil:'load'});
+                  }
+                }
+                const axe=await new AxeBuilder({page}).include('.home-professional-services').withTags(['wcag2a','wcag2aa','wcag21a','wcag21aa']).analyze();
+                assert.deepEqual(axe.violations.map(x=>({id:x.id,nodes:x.nodes.map(n=>n.target)})),[],file+' '+width+' accessibility');
+                if(file==='home-current.html'&&[1440,1024,768,390,320].includes(width)){
+                  await page.evaluate(()=>document.activeElement?.blur());
+                  await section.screenshot({path:'artifacts/phase1/section-'+width+'.png',animations:'disabled'});
+                  if(width===1440||width===390)await page.screenshot({path:'artifacts/phase1/home-'+width+'.png',fullPage:true,animations:'disabled'});
+                }
+                console.log('PASS '+file+' '+width+'px: '+result.columns+' column(s), no clipping, links and focus, zero axe violations');
+                await context.close();
+              }
+            }
+          }finally{await browser.close()}
+          JS
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: phase1-homepage-review
+          path: artifacts/phase1/
+          if-no-files-found: ignore
