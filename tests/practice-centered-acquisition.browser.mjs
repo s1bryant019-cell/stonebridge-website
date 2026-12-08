@@ -5,6 +5,9 @@ import fs from 'node:fs';
 const base='http://127.0.0.1:8001',out='phase4-proof';
 const booking='https://www.therapyportal.com/p/stonebridge60634/appointments/availability/';
 const paths=['team-founder.html','home-current.html','index.html','team.html','adult-therapy.html','adolescent-therapy.html','new-clients.html','team-jasmine-wilson.html'];
+const availabilityPages={'couples-therapy.html':'couples','family-therapy.html':'family','parent-support.html':'parent'};
+const inquiry='contact.html#inquiry-form';
+paths.push(...Object.keys(availabilityPages),'group-therapy.html');
 const widths=[1440,1280,768,390,320];
 const rows=[];
 fs.mkdirSync(out,{recursive:true});
@@ -20,10 +23,41 @@ for(const [browserName,engine] of Object.entries({chromium,firefox,webkit})){
     const response=await p.goto(base+'/'+path,{waitUntil:'load'});assert.equal(response.status(),200);
     await p.waitForFunction(()=>document.getElementById('stonebridge-script-core')&&document.querySelector('header.sb-global-header'));
     await p.evaluate(()=>document.fonts.ready);
-    const section=path==='team-founder.html'?'section[aria-labelledby="founder-psychotherapy-availability-title"]':path==='team.html'?'#clinicians':path==='index.html'||path==='home-current.html'?'.home-clinicians':path==='new-clients.html'?'.access-template-section':path==='team-jasmine-wilson.html'?'#practical-details':'section[aria-labelledby="individual-clinicians-title"]';
+    const modality=availabilityPages[path];
+    const section=modality?'.'+modality+'-hero':path==='group-therapy.html'?'#groups-forming':path==='team-founder.html'?'section[aria-labelledby="founder-psychotherapy-availability-title"]':path==='team.html'?'#clinicians':path==='index.html'||path==='home-current.html'?'.home-clinicians':path==='new-clients.html'?'.access-template-section':path==='team-jasmine-wilson.html'?'#practical-details':'section[aria-labelledby="individual-clinicians-title"]';
     const s=p.locator(section);
     assert.equal(await s.count(),1,path);
-    if(path==='team-founder.html'){
+    if(modality){
+     const hero=s, final=p.locator('.'+modality+'-cta');
+     assert.equal(await p.locator('main .sb-utility-strip__item').filter({hasText:'Inquire About Availability'}).count(),1);
+     assert.match(await hero.innerText(),/Clinician availability and clinical fit must be confirmed before scheduling/);
+     assert.match(await final.innerText(),/An inquiry does not confirm an appointment/);
+     assert.equal(await p.locator('a[href="'+booking+'"]').count(),0);
+     assert.doesNotMatch(await p.locator('main').innerText(),/Accepting new clients|Request an Appointment/i);
+     for(const a of [p.locator('header .header-cta a'),hero.getByRole('link',{name:'Inquire About Availability',exact:true}),final.getByRole('link',{name:'Inquire About Availability',exact:true}),p.locator('.sb-mobile-consultation-cta')]){
+      assert.equal(await a.count(),1);
+      assert.equal(await a.evaluate(e=>new URL(e.href).pathname+new URL(e.href).hash),'/contact.html#inquiry-form');
+      assert.equal(await a.textContent(),'Inquire About Availability');
+     }
+     const sticky=p.locator('.sb-mobile-consultation-cta');
+     if(width<=760){
+      await p.evaluate(()=>window.scrollTo(0,Math.round(document.documentElement.scrollHeight*.35)));
+      await p.waitForFunction(()=>getComputedStyle(document.querySelector('.sb-mobile-consultation-cta')).visibility==='visible');
+      assert.equal(await sticky.getAttribute('aria-hidden'),null);
+      await final.getByRole('link',{name:'Inquire About Availability',exact:true}).scrollIntoViewIfNeeded();
+      await p.waitForFunction(()=>getComputedStyle(document.querySelector('.sb-mobile-consultation-cta')).visibility==='hidden');
+     }else{
+      assert.equal(await sticky.isVisible(),false);
+     }
+     for(const a of [hero.getByRole('link',{name:'Inquire About Availability',exact:true}),final.getByRole('link',{name:'Inquire About Availability',exact:true})]){
+      await a.scrollIntoViewIfNeeded();await a.focus();assert.ok(await a.evaluate(e=>document.activeElement===e));
+      const r=await a.boundingBox();assert.ok(r&&r.x>=-1&&r.x+r.width<=width+1,'inquiry action must fit viewport');
+     }
+    }else if(path==='group-therapy.html'){
+     assert.match(await s.innerText(),/Currently Gathering Interest/i);
+     assert.match(await s.innerText(),/To be determined/);
+     assert.equal(await s.locator('a[href="contact.html?service=teen-group#inquiry-form"]').count(),1);
+    }else if(path==='team-founder.html'){
      assert.equal(await p.locator('main a[href="'+booking+'"]').count(),0);
      assert.equal(await p.locator('main [data-clinician="bryant"][data-availability="caseload-full"]').count(),2);
      assert.match(await s.innerText(),/not accepting routine new psychotherapy clients/);
