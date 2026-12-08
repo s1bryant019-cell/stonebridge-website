@@ -569,7 +569,8 @@
 
   function initProfessionalsPage() {
     var page = document.querySelector('body.clinicians-page');
-    if (!page) return;
+    // Do not replace approved static hub headings, fees, qualifications or mailto CTAs.
+    if (!page || page.hasAttribute('data-professional-hub')) return;
 
     var overview = page.querySelector('.clinicians-overview');
     var overviewGrid = overview ? overview.querySelector('.clinicians-overview-grid') : null;
