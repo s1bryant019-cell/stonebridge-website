@@ -863,6 +863,8 @@ body.fit-safety-page .site-footer .footer-logo-right:not(.sb-pt-seal-static){
   .site-header.sb-global-header:not(.paid-search-header) .menu{
     position:static!important;
     inset:auto!important;
+    transform:none!important;
+    box-sizing:border-box!important;
     display:grid!important;
     grid-template-columns:minmax(0,1fr)!important;
     gap:0!important;
