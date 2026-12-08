@@ -907,3 +907,18 @@ body.fit-safety-page .site-footer .footer-logo-right:not(.sb-pt-seal-static){
     max-height:calc(100dvh - 166px - env(safe-area-inset-bottom))!important;
   }
 }
+
+/* Text-only resizing must not push the Menu button out of a 320px viewport.
+   Keep the standard logo dimensions unless the enlarged label needs space. */
+@media(max-width:760px){
+  .site-header.sb-global-header:not(.paid-search-header) .nav{gap:12px!important}
+  .site-header.sb-global-header:not(.paid-search-header) .brand-link{
+    flex:0 1 auto!important;
+    min-width:0!important;
+  }
+  .site-header.sb-global-header:not(.paid-search-header) .mobile-toggle{
+    max-width:100%!important;
+    white-space:normal!important;
+    overflow-wrap:anywhere;
+  }
+}
