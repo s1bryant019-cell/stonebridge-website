@@ -9,8 +9,8 @@ jobs:
   acceptance:
     uses: ./.github/workflows/reusable-browser-acceptance.yml
     with:
-      candidate_sha: 'be0b12157362b2eefa0462606dbf4de79c88ce6e'
+      candidate_sha: '53fa8717ce64634a4a7acdbc47077a94f2a05666'
       baseline_sha: '73f4ad3af5ff697c4b513f88cef21d26a9f5bdd1'
       pr_number: 85
       focused_script: 'tests/practice-centered-acquisition.browser.mjs'
-      evidence_name: 'phase4-owner-revision-review'
+      evidence_name: 'phase4-final-availability-review'
