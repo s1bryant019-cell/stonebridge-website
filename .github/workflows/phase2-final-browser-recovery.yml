@@ -32,9 +32,15 @@ jobs:
           PLAYWRIGHT_SKIP_BROWSER_DOWNLOAD: '1'
         run: npm install --no-save --no-package-lock --no-audit --no-fund playwright@1.64.1 @axe-core/playwright http-server@14.1.1
       - name: Confirm matching browser binaries
+        env:
+          HOME: /root
         run: |
+          test "$(id -u)" = 0
+          test -d "$HOME" && test "$(stat -c %u "$HOME")" = "$(id -u)"
           node --input-type=module -e "import {chromium,firefox,webkit} from 'playwright'; for(const [name,engine] of Object.entries({chromium,firefox,webkit})){const browser=await engine.launch({headless:true});console.log(name,browser.version());await browser.close()}"
       - name: Execute only outstanding existing cross-browser and keyboard scripts
+        env:
+          HOME: /root
         run: |
           set -eu
           node node_modules/http-server/bin/http-server . -a 127.0.0.1 -p 8001 -c-1 >/tmp/sb-remaining-qa.log 2>&1 &
