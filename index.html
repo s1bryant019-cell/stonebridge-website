@@ -639,6 +639,86 @@
     outline:2px solid #806847;outline-offset:3px
   }
   </style>
+<style id="stonebridge-home-professional-services-phase1">
+/* Homepage-only extension of the approved conversion-section and button styles. */
+body.home-redesign .home-professional-services{
+  padding:clamp(45px,6vw,84px) 0;
+  background:#f1ece5;
+  border-top:1px solid #dfd7ce;
+  color:#213142;
+}
+.home-professional-services .home-conversion-intro{max-width:800px;margin-bottom:30px}
+.home-professional-services .home-conversion-intro .home-eyebrow{color:#76542e!important}
+.home-professional-services .home-professional-grid{
+  display:grid;
+  grid-template-columns:repeat(2,minmax(0,1fr));
+  gap:24px;
+  align-items:stretch;
+}
+.home-professional-services .home-professional-card{
+  display:flex;
+  flex-direction:column;
+  align-items:flex-start;
+  min-width:0;
+  padding:clamp(22px,3vw,36px);
+  background:#fff;
+  border:1px solid #ded6cd;
+  border-radius:9px;
+}
+.home-professional-services .home-professional-card h3{
+  margin:0 0 10px;
+  font-family:"EB Garamond",Georgia,serif;
+  font-size:clamp(1.65rem,2.4vw,2.15rem);
+  font-weight:600;
+  line-height:1.16;
+  color:#163b61;
+}
+.home-professional-services .home-professional-card p,
+.home-professional-services .home-professional-card li{
+  font-size:.95rem;
+  line-height:1.65;
+  color:#425262;
+  overflow-wrap:anywhere;
+}
+.home-professional-services .home-professional-card p{margin:0 0 15px}
+.home-professional-services .home-professional-card ul{
+  width:100%;
+  margin:0 0 24px;
+  padding-inline-start:1.2em;
+  list-style:disc;
+}
+.home-professional-services .home-professional-card li+li{margin-top:5px}
+.home-professional-services .home-professional-card li::marker{color:#76542e}
+.home-professional-services .home-professional-card .home-hero-action{
+  margin-top:auto;
+  max-width:100%;
+  min-width:0;
+  min-height:50px;
+  padding:12px 20px;
+  white-space:normal;
+  line-height:1.4;
+  overflow-wrap:anywhere;
+}
+.home-professional-services .home-hero-action:focus-visible{
+  outline:3px solid #163b61;
+  outline-offset:4px;
+}
+.home-professional-services .home-professional-boundary{
+  max-width:800px;
+  margin:24px auto 0;
+  text-align:center;
+  font-size:.875rem;
+  line-height:1.6;
+  color:#495767;
+}
+.home-professional-services :is(h2,h3,p){overflow-wrap:anywhere}
+@media(max-width:860px){
+  .home-professional-services .home-professional-grid{grid-template-columns:minmax(0,1fr);gap:18px}
+}
+@media(max-width:760px){
+  .home-professional-services .home-professional-card .home-hero-action{width:100%}
+}
+</style>
 </head>
 <body class="home-redesign">
   <a class="skip-link" href="#main-content">Skip to main content</a>
@@ -802,6 +882,43 @@
             </div>
           </article>
         </div>
+      </div>
+    </section>
+
+    <section class="home-professional-services" aria-labelledby="home-professional-services-title">
+      <div class="home-container">
+        <div class="home-conversion-intro">
+          <p class="home-eyebrow">BEYOND PSYCHOTHERAPY</p>
+          <h2 id="home-professional-services-title">Professional expertise beyond the therapy room.</h2>
+          <p>Stonebridge Psychological Group provides specialized professional and forensic psychological services for clinicians, organizations, scholars, and legal professionals. Led by Dr. Stephen W. Bryant, these services extend our clinical and psychological expertise beyond the traditional psychotherapy relationship.</p>
+        </div>
+        <div class="home-professional-grid">
+          <article class="home-professional-card" aria-labelledby="home-professional-clinical-title">
+            <h3 id="home-professional-clinical-title">Professional Services</h3>
+            <p>Professional consultation and support for clinicians, assessment practices, academic professionals, and organizations.</p>
+            <ul>
+              <li>External clinical supervision</li>
+              <li>Individual clinical consultation</li>
+              <li>Psychological assessment report drafting and review</li>
+              <li>Academic and scholarly review</li>
+              <li>Professional education, workshops, and presentations</li>
+            </ul>
+            <a class="home-hero-action home-hero-action--secondary" href="/for-clinicians.html">Explore Professional Services</a>
+          </article>
+          <article class="home-professional-card" aria-labelledby="home-professional-forensic-title">
+            <h3 id="home-professional-forensic-title">Forensic Services</h3>
+            <p>Professional psychological consultation and expertise for attorneys, guardians ad litem, and other legal professionals.</p>
+            <ul>
+              <li>Attorney and guardian ad litem consultation</li>
+              <li>Forensic records review</li>
+              <li>Forensic case consultation</li>
+              <li>Deposition testimony</li>
+              <li>Courtroom expert testimony</li>
+            </ul>
+            <a class="home-hero-action home-hero-action--secondary" href="/forensic.html">Explore Forensic Services</a>
+          </article>
+        </div>
+        <p class="home-professional-boundary">Professional engagements are separate from psychotherapy and are arranged according to scope, availability, and professional fit.</p>
       </div>
     </section>
 
