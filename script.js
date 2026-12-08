@@ -12,12 +12,12 @@
     if (page === 'new-clients.html' || page === 'new-clients') return 'new-clients';
     if (page === 'team.html' || page === 'team-founder.html' || page === 'team-jasmine-wilson.html') return 'team';
     if ([
-      'services.html','psychotherapy.html','individual-therapy.html','couples-therapy.html',
+      'services.html','psychotherapy.html','individual-therapy.html','adult-therapy.html','adolescent-therapy.html','couples-therapy.html',
       'family-therapy.html','parent-support.html','group-therapy.html','assessment.html'
     ].indexOf(page) !== -1) return 'services';
     if (page === 'fees-insurance.html') return 'fees';
     if (page === 'contact.html') return 'new-clients';
-    if (page === 'forensic.html') return 'services';
+    if (page === 'forensic.html') return 'forensic';
     if (page === 'for-clinicians.html') return 'professionals';
     if (page === 'careers.html' || page === 'careers') return 'careers';
     if (page === 'portal.html') return 'portal';
@@ -41,12 +41,13 @@
       '    <div class="menu-wrap">',
       '      <nav class="menu" aria-label="Primary navigation">',
       navLink('index.html','Home','home',active),
-      navLink('services.html','Services','services',active),
+      navLink('about.html','About','about',active),
       navLink('team.html','Team','team',active),
+      navLink('services.html','Services','services',active),
       navLink('new-clients.html','New Clients','new-clients',active),
       navLink('fees-insurance.html','Fees &amp; Insurance','fees',active),
-      navLink('about.html','About','about',active),
-      navLink('for-clinicians.html','Professionals','professionals',active),
+      navLink('for-clinicians.html','Professional Services','professionals',active),
+      navLink('forensic.html','Forensic Services','forensic',active),
       navLink('careers.html','Careers','careers',active),
       navLink('portal.html','Portal','portal',active),
       '      </nav>',
@@ -105,12 +106,13 @@
     // mobile-menu behavior. Keep those nodes; only organize the main links.
     var mainLinks=[
       ['index.html','Home'],
-      ['services.html','Services'],
+      ['about.html','About'],
       ['team.html','Team'],
+      ['services.html','Services'],
       ['new-clients.html','New Clients'],
       ['fees-insurance.html','Fees & Insurance'],
-      ['about.html','About'],
-      ['for-clinicians.html','Professionals'],
+      ['for-clinicians.html','Professional Services'],
+      ['forensic.html','Forensic Services'],
       ['careers.html','Careers'],
       ['portal.html','Portal']
     ];
@@ -124,14 +126,15 @@
         node=document.createElement('a');
         node.href=href;
         node.textContent=label;
-        if(href==='new-clients.html' && (pageName()==='new-clients.html' || pageName()==='new-clients')){
-          node.className='active';
-          node.setAttribute('aria-current','page');
-        }
       }
-      if(href==='careers.html' && activeKey()==='careers'){
-        node.classList.add('active');
-        node.setAttribute('aria-current','page');
+      var link = node.matches('a') ? node : node.querySelector('.services-nav-main > a');
+      if (link) {
+        var keys={'index.html':'home','about.html':'about','team.html':'team','services.html':'services','new-clients.html':'new-clients','fees-insurance.html':'fees','for-clinicians.html':'professionals','forensic.html':'forensic','careers.html':'careers','portal.html':'portal'};
+        var current=keys[href]===activeKey();
+        link.textContent=label;
+        link.classList.toggle('active',current);
+        if(current) link.setAttribute('aria-current','page');
+        else link.removeAttribute('aria-current');
       }
       menu.appendChild(node);
     });
@@ -413,7 +416,7 @@
     }
     var script = document.createElement('script');
     script.id = 'stonebridge-script-core';
-    script.src = 'script-core.js?v=20261207careers1';
+    script.src = 'script-core.js?v=20261208navphase2';
     script.async = false;
     if (typeof onReady === 'function') {
       script.addEventListener('load', onReady, { once: true });
@@ -603,7 +606,7 @@
   }
 
   function init() {
-    ensureStylesheet('stonebridge-brand-sync', 'stonebridge-brand-sync.css?v=20261207careers1');
+    ensureStylesheet('stonebridge-brand-sync', 'stonebridge-brand-sync.css?v=20261208navphase2');
     ensureStylesheet('stonebridge-hotfix', 'stonebridge-hotfix.css?v=20261016hero-phase-fix1');
     normalizeHeader();
     normalizeFounderImages();
