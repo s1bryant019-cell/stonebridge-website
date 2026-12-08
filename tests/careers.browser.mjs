@@ -1,0 +1,109 @@
+import assert from 'node:assert/strict';
+import { chromium, firefox, webkit } from 'playwright';
+import AxeBuilder from '@axe-core/playwright';
+import fs from 'node:fs';
+const base='http://127.0.0.1:4173';
+const pages=['home-current.html','index.html','about.html','team.html','team-founder.html','team-jasmine-wilson.html','services.html','adult-therapy.html','adolescent-therapy.html','individual-therapy.html','couples-therapy.html','family-therapy.html','parent-support.html','group-therapy.html','fees-insurance.html','for-clinicians.html','portal.html','contact.html','privacy-information.html','careers.html','new-clients.html','assessment.html','forensic.html','bcbs-therapy-illinois.html','adolescent-therapy-illinois.html','trauma-therapy-illinois.html'];
+fs.mkdirSync('artifacts/careers',{recursive:true});
+for(const [name,engine] of Object.entries({chromium,firefox,webkit})){
+ const browser=await engine.launch();
+ try {
+  for(const width of [1880,1440,1280,1081,1080,768,390,320]){
+   const ctx=await browser.newContext({viewport:{width,height:900}});
+   await ctx.route('**/*',route=>route.request().url().startsWith(base+'/')?route.continue():route.abort());
+   const page=await ctx.newPage();
+   await page.goto(base+'/careers.html',{waitUntil:'load'});
+   await page.locator('header .menu a[href="careers.html"]').waitFor({state:'attached'});
+   await page.waitForFunction(()=>document.querySelector('footer a[href="careers.html"]') && document.getElementById('stonebridge-script-core'));
+   await page.evaluate(()=>document.fonts.ready);
+   const role=page.locator('.careers-position');
+   assert.equal(await role.count(),1);
+   const apply=role.getByRole('link',{name:'View Full Position & Apply on Indeed'});
+   assert.equal(await apply.count(),1);
+   assert.equal(await apply.getAttribute('href'),'https://www.indeed.com/viewjob?jk=c611e2a12b9f6895&from=shareddesktop_copy');
+   assert.equal(await apply.getAttribute('target'),'_blank');
+   assert.match(await apply.getAttribute('rel'),/noopener noreferrer/);
+   assert.equal(await apply.isEnabled(),true);
+   assert.equal(await role.getAttribute('data-application-status'),'open');
+   if(width===1440||width===390){
+    await ctx.route('https://www.indeed.com/viewjob?jk=c611e2a12b9f6895&from=shareddesktop_copy',route=>route.fulfill({status:200,contentType:'text/html',body:'<h1>Mock Indeed destination — no application submitted</h1>'}));
+    const [popup]=await Promise.all([page.waitForEvent('popup'),apply.click()]);
+    await popup.waitForLoadState('domcontentloaded');
+    assert.equal(popup.url(),'https://www.indeed.com/viewjob?jk=c611e2a12b9f6895&from=shareddesktop_copy');
+    await popup.close();
+   }
+   assert.equal(await page.locator('main form').count(),0);
+   assert.equal(await page.locator('main h1').count(),1);
+   const title=page.locator('#lcpc-position-title');
+   await title.scrollIntoViewIfNeeded();
+   const img=role.locator('img');await img.scrollIntoViewIfNeeded();await img.evaluate(async e=>{await e.decode()});
+   const failures=await page.locator('main').evaluate(main=>{
+    const errors=[];
+    for(const el of main.querySelectorAll('.careers-position .clinician-details h3,.careers-position .clinician-focus li,.careers-position .clinician-details p,.careers-application a,.careers-future h2,.careers-future li,.careers-future p')){
+     const r=el.getBoundingClientRect(); const panel=el.closest('.careers-position,.careers-future').getBoundingClientRect();
+     if(r.width<=0||r.height<=0||r.left<panel.left-1||r.right>panel.right+1||r.top<panel.top-1||r.bottom>panel.bottom+1||el.scrollWidth>el.clientWidth+2) errors.push(el.textContent.trim().slice(0,80));
+    }
+    if(document.documentElement.scrollWidth>innerWidth+1) errors.push('page horizontal overflow');
+    return errors;
+   });
+   assert.deepEqual(failures,[],name+' '+width+' careers clipping');
+   await page.evaluate(()=>scrollTo(0,0));
+   const menu=page.locator('header .menu a[href="careers.html"]');
+   const toggle=page.locator('header .mobile-toggle');
+   if(await toggle.isVisible()){await toggle.click();await menu.scrollIntoViewIfNeeded();}
+   assert.equal(await menu.count(),1);
+   assert.equal(await menu.isVisible(),true);
+   assert.equal(await menu.getAttribute('aria-current'),'page');
+   assert.equal(await page.locator('footer a[href="careers.html"]').count(),1);
+   assert.equal(await page.locator('header .header-cta').count(),0);
+   if(await toggle.isVisible()) await page.keyboard.press('Escape');
+   else {
+    const out=await page.locator('header').evaluate(header=>Array.from(header.querySelectorAll('.menu>a, .brand-link')).filter(e=>e.getClientRects().length&& (e.getBoundingClientRect().left<0||e.getBoundingClientRect().right>innerWidth+1)).map(e=>e.textContent));
+    assert.deepEqual(out,[],name+' '+width+' header clipping');
+   }
+   if(width===1440||width===390){
+    const axe=await new AxeBuilder({page}).withTags(['wcag2a','wcag2aa','wcag21a','wcag21aa']).analyze();
+    assert.deepEqual(axe.violations.map(v=>({id:v.id,nodes:v.nodes.map(n=>n.target)})),[],name+' '+width+' axe');
+    await page.screenshot({path:'artifacts/careers/'+name+'-'+width+'.png',fullPage:true});
+   }
+   console.log('PASS careers '+name+' '+width);
+   await ctx.close();
+  }
+  if(name==='chromium'){
+   for(const width of [1440,1081,390]){
+    const ctx=await browser.newContext({viewport:{width,height:900}});
+    await ctx.route('**/*',route=>route.request().url().startsWith(base+'/')?route.continue():route.abort());
+    const page=await ctx.newPage();
+    for(const path of pages){
+     const response=await page.goto(base+'/'+path,{waitUntil:'load'});
+     assert.equal(response.status(),200,path);
+     const menu=page.locator('header .menu a[href="careers.html"]');
+     // Paid campaign pages intentionally have a minimal logo/appointment header.
+     // Their permanent Careers access belongs in the Practice footer.
+     if(await page.locator('header.paid-search-header').count()){
+      assert.equal(await menu.count(),0,path+' preserved campaign header');
+      assert.equal(await page.locator('footer a[href="careers.html"]').count(),1,path+' footer');
+      console.log('PASS campaign footer '+path+' '+width);
+      continue;
+     }
+     await menu.waitFor({state:'attached'});
+     await page.waitForFunction(()=>document.getElementById('stonebridge-script-core'));
+     assert.equal(await menu.count(),1,path);
+     assert.equal(await page.locator('footer a[href="careers.html"]').count(),1,path+' footer');
+     const toggle=page.locator('header .mobile-toggle');
+     if(await toggle.isVisible()){await toggle.click();await menu.scrollIntoViewIfNeeded();}
+     assert.equal(await menu.isVisible(),true,path+' '+width+' link');
+     const overflow=await page.locator('header').evaluate(header=>Array.from(header.querySelectorAll('.menu>a, .brand-link, .header-cta a')).filter(e=>e.getClientRects().length&&(e.getBoundingClientRect().left<0||e.getBoundingClientRect().right>innerWidth+1)).map(e=>e.textContent));
+     assert.deepEqual(overflow,[],path+' '+width+' header overflow');
+     console.log('PASS nav/footer '+path+' '+width);
+    }
+    await page.locator('footer a[href="careers.html"]').click();
+    await page.waitForURL('**/careers.html');
+    assert.equal(await page.locator('#lcpc-position-title').count(),1);
+    await page.locator('.careers-future a[href="for-clinicians.html"]').click();
+    await page.waitForURL('**/for-clinicians.html');
+    await ctx.close();
+   }
+  }
+ }finally{await browser.close();}
+}
