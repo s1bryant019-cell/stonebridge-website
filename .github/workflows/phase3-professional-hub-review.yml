@@ -14,13 +14,13 @@ jobs:
     steps:
       - uses: actions/checkout@v4
         with:
-          ref: '714c93661794c09074fdae769d4b0a56bd04cadb'
+          ref: '2723ead63d379c3e0944953b8aec6b5bc8699c56'
           fetch-depth: 0
       - name: Verify exact approved baseline and release candidate
         run: |
           set -eu
           git config --global --add safe.directory "$GITHUB_WORKSPACE"
-          test "$(git rev-parse HEAD)" = '714c93661794c09074fdae769d4b0a56bd04cadb'
+          test "$(git rev-parse HEAD)" = '2723ead63d379c3e0944953b8aec6b5bc8699c56'
           git fetch --quiet origin refs/pull/84/merge
           test "$(git rev-parse HEAD^{tree})" = "$(git rev-parse FETCH_HEAD^{tree})"
           git diff --name-only '87e490bb94484c1418d94012d08856f09fe43c55' HEAD | tee /tmp/phase3-files
