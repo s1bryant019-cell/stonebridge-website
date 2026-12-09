@@ -19,3 +19,14 @@
 /* Text-only zoom: grid tracks can shrink and navigation wraps without horizontal overflow. */
 @media(min-width:1201px){.sb8-header .header-inner{grid-template-columns:minmax(0,1fr) minmax(0,2.15fr) minmax(0,1fr)}.sb8-header .desktop-nav{min-width:0;flex-wrap:wrap;justify-content:center;gap:4px 20px}.sb8-header .desktop-nav .nav-group{min-width:0;max-width:100%}.sb8-header .desktop-nav summary,.sb8-header .desktop-nav .portal{white-space:normal;overflow-wrap:anywhere}.sb8-header .header-action{min-width:0;max-width:100%}.sb8-header .brand{width:100%;max-width:100%;min-width:0}.sb8-header .brand img{object-fit:contain;object-position:left center}}
 .sb8-header a[aria-current="location"]{font-weight:600;text-decoration:underline;text-underline-offset:4px}
+
+/* Phase 8C owner refinement: preserve the authentic wordmark and all navigation behavior.
+   Brand gets more space; compact menu retains the existing breakpoints and target sizes. */
+.sb8-header .brand img{width:330px;height:auto;max-width:100%}
+@media(min-width:1201px){
+ .sb8-header .header-inner{grid-template-columns:minmax(0,1.16fr) minmax(0,2.10fr) minmax(0,.94fr);gap:20px}
+ .sb8-header .desktop-nav{gap:4px clamp(12px,1.35vw,20px)}
+}
+@media(min-width:701px) and (max-width:1200px){.sb8-header .brand img{width:288px}}
+@media(max-width:700px){.sb8-header .brand img{width:252px}}
+@media(max-width:350px){.sb8-header .brand img{width:224px}}

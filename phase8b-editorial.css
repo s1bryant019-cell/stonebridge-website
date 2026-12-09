@@ -92,3 +92,21 @@ html body.group-therapy-page[data-sb8-editorial] main #groups-forming .lobby-sho
 html body.group-therapy-page[data-sb8-editorial] main #groups-forming .lobby-showcase-photo img{display:block!important;position:absolute!important;inset:0!important;width:100%!important;height:100%!important;max-width:none!important;object-fit:cover!important;opacity:1!important;visibility:visible!important}
 @media(max-width:900px){html body.group-therapy-page[data-sb8-editorial] main #groups-forming .lobby-showcase-photo{position:relative!important;inset:auto!important;width:100%!important;height:auto!important;min-height:0!important;aspect-ratio:16/9!important;margin:0!important}}
 @media(min-width:701px){body.services-page[data-sb8-editorial] main :is(#parent-support,#group-therapy).services-primary-item{grid-column:1/-1;display:grid;grid-template-columns:minmax(0,.85fr) minmax(0,1.15fr);gap:8px 32px;align-content:start;align-items:start}body.services-page[data-sb8-editorial] main :is(#parent-support,#group-therapy).services-primary-item>.sb8-service-photo{grid-column:1;grid-row:1/7;margin:0}body.services-page[data-sb8-editorial] main :is(#parent-support,#group-therapy).services-primary-item>:not(.sb8-service-photo){grid-column:2;margin-block:0}}
+
+/* Phase 8C interior refinement: let rail headings occupy the existing grid instead of
+   forcing narrow, fragmented lines. Maintain intentional body-text reading measure. */
+body[data-sb8-editorial] main :is(.individual-heading,.individual-focus-intro,.individual-process-heading,.couples-heading,.couples-focus-intro,.couples-process-heading,.family-heading,.family-focus-intro,.family-process-heading,.parent-heading,.parent-process-heading,.assessment-heading,.assessment-process-heading,.forensic-heading,.fees-heading) h2{max-width:none;min-width:0}
+body[data-sb8-editorial] main :is(.individual-intro-grid,.individual-focus-layout,.individual-process,.couples-focus-layout,.family-focus-layout){column-gap:clamp(26px,3.2vw,48px)}
+body[data-sb8-editorial] main :is(.individual-focus-intro,.couples-focus-intro,.family-focus-intro) .sb8-context-photo{width:min(100%,340px);max-width:100%;aspect-ratio:16/10}
+body[data-sb8-editorial] .hub-offerings .clinicians-shell:has(.sb8-professional-context){column-gap:clamp(24px,3.5vw,50px)}
+body[data-sb8-editorial] .hub-offerings .clinicians-shell:has(.sb8-professional-context)>.hub-section-heading{margin-bottom:14px}
+body[data-sb8-editorial] .hub-offerings .sb8-professional-context{max-width:100%;margin-bottom:12px}
+@media(min-width:701px) and (max-width:900px){
+ body[data-sb8-editorial] .hub-offerings .clinicians-shell:has(.sb8-professional-context){grid-template-columns:minmax(0,1fr);row-gap:16px}
+ body[data-sb8-editorial] .hub-offerings .clinicians-shell:has(.sb8-professional-context)>:is(.hub-section-heading,.sb8-professional-context,.clinicians-service-list){grid-column:1;grid-row:auto;margin:0}
+ body[data-sb8-editorial] .hub-offerings .sb8-professional-context{width:min(100%,480px)}
+}
+/* Campaign headers remain minimal; only the authentic existing brand scale is adjusted. */
+body.paid-search-page[data-sb8-editorial] .paid-search-header .brand-link{min-width:0;max-width:100%}
+body.paid-search-page[data-sb8-editorial] .paid-search-header .sb-header-logo{width:300px!important;max-width:100%!important;height:auto!important;max-height:none!important}
+@media(max-width:700px){body.paid-search-page[data-sb8-editorial] .paid-search-header .sb-header-logo{width:245px!important}}
