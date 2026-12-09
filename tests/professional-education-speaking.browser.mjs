@@ -14,7 +14,7 @@ for(const [engineName,engine] of Object.entries({chromium,firefox,webkit})){
    await ctx.route('**/*',r=>r.request().url().startsWith(base+'/')?r.continue():r.abort());
    const p=await ctx.newPage(),errors=[];p.on('pageerror',e=>errors.push(e.message));
    await p.goto(base+'/for-clinicians.html',{waitUntil:'load'});
-   const link=p.locator('main a[href="professional-education-speaking.html"]');assert.equal(await link.count(),1);
+   const link=p.locator('main a[href="/professional-education-speaking.html"]');assert.equal(await link.count(),1);
    await link.scrollIntoViewIfNeeded();await link.focus();assert.ok(await link.evaluate(e=>document.activeElement===e));await p.keyboard.press('Enter');
    await p.waitForURL(base+path,{waitUntil:'load'});
    await p.waitForFunction(()=>document.querySelector('header.sb-global-header, header.sb8-header')&&document.getElementById('stonebridge-script-core'));

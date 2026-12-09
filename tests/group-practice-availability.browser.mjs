@@ -55,13 +55,15 @@ try {
     assert.equal(await href('.sb8-header .header-action a'),'/team.html#clinicians');
     assert.equal(await href('.sb-mobile-consultation-cta'),'team.html#clinicians');
     const working=page.locator('#practical-details');await working.locator('summary').filter({hasText:'Professional working hours'}).click();assert.ok(await working.getByText('10:00 AM–5:00 PM',{exact:true}).isVisible());assert.ok(await working.getByText('10:00 AM–8:00 PM',{exact:true}).isVisible());await working.locator('summary').filter({hasText:'Professional working hours'}).click();await shot('founder');
-    for (const label of ['Meet Jasmine Wilson','Explore our clinicians','Explore Professional Services','Explore Forensic Services','Existing client portal']) {
-      assert.equal(await page.locator('section[aria-labelledby="founder-psychotherapy-availability-title"]').getByRole('link',{name:label,exact:true}).isVisible(),true);
+    for (const [label,destination] of [['Meet Jasmine Wilson','/team-jasmine-wilson.html'],['Explore our clinicians','/team.html#clinicians'],['Explore Professional Services','/for-clinicians.html'],['Explore Forensic Services','/forensic.html'],['Existing client portal','/portal.html']]) {
+      const link=working.locator('a[href="'+destination+'"]');
+      assert.equal(await link.count(),1,label);assert.equal((await link.innerText()).trim(),label);assert.ok(await link.isVisible(),label);
+      await link.focus();assert.ok(await link.evaluate(el=>document.activeElement===el),label);
     }
     assert.equal(await page.locator('main').getByText('Psychotherapy Caseload Currently Full',{exact:true}).count(),1);
     assert.equal(await page.locator('body').evaluate(e=>e.scrollWidth <= innerWidth+1),true,'founder horizontal overflow');
     await shot('founder');
-    await page.locator('section[aria-labelledby="founder-psychotherapy-availability-title"]').getByRole('link',{name:'Explore our clinicians',exact:true}).click();
+    await working.locator('a[href="/team.html#clinicians"]').click();
     await page.waitForURL('**/team.html#clinicians');
     assert.equal(await page.locator('[data-clinician="bryant"]').isVisible(),true);
     assert.equal(await page.locator('[data-clinician="wilson"]').isVisible(),true);

@@ -25,3 +25,18 @@ body.hub[data-sb8-approved] .service-row .service-action{grid-column:2!important
 body.hub[data-sb8-approved] .service-action .button{max-width:240px;min-width:0;min-height:44px;padding:10px 16px}
 body.hub[data-sb8-approved] .peer-section .phase6-email-subject{color:#e9e0d3}
 @media(max-width:700px){body.hub[data-sb8-approved] .service-row{grid-template-columns:minmax(0,1fr)!important}body.hub[data-sb8-approved] .service-row .price,body.hub[data-sb8-approved] .service-row .service-action{grid-column:1!important;grid-row:auto!important;justify-self:start}body.hub[data-sb8-approved] .service-action .button{max-width:100%}}
+
+/* Genuine Firefox 200% text-only reflow: preserve text size, allow tracks and words to wrap. */
+body[data-sb8-approved] main,body[data-sb8-approved] main :is(h1,h2,h3,h4,p,a,span,strong,summary,li){min-width:0;overflow-wrap:anywhere}
+body[data-sb8-approved] main :is(.section-heading,.split,.expertise-spread,.expertise-list,.care-gallery,.care-feature,.professional-composition,.study-wrap,.study-philosophy-copy,.study-education,.study-degree,.study-degree>div,.study-background-grid,.study-pathways,.study-practice-ledger,.study-clinical-bottom,.study-opening-grid,.study-philosophy-grid,.cp-approach-list,.cp-approach-row,.study-actions,.lined-list){min-width:0;max-width:100%}
+body[data-sb8-approved] main :is(.section-heading,.split,.care-feature,.professional-composition,.study-background-grid,.study-pathways,.study-practice-ledger,.study-clinical-bottom,.study-opening-grid,.study-philosophy-grid,.lined-list article)>*{min-width:0}
+body[data-sb8-approved] main .button{white-space:normal;overflow-wrap:anywhere;max-width:100%}
+body.hub[data-sb8-approved] main a[href^="mailto:"][href*="subject="]{display:inline-flex;align-items:center;justify-content:center;min-height:44px;max-width:100%;white-space:normal;overflow-wrap:anywhere;box-sizing:border-box}
+body.hub[data-sb8-approved] .expertise-list .service-row .service-action .button{white-space:normal;overflow-wrap:anywhere;min-width:0;max-width:100%}
+@media(max-width:700px){
+body[data-sb8-approved] main :is(.section-heading,.split,.expertise-spread,.care-feature.lead-care,.professional-composition,.study-opening-grid,.study-philosophy-grid,.study-clinical .cp-focus-grid,.study-clinical-bottom,.study-pathways,.study-practice-ledger,.study-background-grid,.lined-list article){grid-template-columns:minmax(0,1fr)!important}
+body[data-sb8-approved] main .study-degree{flex-wrap:wrap;align-items:flex-start}
+body[data-sb8-approved] main .study-degree>span{white-space:normal;max-width:100%;overflow-wrap:anywhere}
+body.hub[data-sb8-approved] main .price{white-space:normal;flex-wrap:wrap}
+}
+@media(max-width:380px){body[data-sb8-approved] .care-gallery{grid-template-columns:minmax(0,1fr)!important}body[data-sb8-approved] .care-feature.lead-care{grid-column:auto}body[data-sb8-approved] .footer-grid{grid-template-columns:minmax(0,1fr)!important}}

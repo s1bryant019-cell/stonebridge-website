@@ -83,3 +83,12 @@ body[data-sb8-editorial] .sb8-service-photo{aspect-ratio:16/9}
 
 /* Campaign consultation secondary was designed for a dark overlay; the cream hero requires dark ink. */
 body.paid-search-page[data-sb8-editorial] .paid-hero .paid-access-consultation{color:#102e46!important;text-decoration:underline;text-underline-offset:4px}
+
+/* Preserve enlarged text and real image occupancy on narrow screens. */
+html body[data-static-hero-system][data-sb8-editorial] main .sb-standard-hero.sb-standard-hero .sb-standard-hero-copy{min-width:0;box-sizing:border-box}
+html body[data-static-hero-system][data-sb8-editorial] main .sb-standard-hero.sb-standard-hero .sb-standard-hero-copy h1{min-width:0;max-width:100%!important;overflow-wrap:anywhere}
+body[data-sb8-editorial] #when-teen-needs-support .individual-intro-grid{row-gap:18px}
+html body.group-therapy-page[data-sb8-editorial] main #groups-forming .lobby-showcase-photo{isolation:isolate}
+html body.group-therapy-page[data-sb8-editorial] main #groups-forming .lobby-showcase-photo img{display:block!important;position:absolute!important;inset:0!important;width:100%!important;height:100%!important;max-width:none!important;object-fit:cover!important;opacity:1!important;visibility:visible!important}
+@media(max-width:900px){html body.group-therapy-page[data-sb8-editorial] main #groups-forming .lobby-showcase-photo{position:relative!important;inset:auto!important;width:100%!important;height:auto!important;min-height:0!important;aspect-ratio:16/9!important;margin:0!important}}
+@media(min-width:701px){body.services-page[data-sb8-editorial] main :is(#parent-support,#group-therapy).services-primary-item{grid-column:1/-1;display:grid;grid-template-columns:minmax(0,.85fr) minmax(0,1.15fr);gap:8px 32px;align-content:start;align-items:start}body.services-page[data-sb8-editorial] main :is(#parent-support,#group-therapy).services-primary-item>.sb8-service-photo{grid-column:1;grid-row:1/7;margin:0}body.services-page[data-sb8-editorial] main :is(#parent-support,#group-therapy).services-primary-item>:not(.sb8-service-photo){grid-column:2;margin-block:0}}
