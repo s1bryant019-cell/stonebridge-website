@@ -28,3 +28,7 @@ This is a proposed relocation/consolidation record, not a claim that every origi
  
 ## Approval and risk controls
 Before Phase 8B, review proposed copy and placement against approved source; omissions in sketches are not deletion authorization. No marketing before Phases 8 and 9 acceptance. No clinical availability reconciliation until Phase 9. All design changes require explicit approval. 
+
+
+## Focused Phase 8A editorial refinement — December 9, 2026
+The separate `ops/phase8a-refined/` studies supersede neither production nor the existing preservation requirements. Hub uses one continuous service ledger and one manual-email disclosure: exact eight category subjects, general subject, five rates and professional scopes retained; common safeguards visible; dedicated pages remain authoritative. Short visible “Inquire” buttons have service-specific accessible names. Founder study restores the three original book covers, published/ forthcoming states and exact two purchase links; consolidates practical hours, background and scope, with full closed-caseload status and founder-first referrals retained. Home study retains six clinical paths, professional/forensic separation, founder-first profiles, appointment/consultation and insurance caveats. The original quote, longer recognition narrative, detailed professional and clinical clauses, source metadata, current availability and all functionality remain protected for clause-by-clause 8B review. No change to live production.
