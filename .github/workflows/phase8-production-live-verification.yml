@@ -1,0 +1,53 @@
+name: Phase 8 live production read-only verification
+on:
+  push:
+    branches: [qa/phase8-production-verification]
+permissions:
+  contents: read
+jobs:
+  production-smoke:
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    steps:
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Install temporary browser tools
+        run: |
+          npm install --no-save --no-package-lock playwright@1.64.1 @axe-core/playwright
+          npx playwright install --with-deps chromium
+      - name: Actual public website browser validation (no live submissions)
+        run: |
+          cat > production-smoke.cjs <<'NODE'
+          const {chromium}=require('playwright');
+          const {AxeBuilder}=require('@axe-core/playwright');
+          const fs=require('node:fs'), assert=require('node:assert/strict');
+          const base='https://stonebridgepsychgroup.com';
+          const routes=['/','/index.html','/home-current.html','/about.html','/team.html','/team-founder.html','/team-jasmine-wilson.html','/careers.html','/services.html','/individual-therapy.html','/adult-therapy.html','/adolescent-therapy.html','/couples-therapy.html','/family-therapy.html','/parent-support.html','/group-therapy.html','/new-clients','/fees-insurance.html','/contact.html','/portal.html','/privacy-information.html','/for-clinicians.html','/assessment-report-support.html','/external-clinical-supervision.html','/individual-clinical-consultation.html','/academic-scholarly-review.html','/professional-education-speaking.html','/assessment.html','/forensic.html','/adolescent-therapy-illinois','/bcbs-therapy-illinois','/trauma-therapy-illinois'];
+          const profiles=['/team-founder.html','/team-jasmine-wilson.html'];
+          const critical=['/','/team.html',...profiles,'/group-therapy.html','/new-clients','/contact.html','/portal.html','/for-clinicians.html'];
+          const cases=[...routes.flatMap(path=>[390,1920].map(width=>({path,width}))),...critical.flatMap(path=>[768,1440].map(width=>({path,width}))),...profiles.map(path=>({path,width:2560}))];
+          const results=[],failures=[],blockedWrites=[];
+          fs.mkdirSync('production-evidence',{recursive:true});
+          (async()=>{const browser=await chromium.launch({headless:true});try{for(const {path,width} of cases){const ctx=await browser.newContext({viewport:{width,height:900},serviceWorkers:'block'});await ctx.route('**/*',async route=>{const request=route.request();if(!['GET','HEAD','OPTIONS'].includes(request.method())){blockedWrites.push({path,method:request.method(),url:new URL(request.url()).pathname});return route.abort();}return route.continue();});const page=await ctx.newPage();const errors=[];page.on('pageerror',e=>errors.push(e.message));try{const response=await page.goto(base+path,{waitUntil:'domcontentloaded',timeout:30000});await page.evaluate(async()=>{await document.fonts.ready;document.querySelectorAll('img').forEach(i=>i.loading='eager');await Promise.all([...document.images].map(i=>Promise.race([i.decode().catch(()=>{}),new Promise(r=>setTimeout(r,3000))])));});
+          const metrics=await page.evaluate(()=>({title:document.title,canonical:document.querySelector('link[rel=canonical]')?.href,scrollWidth:document.documentElement.scrollWidth,innerWidth,images:[...document.images].filter(i=>i.getClientRects().length&&(!i.complete||!i.naturalWidth)).map(i=>i.currentSrc||i.src),profile:[...document.querySelectorAll('.study-wrap')].map(el=>({width:el.getBoundingClientRect().width,x:el.getBoundingClientRect().x,max:getComputedStyle(el).maxWidth})),nav:!!document.querySelector('[data-sb8-navigation]'),h1:document.querySelector('h1')?.innerText}));
+          const axe=await new AxeBuilder({page}).withTags(['wcag2a','wcag2aa','wcag21a','wcag21aa','wcag22aa']).analyze();
+          const result={path,width,status:response.status(),...metrics,errors,violations:axe.violations.map(v=>({id:v.id,nodes:v.nodes.map(n=>n.target)}))};results.push(result);
+          assert.equal(response.status(),200);assert(metrics.h1);assert(metrics.canonical?.startsWith(base));assert(metrics.scrollWidth<=width+1,'horizontal overflow');assert.deepEqual(metrics.images,[],'missing images');assert.deepEqual(errors,[],'browser errors');assert.deepEqual(result.violations,[],'axe violations');
+          if(profiles.includes(path)){assert(metrics.profile.length>0);for(const r of metrics.profile){assert(r.width<=1182,'profile cap');assert(Math.abs(r.x-(width-r.width)/2)<=2,'centered profile');}}
+          if(path==='/'){const summary=page.locator(width>1200?'.sb8-header .desktop-nav .nav-group summary':'.sb8-header .compact > summary').first();await summary.click();assert(await summary.evaluate(e=>e.parentElement.open));await summary.focus();await page.keyboard.press('Escape');assert(!(await summary.evaluate(e=>e.parentElement.open)));assert(await summary.evaluate(e=>document.activeElement===e));}
+          if(path==='/contact.html'){assert(await page.locator('#consultation-request-form').count());assert(await page.locator('#consultation-name').getAttribute('required')!==null);assert(await page.locator('#consultation-email').getAttribute('required')!==null);await page.locator('#consultation-submit-button').click();assert(await page.locator('#consultation-request-form').count());}
+          if(path==='/new-clients'){assert(await page.locator('main a[href="https://www.therapyportal.com/p/stonebridge60634/appointments/availability/"]').count());assert(await page.locator('main a[href*="contact.html"]').count());}
+          if(path==='/portal.html'){assert(await page.locator('main a[href="https://www.therapyportal.com/p/stonebridge60634/"]').count());}
+          if(path==='/for-clinicians.html'){const hrefs=await page.locator('main a[href^="mailto:"]').evaluateAll(es=>es.map(e=>e.getAttribute('href')));assert(new Set(hrefs.filter(h=>h.includes('?subject='))).size>=9);}
+          if(path==='/group-therapy.html'){assert(await page.locator('.lobby-showcase-photo img').evaluate(i=>i.naturalWidth>0&&i.getBoundingClientRect().height>0));}
+          await page.screenshot({path:'production-evidence/'+(path==='/'?'root':path.slice(1).replace(/[^a-z0-9.-]/g,'-'))+'-'+width+'.jpg',fullPage:true,type:'jpeg',quality:70});
+          }catch(e){failures.push({path,width,error:String(e)});await page.screenshot({path:'production-evidence/failure-'+results.length+'-'+width+'.jpg',fullPage:true,type:'jpeg',quality:70}).catch(()=>{});}finally{await ctx.close();}}}finally{await browser.close();fs.writeFileSync('production-evidence/results.json',JSON.stringify({origin:base,cases:cases.length,results,failures,blockedWrites},null,2));console.log(JSON.stringify({cases:cases.length,passed:cases.length-failures.length,failures,blockedWrites}));if(failures.length||blockedWrites.length)process.exitCode=1;}})().catch(e=>{console.error(e);process.exitCode=1});
+          NODE
+          node production-smoke.cjs
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: phase8-production-live-browser-evidence
+          path: production-evidence/
+          retention-days: 30
