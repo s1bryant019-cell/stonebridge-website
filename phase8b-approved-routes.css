@@ -16,3 +16,12 @@ body[data-sb8-approved] .sb8-hub-index a{font-size:.84rem;min-height:44px;displa
 body[data-sb8-approved] .hub-qualifications{font-size:.86rem;line-height:1.55;color:#4d5a60}
 body[data-sb8-approved] .service-action .button{white-space:normal;overflow-wrap:anywhere}
 body[data-sb8-approved] .service-action{width:100%}
+
+/* Service-specific action text needs room: fee and action share a readable horizontal row. */
+body.hub[data-sb8-approved] .service-row{grid-template-columns:minmax(0,1fr) auto!important;gap:9px 18px!important;align-items:start!important}
+body.hub[data-sb8-approved] .service-row .service-copy{grid-column:1/-1!important}
+body.hub[data-sb8-approved] .service-row .price{grid-column:1!important;grid-row:2!important;text-align:left;display:flex;align-items:baseline;gap:8px}
+body.hub[data-sb8-approved] .service-row .service-action{grid-column:2!important;grid-row:2!important;justify-self:end;width:auto;max-width:100%}
+body.hub[data-sb8-approved] .service-action .button{max-width:240px;min-width:0;min-height:44px;padding:10px 16px}
+body.hub[data-sb8-approved] .peer-section .phase6-email-subject{color:#e9e0d3}
+@media(max-width:700px){body.hub[data-sb8-approved] .service-row{grid-template-columns:minmax(0,1fr)!important}body.hub[data-sb8-approved] .service-row .price,body.hub[data-sb8-approved] .service-row .service-action{grid-column:1!important;grid-row:auto!important;justify-self:start}body.hub[data-sb8-approved] .service-action .button{max-width:100%}}

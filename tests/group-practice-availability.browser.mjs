@@ -15,15 +15,15 @@ try {
     const page = await context.newPage();
     await page.goto(base + '/team.html',{waitUntil:'load'});
     await page.evaluate(() => document.fonts.ready);
-    const chair=page.locator('.team-consultation-media img');
+    const chair=page.locator('.clinician-spread .context-photo img');
     await chair.scrollIntoViewIfNeeded();
     await chair.evaluate(async img=>{await img.decode();});
     assert.equal(await chair.evaluate(img=>img.naturalWidth>0 && img.getBoundingClientRect().height>0),true,'Existing chair photograph must load and remain visible');
-    const problems = await page.locator('.team-consultation').evaluate(section => {
+    const problems = await page.locator('main .inquiry-section').evaluate(section => {
       const bounds = section.getBoundingClientRect();
-      const copy = section.querySelector('.team-consultation-copy').getBoundingClientRect();
+      const copy = section.querySelector('.wrap').getBoundingClientRect();
       const result=[];
-      for(const el of section.querySelectorAll('.team-consultation-heading, .team-consultation-details, .team-consultation-details p, .team-consultation-actions a, .team-consultation-secondary, .team-consultation-secondary article, .team-consultation-secondary a')) {
+      for(const el of section.querySelectorAll('h2, p, .actions a')) {
         const r=el.getBoundingClientRect();
         // Existing mobile CTA policy intentionally hides inline appointment buttons.
         if(innerWidth<=760 && el.matches('.team-consultation-actions a') && !el.getClientRects().length) {
@@ -36,7 +36,7 @@ try {
       if(document.documentElement.scrollWidth>innerWidth+1) result.push({pageOverflow:document.documentElement.scrollWidth-innerWidth});
       return result;
     });
-    await page.locator('.team-consultation').screenshot({path:'artifacts/group-practice/team-consultation-'+width+'.png'});
+    await page.locator('main .inquiry-section').screenshot({path:'artifacts/group-practice/team-consultation-'+width+'.png'});
     assert.deepEqual(problems,[], 'Team consultation content clipped at '+width+'px');
     console.log('PASS team consultation containment at '+width+'px');
     await context.close();
@@ -50,25 +50,25 @@ try {
     const href = (sel) => page.locator(sel).first().getAttribute('href');
     const shot = async name => page.screenshot({path:'artifacts/group-practice/'+name+'-'+viewport.width+'.png',fullPage:true});
     await visit('team-founder.html');
-    await page.waitForFunction(() => document.querySelector('.header-cta a')?.textContent === 'Explore Care at Stonebridge');
+    await page.waitForFunction(() => document.querySelector('.sb8-header .header-action a')?.textContent === 'Explore Care at Stonebridge');
     assert.equal(await page.locator('main a[href="'+booking+'"]').count(),0);
-    assert.equal(await href('.header-cta a'),'team.html#clinicians');
+    assert.equal(await href('.sb8-header .header-action a'),'/team.html#clinicians');
     assert.equal(await href('.sb-mobile-consultation-cta'),'team.html#clinicians');
-    await shot('founder');
-    for (const label of ['Meet Jasmine Wilson','Explore Our Clinicians','Explore Professional Services','Explore Forensic Services','Client Portal']) {
+    const working=page.locator('#practical-details');await working.locator('summary').filter({hasText:'Professional working hours'}).click();assert.ok(await working.getByText('10:00 AM–5:00 PM',{exact:true}).isVisible());assert.ok(await working.getByText('10:00 AM–8:00 PM',{exact:true}).isVisible());await working.locator('summary').filter({hasText:'Professional working hours'}).click();await shot('founder');
+    for (const label of ['Meet Jasmine Wilson','Explore our clinicians','Explore Professional Services','Explore Forensic Services','Existing client portal']) {
       assert.equal(await page.locator('section[aria-labelledby="founder-psychotherapy-availability-title"]').getByRole('link',{name:label,exact:true}).isVisible(),true);
     }
-    assert.equal(await page.locator('main').getByText('Psychotherapy Caseload Currently Full',{exact:true}).count(),2);
+    assert.equal(await page.locator('main').getByText('Psychotherapy Caseload Currently Full',{exact:true}).count(),1);
     assert.equal(await page.locator('body').evaluate(e=>e.scrollWidth <= innerWidth+1),true,'founder horizontal overflow');
     await shot('founder');
-    await page.locator('section[aria-labelledby="founder-psychotherapy-availability-title"]').getByRole('link',{name:'Explore Our Clinicians',exact:true}).click();
+    await page.locator('section[aria-labelledby="founder-psychotherapy-availability-title"]').getByRole('link',{name:'Explore our clinicians',exact:true}).click();
     await page.waitForURL('**/team.html#clinicians');
     assert.equal(await page.locator('[data-clinician="bryant"]').isVisible(),true);
     assert.equal(await page.locator('[data-clinician="wilson"]').isVisible(),true);
     await shot('team');
-    await page.locator('main a[href="team-jasmine-wilson.html"]').first().click();
+    await page.locator('main a[href="/team-jasmine-wilson.html"]').first().click();
     await page.waitForURL('**/team-jasmine-wilson.html');
-    assert.equal(await page.locator('main a[href="'+booking+'"]').count()>0,true);
+    assert.equal(await page.locator('main a[href="'+booking+'"]').count()>0,true);assert.ok(await page.getByText('4:00–6:00 PM CT',{exact:true}).isVisible());assert.ok(await page.getByText('8:00 AM–12:00 PM CT',{exact:true}).isVisible());await shot('jasmine');
     await visit('home-current.html');
     assert.equal(await page.locator('[data-clinician="bryant"]').isVisible(),true);
     assert.equal(await page.locator('main a[href="'+booking+'"]').count()>0,true);
@@ -77,8 +77,8 @@ try {
     assert.equal(await page.locator('main a[href="'+booking+'"]').count()>0,true);
     assert.equal(await page.locator('main a[href="team.html#clinicians"]').count()>0,true);
     await visit('for-clinicians.html');
-    await page.waitForFunction(() => document.querySelector('.header-cta a')?.textContent === 'Professional Services Inquiry');
-    assert.equal(await href('.header-cta a'),professional);
+    await page.waitForFunction(() => document.querySelector('.sb8-header .header-action a')?.textContent === 'Professional Services Inquiry');
+    assert.equal(await href('.sb8-header .header-action a'),professional);
     assert.equal(await page.locator('main a[href^="mailto:"]').count()>0,true);
     assert.equal(await page.locator('main a[href^="https://www.therapyportal.com/"]').count(),0);
     await shot('professionals');

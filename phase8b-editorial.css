@@ -71,3 +71,12 @@ body.paid-search-page[data-sb8-editorial] .paid-hero-media{position:relative!imp
 body.paid-search-page[data-sb8-editorial] .paid-hero-media img{position:absolute!important;inset:0!important;width:100%!important;height:100%!important;object-fit:cover!important}
 body.paid-search-page[data-sb8-editorial] .paid-hero-actions .btn-primary{background:var(--sb8-navy)!important;color:var(--sb8-paper)!important;border-color:var(--sb8-navy)!important;border-radius:2px!important;min-height:46px}
 @media(max-width:700px){body.paid-search-page[data-sb8-editorial] .paid-hero{grid-template-columns:minmax(0,1fr)}body.paid-search-page[data-sb8-editorial] .paid-hero-copy{padding:28px 18px 26px!important}body.paid-search-page[data-sb8-editorial] .paid-hero h1{font-size:clamp(2.35rem,9vw,3.1rem)!important}body.paid-search-page[data-sb8-editorial] .paid-hero-media{grid-area:2/1;height:clamp(150px,45vw,240px)!important}}
+
+/* Avoid placing a portrait ahead of the heading or stretching a short focus section. */
+body[data-sb8-editorial] :is(.individual-focus-intro,.couples-focus-intro,.family-focus-intro){display:flex!important;flex-direction:column;align-items:flex-start;justify-content:flex-start;gap:12px}
+body[data-sb8-editorial] :is(.individual-focus-intro,.couples-focus-intro,.family-focus-intro) .sb8-context-photo{order:5;max-width:100%;width:min(100%,300px);aspect-ratio:4/3;margin:8px 0 0}
+body[data-sb8-editorial] :is(.individual-focus-intro,.couples-focus-intro,.family-focus-intro) .sb8-context-photo img{height:100%;object-fit:cover}
+body[data-sb8-editorial] #when-teen-needs-support .sb8-adolescent-context{width:min(100%,300px);aspect-ratio:4/3}
+body[data-sb8-editorial] #when-teen-needs-support .sb8-adolescent-context img{height:100%;object-fit:cover}
+body[data-sb8-editorial] .sb8-service-photo{aspect-ratio:16/9}
+@media(max-width:700px){body[data-sb8-editorial] :is(.individual-focus-intro,.couples-focus-intro,.family-focus-intro) .sb8-context-photo,body[data-sb8-editorial] #when-teen-needs-support .sb8-adolescent-context{width:100%;max-width:340px;aspect-ratio:16/9}}

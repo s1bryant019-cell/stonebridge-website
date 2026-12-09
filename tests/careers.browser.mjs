@@ -142,12 +142,10 @@ for(const [name,engine] of Object.entries({chromium,firefox,webkit})){
    }
    // Prove both new navigation routes work, rather than checking only hrefs.
    await page.goto(base+'/home-current.html',{waitUntil:'load'});
-   const toggle=page.locator('header .mobile-toggle');
-   if(await toggle.isVisible())await toggle.click();
-   await page.locator('header .menu > a[href="for-clinicians.html"]').click();
+   async function visitProfessional(href){const h=page.locator('header.sb8-header');if(await h.count()){const compact=h.locator('.compact');const nav=await compact.isVisible()?compact.locator('nav'):h.locator('.desktop-nav');if(await compact.isVisible())await compact.locator(':scope > summary').click();await nav.locator('.nav-group').filter({has:page.locator('summary',{hasText:'Professionals'})}).locator('summary').click();await nav.locator('a[href="/'+href+'"]').click();}else{const toggle=page.locator('header .mobile-toggle');if(await toggle.isVisible())await toggle.click();await page.locator('header .menu > a[href="'+href+'"]').click();}}
+   await visitProfessional('for-clinicians.html');
    await page.waitForURL('**/for-clinicians.html');
-   if(await toggle.isVisible())await toggle.click();
-   await page.locator('header .menu > a[href="forensic.html"]').click();
+   await visitProfessional('forensic.html');
    await page.waitForURL('**/forensic.html');
    await ctx.close();
   }
