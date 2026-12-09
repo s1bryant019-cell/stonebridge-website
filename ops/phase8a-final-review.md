@@ -35,3 +35,6 @@ Six founder sections and five Jasmine sections, shared clinical/practical/backgr
 
 ## Clinician editorial comparison
 Refined internal hierarchy without changing accepted structure, hero, book/closing layouts or other proposals. Evidence includes editorial-before and editorial-expanded captures, section-level expanded captures, and editorial-comparison.json; compare at 1440, 768, 390 and test 1280/320. Prior reference c38bf316a71ad902ba29c78cf22cb4ba6618a669. Owner review remains pending; PR #94 draft/unmerged.
+
+## Editorial validation — targeted tablet correction
+Workflow 48343051730 at 7dba6000 failed for Jasmine at 768px: default 3721px vs 3618px pre-consolidation (48930374) and 3589px preceding editorial baseline (c38bf316). Both fixtures exactly match their pinned commits. This is a measured scrolling regression (+103px / +132px), not an outdated assertion. Tablet background was stacking text and the natural-proportion image; constrain only Jasmine's background composition at 740–850px to a balanced two-column grid. No markup, body font, content, portrait, disclosure, book, closing or other page change. Preserve the existing strict height assertion at all widths; add an explicit Jasmine 768px check against the preceding baseline and two-column geometry. Final evidence must be measured by the new photographic run; no Phase 8B or merge authorized.

@@ -36,3 +36,11 @@
 .profile .background-composition .profile-environment figcaption{color:var(--muted)}
 @media(max-width:850px){.profile .background-composition .profile-background-grid{grid-template-columns:1fr}.profile .background-composition .profile-environment{justify-self:start;max-width:360px}.profile .practical-composition .professional-pathways{grid-template-columns:1fr;gap:8px}.profile .practical-composition .practical-grid{gap:26px}}
 @media(max-width:480px){.profile .practical-composition .practical-actions .button{width:100%}.profile .practical-composition .practical-links{flex-direction:column;gap:0}.profile .background-composition .profile-environment{max-width:100%}}
+
+/* Tablet-only correction: Jasmine's background photograph and credentials belong
+   in one composition, rather than two full-width stacked rows. Natural image
+   proportions, type sizes, content and narrow-mobile stacking remain intact. */
+@media(min-width:740px) and (max-width:850px){
+ .profile.jasmine-profile .background-composition .profile-background-grid{grid-template-columns:minmax(0,1.25fr) minmax(0,.75fr);gap:28px;align-items:center}
+ .profile.jasmine-profile .background-composition .profile-environment{max-width:300px;justify-self:end}
+}
