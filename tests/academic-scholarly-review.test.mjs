@@ -1,0 +1,20 @@
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import {readFileSync} from 'node:fs';
+const read=p=>readFileSync(new URL('../'+p,import.meta.url),'utf8');
+const page='academic-scholarly-review.html',h=read(page),main=h.match(/<main\b[\s\S]*?<\/main>/)[0];
+const inquiry='mailto:info@stonebridgepsychgroup.com?subject=Academic%20and%20Scholarly%20Review%20Inquiry';
+test('Phase 5D scholarly review scope, academic integrity, fee, safeguards and SEO',()=>{
+ for(const phrase of ['Academic &amp; Scholarly Review','$200 per hour','psychology researchers, academics, graduate students, clinicians, and scholarly authors','Dr. Stephen W. Bryant','psychology manuscripts, articles, and dissertations','Conceptual development and argument coherence','literature integration','methodological considerations','clinical and conceptual accuracy','Scholarly organization, clarity, and presentation',"does not constitute ghostwriting or completing another person's academic work",'not formal dissertation supervision or an institutional academic appointment','does not guarantee academic approval, publication, acceptance, or degree completion','Authors retain responsibility for their original scholarship, research integrity, citations','Authors retain responsibility for methodological decisions, conclusions, and final submission','type of scholarly work, requested feedback, anticipated scope, and timeline','Protect unpublished manuscripts, confidential research information, and identifiable participant information','Appropriate secure transfer arrangements must be established','individually scoped'])assert.ok(main.includes(phrase),phrase);
+ assert.equal((main.match(/<h1\b/g)||[]).length,1);
+ assert.deepEqual([...new Set(main.match(/\$\d+[\d,.]*/g))],['$200']);
+ assert.doesNotMatch(main,/subscription|discount|minimum commitment|package|therapyportal\.com|<form\b|Request an Appointment/i);
+ assert.equal(main.split('href="'+inquiry+'">Request Scholarly Review</a>').length-1,2);
+ assert.ok(h.match(/<header\b[\s\S]*?<\/header>/)[0].includes('href="'+inquiry+'">Request Scholarly Review</a>'));
+ assert.ok(h.includes('rel="canonical" href="https://stonebridgepsychgroup.com/'+page+'"'));
+ assert.ok(h.includes('property="og:url" content="https://stonebridgepsychgroup.com/'+page+'"'));
+ assert.ok(read('sitemap.xml').includes('https://stonebridgepsychgroup.com/'+page));
+ const hub=read('for-clinicians.html').match(/<article class="clinicians-service-row hub-service" id="scholarly-review"[\s\S]*?<\/article>/)[0];
+ assert.ok(hub.includes('href="'+page+'"'));assert.ok(hub.includes('href="'+inquiry+'">Request Scholarly Review</a>'));
+ assert.ok(read('script.js').includes("var scholarlyReview = page === '"+page+"'"));
+});
