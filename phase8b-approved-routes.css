@@ -10,3 +10,9 @@ body[data-sb8-approved] .sb-psychology-today-footer-seal .sx-verified-seal:empty
 body[data-sb8-approved] .sb-psychology-today-footer-seal img{width:auto;max-width:100%}
 body[data-sb8-approved] .sb-mobile-consultation-cta{display:none}
 @media(max-width:760px){body[data-sb8-approved].sb-has-mobile-consultation-cta{padding-bottom:calc(76px + env(safe-area-inset-bottom))}body[data-sb8-approved] .sb-mobile-consultation-cta{position:fixed;left:16px;right:16px;bottom:calc(12px + env(safe-area-inset-bottom));z-index:1200;display:flex;align-items:center;justify-content:center;min-height:52px;padding:10px 16px;border:1px solid #102e46;border-radius:2px;background:#102e46;color:#fdfaf5;font:600 .875rem/1.3 Inter,Arial,sans-serif;text-align:center;text-decoration:none;box-shadow:0 8px 20px #102e4624}body[data-sb8-approved] .sb-mobile-consultation-cta:focus-visible{outline:3px solid #d1b47a;outline-offset:2px}body[data-sb8-approved] .home-recognition-grid{grid-template-columns:1fr}body[data-sb8-approved] .service-action .phase6-email-subject{text-align:right}}
+
+body[data-sb8-approved] .sb8-hub-index{display:flex;flex-wrap:wrap;gap:4px 20px;padding-block:18px;border-bottom:1px solid #d4c8b7}
+body[data-sb8-approved] .sb8-hub-index a{font-size:.84rem;min-height:44px;display:inline-flex;align-items:center}
+body[data-sb8-approved] .hub-qualifications{font-size:.86rem;line-height:1.55;color:#4d5a60}
+body[data-sb8-approved] .service-action .button{white-space:normal;overflow-wrap:anywhere}
+body[data-sb8-approved] .service-action{width:100%}
