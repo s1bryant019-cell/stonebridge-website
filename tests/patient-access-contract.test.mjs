@@ -69,7 +69,7 @@ test("sitemap lists canonical indexable paths without duplicates or stale modifi
   for (const suffix of ["/index.html", "/fit-safety-check", "/fit-safety-check.html", "/assessment.html", "/forensic.html"]) {
     assert.ok(!urls.includes(ROOT + suffix), `redirect/noindex page should not be listed: ${suffix}`);
   }
-  for (const page of ["new-clients.html", "bcbs-therapy-illinois.html", "adolescent-therapy-illinois.html", "trauma-therapy-illinois.html", "assessment-report-support.html", "external-clinical-supervision.html", "individual-clinical-consultation.html"]) {
+  for (const page of ["new-clients.html", "bcbs-therapy-illinois.html", "adolescent-therapy-illinois.html", "trauma-therapy-illinois.html", "assessment-report-support.html", "external-clinical-supervision.html", "individual-clinical-consultation.html", "academic-scholarly-review.html"]) {
     const { canonicals } = metadata(page);
     assert.equal(canonicals.length, 1);
     assert.ok(urls.includes(attribute(canonicals[0], "href")), `canonical not in sitemap: ${page}`);
