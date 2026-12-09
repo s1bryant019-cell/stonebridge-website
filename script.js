@@ -18,7 +18,7 @@
     if (page === 'fees-insurance.html') return 'fees';
     if (page === 'contact.html') return 'new-clients';
     if (page === 'forensic.html') return 'forensic';
-    if (page === 'for-clinicians.html' || page === 'assessment-report-support.html' || page === 'external-clinical-supervision.html' || page === 'individual-clinical-consultation.html' || page === 'academic-scholarly-review.html' || page === 'professional-education-speaking.html') return 'professionals';
+    if (page === 'for-clinicians.html' || page === 'assessment-report-support.html' || page === 'external-clinical-supervision.html' || page === 'individual-clinical-consultation.html' || page === 'academic-scholarly-review.html' || page === 'professional-education-speaking.html' || page === 'professional-inquiry.html') return 'professionals';
     if (page === 'careers.html' || page === 'careers') return 'careers';
     if (page === 'portal.html') return 'portal';
     return '';
@@ -97,7 +97,7 @@
     var individualConsultation = page === 'individual-clinical-consultation.html';
     var scholarlyReview = page === 'academic-scholarly-review.html';
     var educationSpeaking = page === 'professional-education-speaking.html';
-    var professional = page === 'for-clinicians.html' || reportSupport || externalSupervision || individualConsultation || scholarlyReview || educationSpeaking;
+    var professional = page === 'for-clinicians.html' || reportSupport || externalSupervision || individualConsultation || scholarlyReview || educationSpeaking || page === 'professional-inquiry.html';
     var availabilityInquiry = isAvailabilityInquiryPage(page);
     header.querySelectorAll('.header-cta a, .home-header-cta a').forEach(function (link) {
       link.textContent = educationSpeaking ? 'Request a Presentation or Workshop' : scholarlyReview ? 'Request Scholarly Review' : individualConsultation ? 'Request Clinical Consultation' : externalSupervision ? 'Inquire About External Supervision' : professional ? 'Professional Services Inquiry' : founder ? 'Explore Care at Stonebridge' : group ? 'Request a Group Consultation' : availabilityInquiry ? 'Inquire About Availability' : 'Request an Appointment';
