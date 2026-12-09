@@ -1,0 +1,13 @@
+/* Shared editorial disclosure treatment for the two controlling individual profiles.
+No font reduction, new cards or changes to portrait/hero architecture. */
+.profile .profile-disclosure{margin:18px 0 0;border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+.profile .profile-disclosure summary{min-height:50px;padding:13px 0;font-size:inherit;line-height:1.45}
+.profile .profile-disclosure .detail-body{padding:0 0 16px}
+.profile .profile-disclosure .detail-body>.cp-scope-scan{margin-top:0}
+.profile .profile-disclosure .detail-body>div:first-child{margin-top:0}
+.profile .profile-disclosure .detail-body .cp-credential-row:first-child,.profile .profile-disclosure .detail-body .founder-credential-row:first-child,.profile .profile-disclosure .detail-body .therapy-method-row:first-child,.profile .profile-disclosure .detail-body .cp-approach-row:first-child{border-top:0}
+.profile .therapy-method-layout .profile-disclosure,.profile #clinical-approach .profile-disclosure{margin-top:0}
+.profile .profile-disclosure summary:focus-visible{outline:2px solid var(--navy);outline-offset:4px}
+.profile .founder-availability .profile-disclosure{max-width:1060px}
+.profile .cp-focus-grid article:last-child{padding-bottom:4px}
+@media(max-width:850px){.profile .profile-disclosure{margin-top:12px}.profile .profile-disclosure .detail-body{padding-bottom:12px}}
