@@ -10,7 +10,7 @@ async function settledServicesRedirect(page,origin){
  await page.goto(origin+'/psychotherapy.html',{waitUntil:'domcontentloaded',timeout:22000});
  await page.waitForURL(target,{waitUntil:'load',timeout:22000});
  await page.waitForFunction(()=>document.readyState==='complete'&&
-  document.querySelector('header.sb-global-header')&&
+  document.querySelector('header.sb-global-header,header.sb8-header')&&
   document.getElementById('stonebridge-script-core')&&
   document.querySelector('.sb-mobile-consultation-cta')&&
   ['stonebridge-brand-sync','stonebridge-hotfix'].every(id=>document.getElementById(id)?.sheet),{},{timeout:22000});
