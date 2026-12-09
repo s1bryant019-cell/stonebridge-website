@@ -13,8 +13,8 @@ Dr. Stephen W. Bryant — Founder & Clinical Director — remains first-listed a
 3. Professional Services Hub — Complete.
 4. Practice-centered patient acquisition — Complete.
 5. Dedicated professional service landing pages — Complete.
-6. Professional Inquiry Infrastructure — Current; structured direct email without website-side collection, preview-only pending explicit owner acceptance.
-7. SEO & Technical Optimization — Deferred.
+6. Professional Inquiry Infrastructure — Complete; structured direct email released in production at 09236214800066cab43584fe27b69a11da51a776.
+7. SEO & Technical Optimization — Current; technical-only candidate, preview-only pending explicit owner acceptance.
 8. Comprehensive Sitewide Design, Content & User Experience Optimization — Deferred.
 9. Clinical Availability & Scheduling Reconciliation — Deferred.
 10. Professional Services Marketing — Deferred; must not begin until Phases 8 and 9 are completed and accepted.
@@ -41,4 +41,4 @@ Preserve all previously established clinical availability reconciliation require
 
 ## Phase 6 release controls
 
-Phase 5 production baseline: 3eb7c6b7bd2fdc51b078b6b2cfe1f4c0352b13ee. PR #91 is a documented non-delivering prototype and must not be merged. Production candidate uses structured direct email only, with visible recipient and exact service-specific subjects, qualification instructions, established rates, confidentiality safeguards, and secure transfer after review. No website-side collection, automated submissions, new services, payment or scheduling changes. Preserve patient consultation, forensic services, TherapyPortal, existing professional scope and fee schedule. Do not initiate Phase 7 or Phase 8 until separately authorized.
+Phase 5 production baseline: 3eb7c6b7bd2fdc51b078b6b2cfe1f4c0352b13ee. PR #91 is a documented non-delivering prototype and must not be merged. Production candidate uses structured direct email only, with visible recipient and exact service-specific subjects, qualification instructions, established rates, confidentiality safeguards, and secure transfer after review. No website-side collection, automated submissions, new services, payment or scheduling changes. Preserve patient consultation, forensic services, TherapyPortal, existing professional scope and fee schedule. Phase 7 is separately authorized; do not initiate Phase 8 or subsequent phases without separate authorization.

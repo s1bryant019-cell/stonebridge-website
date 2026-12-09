@@ -25,5 +25,5 @@ test('Phase 6 direct email retains all services, rates, subjects and confidentia
 });
 test('Phase 6 roadmap supersedes original numbering and preserves approval gates',()=>{
  const req=read('ops/stonebridge-owner-design-requirements.md');
- for(const p of ['Dr. Stephen W. Bryant','Founder & Clinical Director','8. Comprehensive Sitewide Design, Content & User Experience Optimization','9. Clinical Availability & Scheduling Reconciliation','10. Professional Services Marketing','11. Revenue Monitoring & Performance Optimization','highest design priority','representative design proposals','must not begin until Phases 8 and 9 are completed and accepted','PR #91','Do not initiate Phase 7 or Phase 8'])assert.ok(req.includes(p),p);
+ for(const p of ['Dr. Stephen W. Bryant','Founder & Clinical Director','8. Comprehensive Sitewide Design, Content & User Experience Optimization','9. Clinical Availability & Scheduling Reconciliation','10. Professional Services Marketing','11. Revenue Monitoring & Performance Optimization','highest design priority','representative design proposals','must not begin until Phases 8 and 9 are completed and accepted','PR #91','do not initiate Phase 8 or subsequent phases without separate authorization'])assert.ok(req.includes(p),p);
 });
