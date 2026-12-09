@@ -54,7 +54,8 @@ const get=id=>document.getElementById(id), form=get("professional-inquiry-form")
 if(!form)return;
 const controls=get("pi-controls"), service=get("pi-service"), fee=get("pi-fee"), status=get("pi-status"), fallback=get("pi-email-fallback");
 const known=code=>Object.prototype.hasOwnProperty.call(services,code);
-const initial=/^#service=([a-z-]+)$/.exec(location.hash)?.[1]||"";
+const routeCode=()=>/^#service=([a-z-]+)$/.exec(location.hash)?.[1]||"";
+let initial=routeCode();
 const fields=[...form.querySelectorAll("input,select")], sections=[[get("pi-supervision"),"external-supervision"],[get("pi-education"),"education-speaking"]];
 function clearError(el){el.removeAttribute("aria-invalid");const err=get(el.id+"-error");if(err){err.textContent="";err.hidden=true;}}
 function clearStatus(){status.hidden=true;status.textContent="";status.removeAttribute("data-error");}
@@ -83,6 +84,7 @@ get("pi-clear").addEventListener("click",()=>{reset();service.focus();});
 form.addEventListener("input",e=>{clearStatus();if(e.target.id)clearError(e.target);});
 service.addEventListener("change",sync);
 get("pi-scope").addEventListener("change",sync);
+window.addEventListener("hashchange",()=>{initial=routeCode();reset();});
 window.addEventListener("pagehide",reset);
 controls.disabled=false;reset();
 })();
