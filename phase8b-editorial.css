@@ -80,3 +80,6 @@ body[data-sb8-editorial] #when-teen-needs-support .sb8-adolescent-context{width:
 body[data-sb8-editorial] #when-teen-needs-support .sb8-adolescent-context img{height:100%;object-fit:cover}
 body[data-sb8-editorial] .sb8-service-photo{aspect-ratio:16/9}
 @media(max-width:700px){body[data-sb8-editorial] :is(.individual-focus-intro,.couples-focus-intro,.family-focus-intro) .sb8-context-photo,body[data-sb8-editorial] #when-teen-needs-support .sb8-adolescent-context{width:100%;max-width:340px;aspect-ratio:16/9}}
+
+/* Campaign consultation secondary was designed for a dark overlay; the cream hero requires dark ink. */
+body.paid-search-page[data-sb8-editorial] .paid-hero .paid-access-consultation{color:#102e46!important;text-decoration:underline;text-underline-offset:4px}
