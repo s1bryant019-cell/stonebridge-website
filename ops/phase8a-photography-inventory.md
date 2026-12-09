@@ -28,3 +28,40 @@ Home: existing room hero expanded, six illustrated care pathways, broad navy fou
 
 ## Technical boundaries
 Original environmental portrait/Jasmine image sizes remain in prototype; no new compression or cropping files created. Responsive optimized service variants reused. Photo crop and actual visual review required; no claim of production speed or field CWV improvement. Full source-to-final ledger, clinical scope, exact terms, header static/runtime and accessibility, production performance and all service-page compositions remain 8B/8C gates. Keep PR #94 unmerged.
+
+## Targeted allocation — next owner review (proposed, not asset approval)
+| Page / surface | Primary | Secondary / recurring | New image opportunity |
+|---|---|---|---|
+| Home | home-hero-room-884.webp | six approved care photographs, founder environmental, Jasmine actual portrait + consultation chair, professional room | retain upper sequence; distinct professional editorial image later if needed |
+| About | hero-about-interior | bridge/threshold and actual founder, books | architectural threshold or bridge detail, not a facility |
+| Team | team-hero-final.webp | founder environmental (intentional identity recurrence), Jasmine portrait, team-secondary-botanical.png (existing library, owner crop approval required) | quiet botanical / residential detail |
+| Founder | actual founder headshot | founder environmental, original three book covers | no synthetic portrait; future authentic workspace detail only if supplied |
+| Jasmine | actual Jasmine headshot | profile-nature-hero.jpg | unique nature/editorial image or genuine supplied portrait; no fabricated person |
+| Services | hero-services-room | approved home care photos when useful | distinctive broad residential context |
+| Individual therapy | hero-psychotherapy-room | adult/teen home context | quiet neutral interior, no office claim |
+| Adult therapy | thoughtful-man care photo as proposed alternate primary | existing psychotherapy room only if needed | distinct adult home telehealth detail, no identifiable patient |
+| Adolescent therapy | focused-study care photo as proposed alternate | existing psychotherapy room only if needed | unoccupied teen study space |
+| Couples | couples-therapy-hero | approved couples context | preserve existing |
+| Family | existing consultation room | approved family telehealth photo | new residential shared table, no fabricated patients |
+| Parent support | parent-support-hero | home video-call photo | retain existing |
+| Group therapy | group-therapy-hero | Lobby wordmark, teen group assets | retain original program imagery; no new participant identities |
+| New clients | hero-about-interior | none necessary | distinct entryway/quiet threshold |
+| Fees & insurance | about-bridge-hero / fees library (review exact source and crop) | no extra decoration | stationery and neutral workspace only if useful |
+| Contact | hero-contact-desk | none necessary | retain |
+| Portal | hero-portal-workspace | none necessary | retain |
+| Privacy | hero-contact-desk | none necessary | distinct document detail or omit photo |
+| Careers | careers-hero-office | genuine practice material | distinct professional work surface, not workplace claim |
+| Professional hub | team-consultation-room | hero-contact-desk-1600 (proposed secondary), assessment books, services room | clinical consultation materials, scholarly desk, organization/education detail |
+| Assessment report support | existing consultation room | assessment books | unidentifiable blank/report materials; no actual confidential documents |
+| External supervision | existing consultation room | none needed | empty notebook and conversation setting |
+| Individual clinical consultation | existing consultation room | none needed | distinct professional work surface |
+| Academic scholarly review | existing consultation room | scholarly books | books, manuscript with illegible text, neutral light |
+| Professional education & speaking | existing consultation room | none needed | unoccupied lecture/learning environment, no actual event claim |
+| Forensic | hero-forensic-formal | no additional photos required | preserve distinct legal environment |
+| BCBS Illinois campaign | original BCBS landing hero | none necessary | preserve verified equivalent crop |
+| Adolescent Illinois campaign | original adolescent landing hero | none necessary | preserve verified equivalent crop |
+| Trauma Illinois campaign | original trauma landing hero | none necessary | preserve verified equivalent crop |
+| Home alternate | same primary as Home | same root canonical identity | maintain source parity during 8B |
+| Assessment / psychotherapy / retired fit screener | existing non-indexed/redirected source assets only | none | no reactivation or independent redesign |
+
+Intentional recurrence: genuine clinician portraits and brand imagery, homepage-to-service cues where relevant, no generic consultation chair repetition across representative surfaces. Current proposal retains chair on home, shifts directory to botanical and Hub clinical category to desk (the latter repeats Contact and remains a candidate for a dedicated new asset). Hub hero and homepage professional room remain intentional thematic continuity pending unique professional photo family. Profile environmental image is genuine and recurs deliberately. Existing source assets are not deleted; exact crops, dimensions, usage rights, file performance and owner approval remain required. New photography briefs: soft natural light, warm restrained neutrals, muted blues/wood, unoccupied spaces, authentic editorial composition, no clinical documents, people or implied operational facilities. No new image generated or adopted in this iteration.

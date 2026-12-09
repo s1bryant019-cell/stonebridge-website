@@ -25,3 +25,65 @@
 
 /* Short inquiry action must remain a single line in every service composition. */
 .expertise-list .service-action .button{white-space:nowrap;overflow-wrap:normal;padding:10px 12px;font-size:14px;min-height:44px}
+
+/* Phase 8A targeted refinement: preserve accepted upper homepage, founder band and grouped nav. */
+.clinician-spread{padding:clamp(34px,4.1vw,58px) 0;background:var(--paper)}
+.jasmine-spread{grid-template-columns:minmax(0,.8fr) minmax(0,1.12fr) minmax(0,.68fr);gap:clamp(20px,3vw,38px);align-items:center}
+.jasmine-spread .jasmine-portrait img{max-height:none;aspect-ratio:4/5;object-position:50% 33%}
+.jasmine-spread .context-photo img{width:100%;height:auto;aspect-ratio:3/4;object-fit:cover;display:block}
+.jasmine-copy{min-width:0}.jasmine-copy .actions{margin-top:18px;gap:12px}
+.professional-spread{background:var(--cream);padding:clamp(40px,5vw,68px) 0}
+.professional-composition{grid-template-columns:minmax(0,.95fr) minmax(0,1.05fr);gap:clamp(24px,4vw,56px)}
+.professional-composition .professional-photo img{aspect-ratio:5/4;object-fit:cover;width:100%;display:block}
+.home-closing{background:var(--navy);color:var(--paper);padding:clamp(42px,5.5vw,74px) 0}
+.home-closing h2,.home-closing a,.home-closing .eyebrow{color:var(--paper)}
+.home-closing .eyebrow{color:#e2cba8}.home-closing .button{background:var(--paper);color:var(--navy);border-color:var(--paper)}
+.home-closing .button.outline{background:transparent;color:var(--paper)}
+.home-closing .button.outline:hover{background:#244960}.home-closing .disclosure{border-color:#768794;color:var(--paper)}
+.home-closing .disclosure summary,.home-closing .detail-body,.home-closing .detail-body p{color:var(--paper)}
+.home-closing .closing-details{border-left:1px solid #718493;padding-left:clamp(18px,3vw,40px)}
+.home-closing a:focus-visible,.home-closing summary:focus-visible{outline-color:#f4dcad}
+.expertise-spread{align-items:start;gap:clamp(22px,3.3vw,40px)}
+.expertise-visual .editorial-photo{flex:auto;min-height:0;aspect-ratio:5/4}
+.expertise-spread.reverse .expertise-visual .editorial-photo{aspect-ratio:5/3}
+.expertise-list{min-width:0}.expertise-spread+.expertise-spread{margin-top:clamp(26px,4vw,48px)}
+.profile .coordinated-profile .hero-inner{width:min(calc(100% - 100px),1180px);grid-template-columns:minmax(0,1.22fr) minmax(0,.78fr);gap:clamp(25px,5vw,76px);padding:clamp(30px,4.5vw,64px) 0;min-height:0;align-items:center}
+.profile .coordinated-profile .hero-copy{padding:0}.profile .coordinated-profile h1{max-width:none;font-size:clamp(2.9rem,4.6vw,4.9rem)}
+.profile .coordinated-profile .hero-photo{margin:0;min-height:0;aspect-ratio:4/5;max-width:395px;width:100%;justify-self:end;background:var(--cream)}
+.profile .coordinated-profile .hero-photo img{position:absolute;width:100%;height:100%;object-fit:cover;object-position:50% 35%}
+.profile .profile-subpage-supervision{font-size:.94rem;color:var(--muted);border-left:2px solid var(--accent);padding-left:14px}
+.profile-facts{background:#e9dfd0;border-bottom:1px solid var(--line);padding:16px 0}
+.profile-facts .wrap{display:flex;gap:12px 24px;flex-wrap:wrap;justify-content:space-between;font-size:14px;font-weight:500}
+.profile .cp-section,.profile .founder-therapy-combined,.profile .founder-fit-background-section,.profile .founder-credibility-combined,.profile .founder-availability,.profile .founder-scope-strip{padding:clamp(32px,4.5vw,60px) 0;border-bottom:1px solid var(--line)}
+.profile .cp-shell,.profile .founder-wide-shell,.profile .founder-final-inner,.profile .cp-final-inner{width:calc(100% - 100px);max-width:var(--max);margin:auto}
+.profile .cp-layout,.profile .therapy-method-layout,.profile .cp-practical{display:grid;grid-template-columns:minmax(0,.72fr) minmax(0,1.28fr);gap:clamp(22px,4.5vw,64px);align-items:start}
+.profile .cp-label,.profile .section-label,.profile .cp-meta-label,.profile .founder-credential-label,.profile .book-status{font-size:12px;letter-spacing:.12em;text-transform:uppercase;font-weight:600;color:var(--accent);margin-bottom:12px}
+.profile .cp-focus-grid article,.profile .cp-approach-row,.profile .therapy-method-row,.profile .founder-care-referral{padding:18px 0;border-top:1px solid var(--line)}
+.profile .cp-number,.profile .therapy-method-number{font-size:12px;color:var(--accent);font-weight:600}
+.profile .cp-focus-grid h3,.profile .cp-approach-row h3,.profile .therapy-method-row h3,.profile .founder-credential-row h3,.profile .cp-credential-row h3{font-size:clamp(1.45rem,2vw,1.9rem);margin-bottom:8px}
+.profile .cp-scope-scan{margin-top:18px}.profile .cp-scope-scan-list{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:6px 24px;padding-left:20px}
+.profile .warm,.profile .founder-therapy-combined,.profile .founder-availability{background:var(--cream)}
+.profile .therapy-method-quote{font-family:'EB Garamond',Georgia,serif;font-size:1.55rem;margin:24px 0 0;padding-left:18px;border-left:2px solid var(--accent)}
+.profile .cp-fit-background,.profile .founder-fit-background-grid{display:grid;grid-template-columns:minmax(0,.72fr) minmax(0,1.28fr);gap:clamp(24px,5vw,72px)}
+.profile .cp-credential-row,.profile .founder-credential-row,.profile .cp-meta-row{padding:14px 0;border-top:1px solid var(--line)}
+.profile .cp-fit-list,.profile .founder-fit-list{padding-left:20px}.profile li{margin-bottom:8px}
+.profile .profile-environment{margin:0 auto;max-width:var(--max);width:calc(100% - 100px);padding:30px 0 0}
+.profile .profile-environment img{width:100%;height:auto;max-height:440px;object-fit:cover;object-position:50% 35%;display:block}
+.profile .profile-environment.landscape img{max-height:260px;object-position:center}
+.profile .profile-environment figcaption{font-size:13px;color:var(--muted);padding:10px 0}
+.profile .founder-books-section{background:#f1e9dc}.profile .books-showcase-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(20px,3vw,40px);margin:24px 0}
+.profile .book-cover-wrap{margin:0 0 18px}.profile .book-cover-wrap img{height:225px;width:auto;max-width:100%;object-fit:contain;display:block}
+.profile .book-feature h4{font-family:'EB Garamond',Georgia,serif;font-size:1.55rem;line-height:1.15;margin:0 0 8px;color:var(--navy)}
+.profile .founder-availability-grid,.profile .cp-availability{display:grid;grid-template-columns:repeat(auto-fit,minmax(120px,1fr));gap:12px;margin:20px 0}
+.profile .founder-availability-grid article,.profile .cp-availability article{border-top:1px solid var(--line);padding:12px 0;display:grid;gap:4px}
+.profile .cp-meta-row{display:grid;gap:6px}.profile .founder-availability-actions,.profile .sb-final-cta-links{display:flex;flex-wrap:wrap;gap:12px}
+.profile .founder-final-band,.profile .cp-final{background:var(--navy);padding:42px 0;color:var(--paper)}
+.profile .founder-final-inner,.profile .cp-final-inner{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:20px}
+.profile .founder-final-band h2,.profile .cp-final h2{color:var(--paper)}
+.profile .founder-final-band .button,.profile .cp-final .button{border-color:var(--paper);color:var(--paper)}
+.profile .founder-final-band .button:hover,.profile .cp-final .button:hover{background:#244960}
+.comparison main{padding:32px 0}.comparison-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px;padding:24px}
+.comparison-grid section{min-width:0}.comparison-grid h2{font-size:1.6rem}.comparison-grid iframe{width:100%;height:78vh;border:1px solid var(--line);background:var(--paper)}
+@media(max-width:950px){.jasmine-spread{grid-template-columns:minmax(0,.85fr) minmax(0,1.15fr);gap:24px}.jasmine-spread .context-photo{grid-column:1/-1}.jasmine-spread .context-photo img{aspect-ratio:3/1}.profile .coordinated-profile .hero-inner,.profile .cp-shell,.profile .founder-wide-shell,.profile .founder-final-inner,.profile .cp-final-inner,.profile .profile-environment{width:calc(100% - 64px)}}
+@media(max-width:700px){.jasmine-spread{grid-template-columns:minmax(90px,.65fr) minmax(0,1fr);gap:16px;align-items:start}.jasmine-spread .context-photo img{aspect-ratio:2.5/1}.jasmine-copy .actions{align-items:flex-start}.jasmine-copy .button{padding:9px 12px}.home-closing .closing-details{border-left:0;border-top:1px solid #718493;padding:22px 0 0}.expertise-visual .editorial-photo,.expertise-spread.reverse .expertise-visual .editorial-photo{aspect-ratio:2.3/1}.profile .coordinated-profile .hero-inner{display:flex;width:calc(100% - 40px);gap:22px;flex-direction:column;align-items:stretch}.profile .coordinated-profile .hero-photo{width:min(100%,300px);align-self:center;aspect-ratio:4/5}.profile .cp-shell,.profile .founder-wide-shell,.profile .founder-final-inner,.profile .cp-final-inner,.profile .profile-environment{width:calc(100% - 40px)}.profile .cp-layout,.profile .therapy-method-layout,.profile .cp-practical,.profile .cp-fit-background,.profile .founder-fit-background-grid{grid-template-columns:1fr;gap:14px}.profile .cp-scope-scan-list{grid-template-columns:1fr}.profile .books-showcase-grid{grid-template-columns:1fr}.profile .book-feature{display:grid;grid-template-columns:100px minmax(0,1fr);gap:16px}.profile .book-cover-wrap img{width:100%;height:auto}.comparison-grid{grid-template-columns:1fr;padding:16px}.comparison-grid iframe{height:75vh}}
+@media(max-width:380px){.jasmine-spread{grid-template-columns:1fr}.jasmine-spread .jasmine-portrait{max-width:220px}.jasmine-spread .context-photo{grid-column:auto}.profile .coordinated-profile .hero-inner,.profile .cp-shell,.profile .founder-wide-shell,.profile .founder-final-inner,.profile .cp-final-inner,.profile .profile-environment{width:calc(100% - 32px)}}
