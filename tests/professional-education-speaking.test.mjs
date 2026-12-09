@@ -1,0 +1,21 @@
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import {readFileSync} from 'node:fs';
+const read=p=>readFileSync(new URL('../'+p,import.meta.url),'utf8');
+const page='professional-education-speaking.html',h=read(page),main=h.match(/<main\b[\s\S]*?<\/main>/)[0];
+const inquiry='mailto:info@stonebridgepsychgroup.com?subject=Professional%20Education%20and%20Speaking%20Inquiry';
+test('Phase 5E education scope, pricing, continuing education safeguards, confidentiality and SEO',()=>{
+ for(const phrase of ['Professional Education &amp; Speaking','$450 per event','group practices, behavioral health organizations, educational institutions, professional associations, and clinical teams','Dr. Stephen W. Bryant','presentations, workshops, webinars, and training','Clinician burnout, secondary trauma, and compassion fatigue','Caseload management, professional boundaries, and sustainable clinical practice','Organizational and supervisory approaches to workforce sustainability','Continuing-education credit may be identified only when an event is offered through an appropriate approved sponsor or qualifying collaboration','Continuing-education credit, certification, and professional outcomes are not guaranteed','Stonebridge does not represent itself as an independently approved continuing-education provider','Custom organizational engagements and multi-session programs','organization and professional audience, educational topic and objectives, proposed event format, anticipated audience size, preferred date or timeframe, and continuing-education requirements, if applicable','Scope, availability, format, and financial arrangements must be confirmed before an engagement begins','Please do not send identifiable patient information, confidential organizational records, or other confidential materials through ordinary email','Appropriate secure transfer arrangements must be established'])assert.ok(main.includes(phrase),phrase);
+ assert.equal((main.match(/<h1\b/g)||[]).length,1);
+ assert.deepEqual([...new Set(main.match(/\$\d+[\d,.]*/g))],['$450']);
+ assert.doesNotMatch(main,/subscription|discount|minimum commitment|package|travel fee|therapyportal\.com|<form\b|Request an Appointment|Book Now|Pay Now/i);
+ assert.equal(main.split('href="'+inquiry+'">Request a Presentation or Workshop</a>').length-1,2);
+ assert.ok(h.match(/<header\b[\s\S]*?<\/header>/)[0].includes('href="'+inquiry+'">Request a Presentation or Workshop</a>'));
+ assert.ok(h.includes('rel="canonical" href="https://stonebridgepsychgroup.com/'+page+'"'));
+ assert.ok(h.includes('property="og:url" content="https://stonebridgepsychgroup.com/'+page+'"'));
+ assert.ok(h.includes('name="description" content="Founder-led presentations, workshops, webinars, and training by Dr. Stephen W. Bryant on clinician burnout, boundaries, and sustainable clinical practice. $450 per event."'));
+ assert.ok(read('sitemap.xml').includes('https://stonebridgepsychgroup.com/'+page));
+ const hub=read('for-clinicians.html').match(/<article class="clinicians-service-row hub-service" id="professional-education"[\s\S]*?<\/article>/)[0];
+ assert.ok(hub.includes('href="'+page+'"'));assert.ok(hub.includes('href="'+inquiry+'">Request a Presentation or Workshop</a>'));
+ assert.ok(read('script.js').includes("var educationSpeaking = page === '"+page+"'"));
+});
