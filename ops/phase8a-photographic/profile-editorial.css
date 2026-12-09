@@ -44,3 +44,22 @@
  .profile.jasmine-profile .background-composition .profile-background-grid{grid-template-columns:minmax(0,1.25fr) minmax(0,.75fr);gap:28px;align-items:center}
  .profile.jasmine-profile .background-composition .profile-environment{max-width:300px;justify-self:end}
 }
+
+/* Narrow-mobile spacing correction: restore the compact editorial rhythm without
+   reducing type or image sizes. The practical column headings communicate the
+   same hierarchy as their optional category eyebrows at this width. */
+@media(max-width:700px){
+ .profile.jasmine-profile .profile-composition{padding-block:22px}
+ .profile.jasmine-profile .profile-composition h2{margin-bottom:12px}
+ .profile.jasmine-profile .profile-composition .editorial-label{margin-bottom:6px}
+ .profile.jasmine-profile .profile-editorial-grid{gap:16px}
+ .profile.jasmine-profile .profile-editorial-grid p{margin-bottom:10px}
+ .profile.jasmine-profile .clinical-composition .cp-focus-grid article{padding-block:8px}
+ .profile.jasmine-profile .clinical-composition .profile-fit{margin-top:14px}
+ .profile.jasmine-profile .profile-composition .profile-disclosure{margin-top:8px}
+ .profile.jasmine-profile .practical-composition .practical-column>.editorial-label{display:none}
+ .profile.jasmine-profile .practical-composition .practical-group{margin-top:10px;padding-top:10px}
+ .profile.jasmine-profile .practical-composition .practical-grid{gap:18px}
+ .profile.jasmine-profile .practical-composition .practical-links{margin-top:8px}
+ .profile.jasmine-profile .background-composition .profile-background-grid{gap:16px}
+}
