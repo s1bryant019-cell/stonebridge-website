@@ -51,7 +51,7 @@ test("sitemap lists canonical indexable paths without duplicates or stale modifi
   const xml = read("sitemap.xml");
   const entries = [...xml.matchAll(/<url>\s*<loc>([^<]+)<\/loc>\s*<lastmod>([^<]+)<\/lastmod>\s*<\/url>/g)]
     .map(m => ({ url: m[1], lastmod: m[2] }));
-  assert.equal(entries.length, 24);
+  assert.equal(entries.length, 25);
   assert.equal(new Set(entries.map(e => e.url)).size, entries.length);
   for (const entry of entries) {
     assert.match(entry.lastmod, /^\d{4}-\d{2}-\d{2}$/);
@@ -60,7 +60,7 @@ test("sitemap lists canonical indexable paths without duplicates or stale modifi
   const urls = entries.map(e => e.url);
   const canonicalRoutes = [
     "/", "/new-clients", "/bcbs-therapy-illinois",
-    "/adolescent-therapy-illinois", "/trauma-therapy-illinois", "/assessment-report-support.html"
+    "/adolescent-therapy-illinois", "/trauma-therapy-illinois", "/assessment-report-support.html", "/external-clinical-supervision.html"
   ];
   for (const suffix of canonicalRoutes) {
     const url = ROOT + suffix;
@@ -69,7 +69,7 @@ test("sitemap lists canonical indexable paths without duplicates or stale modifi
   for (const suffix of ["/index.html", "/fit-safety-check", "/fit-safety-check.html", "/assessment.html", "/forensic.html"]) {
     assert.ok(!urls.includes(ROOT + suffix), `redirect/noindex page should not be listed: ${suffix}`);
   }
-  for (const page of ["new-clients.html", "bcbs-therapy-illinois.html", "adolescent-therapy-illinois.html", "trauma-therapy-illinois.html", "assessment-report-support.html"]) {
+  for (const page of ["new-clients.html", "bcbs-therapy-illinois.html", "adolescent-therapy-illinois.html", "trauma-therapy-illinois.html", "assessment-report-support.html", "external-clinical-supervision.html"]) {
     const { canonicals } = metadata(page);
     assert.equal(canonicals.length, 1);
     assert.ok(urls.includes(attribute(canonicals[0], "href")), `canonical not in sitemap: ${page}`);
