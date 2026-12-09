@@ -18,7 +18,7 @@ for(const [engineName,engine] of Object.entries({chromium,firefox,webkit})){
    assert.equal(await p.locator('header nav a[href="for-clinicians.html"]').getAttribute('aria-current'),'page');
    const main=p.locator('main'),text=await main.innerText();
    if(subject){assert.ok(text.includes(fee));const details=main.locator('.phase6-email-details');assert.equal(await details.count(),1);assert.ok(await details.isVisible());assert.ok((await details.innerText()).includes(email));assert.ok((await details.innerText()).includes(subject));assert.equal(await p.locator('header .header-cta a').getAttribute('href'),mail(subject));}
-   else{assert.ok(text.includes(email));for(const s of subjects)assert.ok(text.includes('Email subject: '+s),s);}
+   else{assert.ok(text.includes(email));for(const s of subjects){const details=main.locator('p.phase6-email-subject').filter({hasText:'Email subject: '+s});assert.equal(await details.count(),1,s);assert.ok(await details.isVisible(),s);assert.equal((await details.textContent()).replace(/\s+/g,' ').trim(),'Email subject: '+s);}}
    const links=subject?main.locator('a[href="'+mail(subject)+'"]'):main.locator('a[href^="mailto:info@stonebridgepsychgroup.com?subject="]');
    assert.equal(await links.count(),subject?2:10);
    for(const a of await links.all()){assert.ok(await a.isVisible());await a.scrollIntoViewIfNeeded();await a.focus();assert.ok(await a.evaluate(e=>document.activeElement===e));const b=await a.boundingBox();assert.ok(b&&b.height>=44&&b.x>=-1&&b.x+b.width<=width+1);await a.evaluate(e=>e.blur());}
@@ -30,7 +30,7 @@ for(const [engineName,engine] of Object.entries({chromium,firefox,webkit})){
  }
  const ctx=await browser.newContext({javaScriptEnabled:false,viewport:{width:390,height:900}});await ctx.route('**/*',r=>r.request().url().startsWith(base)?r.continue():r.abort());const p=await ctx.newPage();
  for(const [path,subject] of cases){await p.goto(base+path);assert.ok(await p.locator('main .phase6-email-details').isVisible());assert.ok((await p.locator('main .phase6-email-details').innerText()).includes(email));assert.ok((await p.locator('main .phase6-email-details').innerText()).includes(subject));assert.equal(await p.locator('main a[href="'+mail(subject)+'"]').count(),2);}
- await p.goto(base+'for-clinicians.html');for(const subject of subjects){assert.ok((await p.locator('main').innerText()).includes('Email subject: '+subject));assert.equal(await p.locator('main a[href="'+mail(subject)+'"]').count(),1);}await ctx.close();
+ await p.goto(base+'for-clinicians.html');for(const subject of subjects){const details=p.locator('main p.phase6-email-subject').filter({hasText:'Email subject: '+subject});assert.equal(await details.count(),1);assert.ok(await details.isVisible());assert.equal((await details.textContent()).replace(/\s+/g,' ').trim(),'Email subject: '+subject);assert.equal(await p.locator('main a[href="'+mail(subject)+'"]').count(),1);}await ctx.close();
  }finally{await browser.close();}
 }
 console.log(JSON.stringify({cases:results.length,violations:0,noJavascriptFallback:18,liveEmailsSent:0}));
