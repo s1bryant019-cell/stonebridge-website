@@ -1,0 +1,12 @@
+/* Production-only compatibility for accepted compositions; proposal files untouched. */
+body[data-sb8-approved] .phase6-email-subject{font-size:.78rem;line-height:1.45;color:#4d5a60;overflow-wrap:anywhere;margin:6px 0 0}
+body[data-sb8-approved] .service-action{min-width:0}
+body[data-sb8-approved] .service-action .phase6-email-subject{text-align:left}
+body[data-sb8-approved] .sb8-recognition{margin:0 0 22px}
+body[data-sb8-approved] .home-recognition-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px 30px;padding-top:10px}
+body[data-sb8-approved] .home-recognition-item h3{font-size:1.4rem}
+body[data-sb8-approved] .sb8-perspective blockquote{font:500 clamp(1.9rem,3vw,3.2rem)/1.2 'EB Garamond',Georgia,serif;max-width:35ch;margin:0;color:#102e46}
+body[data-sb8-approved] .sb-psychology-today-footer-seal .sx-verified-seal:empty{display:none}
+body[data-sb8-approved] .sb-psychology-today-footer-seal img{width:auto;max-width:100%}
+body[data-sb8-approved] .sb-mobile-consultation-cta{display:none}
+@media(max-width:760px){body[data-sb8-approved].sb-has-mobile-consultation-cta{padding-bottom:calc(76px + env(safe-area-inset-bottom))}body[data-sb8-approved] .sb-mobile-consultation-cta{position:fixed;left:16px;right:16px;bottom:calc(12px + env(safe-area-inset-bottom));z-index:1200;display:flex;align-items:center;justify-content:center;min-height:52px;padding:10px 16px;border:1px solid #102e46;border-radius:2px;background:#102e46;color:#fdfaf5;font:600 .875rem/1.3 Inter,Arial,sans-serif;text-align:center;text-decoration:none;box-shadow:0 8px 20px #102e4624}body[data-sb8-approved] .sb-mobile-consultation-cta:focus-visible{outline:3px solid #d1b47a;outline-offset:2px}body[data-sb8-approved] .home-recognition-grid{grid-template-columns:1fr}body[data-sb8-approved] .service-action .phase6-email-subject{text-align:right}}

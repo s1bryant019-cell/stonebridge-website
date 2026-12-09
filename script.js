@@ -598,7 +598,7 @@
   function ensureMobileConsultationCTA() {
     var page = pageName();
     var eligible = [
-      'index.html', 'about.html', 'team.html', 'team-founder.html', 'team-jasmine-wilson.html',
+      'index.html', 'home-current.html', 'about.html', 'team.html', 'team-founder.html', 'team-jasmine-wilson.html',
       'services.html', 'individual-therapy.html', 'couples-therapy.html',
       'family-therapy.html', 'parent-support.html', 'fees-insurance.html',
       'new-clients.html', 'new-clients', 'psychotherapy.html',
@@ -623,6 +623,11 @@
   }
 
   function init() {
+    if (document.body.hasAttribute('data-sb8-approved')) {
+      ensureMobileConsultationCTA();
+      loadCore();
+      return;
+    }
     ensureStylesheet('stonebridge-brand-sync', 'stonebridge-brand-sync.css?v=20261208navphase2');
     ensureStylesheet('stonebridge-hotfix', 'stonebridge-hotfix.css?v=20261016hero-phase-fix1');
     normalizeHeader();
