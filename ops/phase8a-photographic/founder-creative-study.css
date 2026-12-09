@@ -1,0 +1,78 @@
+/* One isolated editorial study. No other controlling proposal loads this sheet. */
+.founder-study{--study-gold:#e0cba8;--study-light:#fdfaf5}
+.founder-study .study-wrap{width:calc(100% - 100px);max-width:1180px;margin:auto}
+.founder-study .study-opening{background:var(--navy);color:var(--paper);padding:clamp(32px,5vw,72px) 0}
+.founder-study .study-opening-grid{display:grid;grid-template-columns:minmax(0,.83fr) minmax(0,1.17fr);gap:clamp(36px,7vw,100px);align-items:center}
+.founder-study .study-portrait{margin:0;width:100%;max-width:425px;justify-self:start;aspect-ratio:4/5;overflow:hidden}
+.founder-study .study-portrait img{display:block;width:100%;height:100%;object-fit:cover;object-position:50% 35%}
+.founder-study .study-opening h1{font-size:clamp(3.5rem,6vw,6.3rem);line-height:.94;color:var(--paper);letter-spacing:-.035em;margin:0 0 22px}
+.founder-study .study-kicker{font:600 .78rem/1.5 Inter,Arial,sans-serif;letter-spacing:.13em;text-transform:uppercase;color:var(--accent);margin:0 0 13px}
+.founder-study .study-opening .study-kicker{color:var(--study-gold)}
+.founder-study .study-credentials{font-weight:500;line-height:1.6;color:#ebddc8;margin:0 0 20px}
+.founder-study .study-opening-copy>p:not(.study-kicker):not(.study-credentials):not(.study-open-status){font-size:17px;max-width:52ch}
+.founder-study .study-open-status{border-top:1px solid #758995;padding-top:14px;margin:22px 0 0;font-weight:600;color:var(--paper)}
+.founder-study .study-actions{display:flex;flex-wrap:wrap;align-items:center;gap:4px 20px;margin-top:16px}
+.founder-study .study-opening .button{background:var(--paper);border-color:var(--paper);color:var(--navy)}
+.founder-study .study-opening .button:hover{background:#e8d8c1;color:var(--navy)}
+.founder-study .study-opening a{color:var(--paper)}
+.founder-study .study-opening a:focus-visible{outline-color:#f4dcad}
+.founder-study .study-index{background:#e8dfd1;border-bottom:1px solid var(--line)}
+.founder-study .study-index .study-wrap{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:0 20px;padding:8px 0}
+.founder-study .study-index span{color:var(--accent);font-size:12px;text-transform:uppercase;font-weight:600;letter-spacing:.09em}
+.founder-study .study-index a{font-size:14px;font-weight:500;text-decoration:none;min-height:44px;display:inline-flex;align-items:center}
+.founder-study .study-index a:hover{text-decoration:underline}
+.founder-study .study-philosophy{padding:clamp(38px,5.5vw,78px) 0}
+.founder-study .study-philosophy-grid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.05fr);gap:clamp(28px,5vw,70px);align-items:center}
+.founder-study .study-philosophy h2{font-size:clamp(2rem,3vw,3.25rem);margin-bottom:18px}
+.founder-study .study-philosophy .therapy-method-quote{font-size:clamp(2.05rem,3.35vw,3.55rem);line-height:1.12;letter-spacing:-.025em;color:var(--navy);margin:0 0 22px;border:0;padding:0}
+.founder-study .study-philosophy .therapy-method-quote::before{content:'“';display:block;font-family:'EB Garamond',Georgia,serif;font-size:4.4rem;line-height:.56;color:var(--accent);margin:8px 0 10px}
+.founder-study .study-philosophy .lead{font-size:17px;line-height:1.65}
+.founder-study .study-philosophy .profile-environment{width:100%;max-width:none;margin:0;padding:0}
+.founder-study .study-philosophy .profile-environment img{width:100%;height:auto;max-height:none;object-fit:contain;display:block}
+.founder-study .study-philosophy figcaption{font-size:13px;color:var(--muted);border-bottom:1px solid var(--line);padding:10px 0}
+.founder-study .study-clinical{padding:clamp(32px,4.5vw,62px) 0;background:var(--cream);border-top:1px solid var(--line)}
+.founder-study .study-section-head{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:end;gap:12px 30px;margin-bottom:20px}
+.founder-study .study-section-head>p{max-width:34ch;color:var(--muted);margin-bottom:8px;font-weight:500}
+.founder-study .study-clinical .cp-focus-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:24px 36px;border-top:2px solid var(--navy);padding-top:18px}
+.founder-study .study-clinical .cp-focus-grid article{padding:0;border:0;min-width:0}
+.founder-study .study-clinical .cp-focus-grid article+article{border-left:1px solid var(--line);padding-left:24px}
+.founder-study .study-clinical .focus-name{font-size:clamp(1.55rem,2.15vw,2.15rem);line-height:1.12;margin:0 0 10px}
+.founder-study .study-clinical-bottom{border-top:1px solid var(--line);display:grid;grid-template-columns:1fr 1fr;gap:24px 48px;margin-top:24px;padding-top:20px;align-items:start}
+.founder-study .study-clinical-bottom h3,.founder-study .study-practice-ledger h3{font:600 1.0625rem/1.4 Inter,Arial,sans-serif;letter-spacing:0;margin:0 0 10px;color:var(--navy)}
+.founder-study .founder-fit-list{margin:0;padding-left:19px}
+.founder-study .study-practical{padding:clamp(35px,5vw,70px) 0}
+.founder-study .study-practical h2{margin-bottom:26px}
+.founder-study .study-pathways{display:grid;grid-template-columns:1fr 1fr;gap:0 45px;border-top:2px solid var(--navy);padding-top:22px}
+.founder-study .study-pathways h3{font-size:clamp(1.8rem,2.65vw,2.6rem);margin-bottom:14px}
+.founder-study .study-prof-path{border-left:1px solid var(--line);padding-left:40px}
+.founder-study .study-status{font-weight:600;color:var(--navy);border-left:2px solid var(--accent);padding-left:14px}
+.founder-study .study-practice-ledger{display:grid;grid-template-columns:1fr 1fr 1fr;gap:24px 32px;border-top:1px solid var(--line);margin-top:28px;padding-top:22px;align-items:start}
+.founder-study .study-practice-ledger>div{min-width:0}
+.founder-study .study-practice-ledger .study-actions{margin:8px 0 0;gap:4px 16px}
+.founder-study .study-practice-ledger .study-actions a{display:inline-flex;align-items:center;min-height:44px;font-weight:500}
+.founder-study .study-practice-ledger .hours-qualification{color:var(--muted);margin-top:10px}
+.founder-study .study-mode{font-weight:500}
+.founder-study .study-background{background:#e8dfd1;padding:clamp(35px,5vw,70px) 0;border-block:1px solid var(--line)}
+.founder-study .study-background-grid{display:grid;grid-template-columns:1fr 1fr;gap:clamp(30px,6vw,80px);align-items:center}
+.founder-study .study-background h2{font-size:clamp(2.4rem,4.1vw,4.35rem);margin-bottom:18px}
+.founder-study .study-degree{display:flex;gap:20px;align-items:center;padding:0 0 18px;border-bottom:1px solid #c3b5a2}
+.founder-study .study-degree>span{font:500 clamp(3.2rem,5vw,5.1rem)/1 'EB Garamond',Georgia,serif;color:var(--navy);white-space:nowrap}
+.founder-study .study-degree p{margin:3px 0 0}
+.founder-study .study-license{margin:15px 0}
+.founder-study .study-wrap .profile-disclosure{border-block:1px solid var(--line);margin-top:10px}
+.founder-study .study-wrap .profile-disclosure summary{font-size:16px;line-height:1.5;min-height:50px;gap:15px}
+.founder-study .study-wrap .profile-disclosure summary::after{flex:none;color:var(--accent)}
+.founder-study .study-wrap .detail-body{color:var(--ink);padding:8px 0 16px}
+.founder-study .study-wrap .detail-body h3,.founder-study .study-wrap .detail-body h4{font:600 1.0625rem/1.45 Inter,Arial,sans-serif;color:var(--navy);margin:0 0 6px}
+.founder-study .study-wrap .therapy-method-row{display:grid;grid-template-columns:26px 1fr;gap:12px;padding:12px 0}
+.founder-study .study-wrap .founder-credential-row{padding:12px 0}
+.founder-study .study-wrap .founder-credential-row p{margin:0}
+.founder-study .study-wrap .founder-availability-grid{grid-template-columns:1fr}
+.founder-study .founder-books-section{background:var(--paper)}
+.founder-study .founder-books-section .books-showcase-head h3{font-size:clamp(2.2rem,3.5vw,3.5rem)}
+.founder-study .books-showcase-grid{border-top:1px solid var(--line);padding-top:24px}
+.founder-study .book-cover-wrap{display:flex;align-items:end;min-height:225px}
+.founder-study .founder-final-inner{justify-content:center;text-align:center}
+@media(max-width:1000px){.founder-study .study-wrap{width:calc(100% - 64px)}.founder-study .study-opening-grid{gap:36px}.founder-study .study-opening h1{font-size:clamp(3rem,6.5vw,5rem)}.founder-study .study-philosophy-grid{gap:28px}.founder-study .study-pathways{gap:26px}.founder-study .study-prof-path{padding-left:26px}.founder-study .study-practice-ledger{grid-template-columns:1fr 1fr}.founder-study .study-practice-ledger>div:last-child{grid-column:1/-1}.founder-study .study-clinical .cp-focus-grid{gap:18px}.founder-study .study-clinical .cp-focus-grid article+article{padding-left:18px}}
+@media(max-width:700px){.founder-study .study-wrap{width:calc(100% - 40px)}.founder-study .study-opening-grid,.founder-study .study-philosophy-grid,.founder-study .study-clinical .cp-focus-grid,.founder-study .study-clinical-bottom,.founder-study .study-pathways,.founder-study .study-practice-ledger,.founder-study .study-background-grid{grid-template-columns:1fr;gap:22px}.founder-study .study-opening h1{font-size:clamp(3.05rem,11vw,4.4rem)}.founder-study .study-portrait{max-width:300px;justify-self:start}.founder-study .study-opening-grid{gap:26px}.founder-study .study-index .study-wrap{justify-content:flex-start;gap:0 18px}.founder-study .study-index span{width:100%;margin-top:7px}.founder-study .study-index a{font-size:14px}.founder-study .study-clinical .cp-focus-grid article+article{border-left:0;border-top:1px solid var(--line);padding:15px 0 0}.founder-study .study-prof-path{border-left:0;border-top:1px solid var(--line);padding:20px 0 0}.founder-study .study-practice-ledger>div:last-child{grid-column:auto}.founder-study .study-practice-ledger>div+div{border-top:1px solid var(--line);padding-top:16px}.founder-study .study-section-head{margin-bottom:14px}.founder-study .study-degree{gap:16px}.founder-study .book-cover-wrap{min-height:0}.founder-study .study-opening .button{width:100%;max-width:330px}}
+@media(max-width:380px){.founder-study .study-wrap{width:calc(100% - 32px)}.founder-study .study-opening h1{font-size:3rem}.founder-study .study-degree{gap:12px}}
