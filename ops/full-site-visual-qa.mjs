@@ -14,8 +14,8 @@ const out=path.resolve('visual-full-site-review');
 fs.mkdirSync(out,{recursive:true});
 const all=fs.readdirSync(root).filter(n=>n.endsWith('.html')&&!['home-current.html','index.html','fit-safety-check.html'].includes(n)).sort();
 const pages=['home-current.html','index.html',...all];
-const widths=[390,768,1440];
-const extra=[{file:'home-current.html',width:1024},{file:'index.html',width:1024},{file:'home-current.html',width:720},{file:'index.html',width:720}];
+const widths=[390,768,1440,1920];
+const extra=[{file:'home-current.html',width:1024},{file:'index.html',width:1024},{file:'home-current.html',width:720},{file:'index.html',width:720},{file:'team-founder.html',width:2560},{file:'team-jasmine-wilson.html',width:2560}];
 const type={'.html':'text/html; charset=utf-8','.css':'text/css','.js':'text/javascript','.png':'image/png','.jpg':'image/jpeg','.jpeg':'image/jpeg','.svg':'image/svg+xml','.webp':'image/webp','.ico':'image/x-icon','.woff2':'font/woff2','.json':'application/json'};
 const server=createServer((req,res)=>{
   const pathname=decodeURIComponent(new URL(req.url,'http://localhost').pathname);
@@ -27,7 +27,10 @@ const server=createServer((req,res)=>{
 await new Promise(resolve=>server.listen(0,'127.0.0.1',resolve));
 const origin='http://127.0.0.1:'+server.address().port;
 const browser=await puppeteer.launch({executablePath:process.env.CHROME_BIN||'/usr/bin/google-chrome',headless:true,args:['--no-sandbox','--disable-dev-shm-usage','--disable-background-networking']});
-const records=[], brokenLinks=[], browserErrors=[], imageErrors=[], violations=[], heroEvidence=[], keyboard=[];
+const records=[], brokenLinks=[], browserErrors=[], imageErrors=[], violations=[], heroEvidence=[], keyboard=[], referenceEvidence=[];
+const references={'index.html':'homepage.html','home-current.html':'homepage.html','team.html':'team.html','team-founder.html':'founder.html','team-jasmine-wilson.html':'jasmine.html','for-clinicians.html':'professional-hub.html'};
+const profileGeometry=()=>{const selectors=['.study-opening .study-wrap','.study-opening .study-portrait','.study-opening .study-opening-copy','.study-index .study-wrap','.study-philosophy .study-wrap','.study-philosophy .profile-environment','.study-clinical .study-wrap','.study-practical .study-wrap','.study-background .study-wrap'];return Object.fromEntries(selectors.map(s=>{const e=document.querySelector(s);if(!e)return [s,null];const r=e.getBoundingClientRect(),cs=getComputedStyle(e);return [s,{x:r.x,w:r.width,maxWidth:cs.maxWidth,grid:cs.gridTemplateColumns,gap:cs.columnGap}]}))};
+const layoutGeometry=()=>[...document.querySelectorAll('main>section,main>nav,main>div,main .study-wrap,main .wrap,main [class$="-shell"],main [class$="-container"],main [class$="-inner"]')].filter(e=>e.getClientRects().length).map(e=>{const r=e.getBoundingClientRect(),s=getComputedStyle(e);return {tag:e.tagName,id:e.id,classes:e.className,x:Math.round(r.x),y:Math.round(r.y),width:Math.round(r.width),height:Math.round(r.height),maxWidth:s.maxWidth,paddingBlock:s.paddingBlock,gap:s.gap}});
 const slug=name=>name.replace(/\.html$/,'');
 const sleep=ms=>new Promise(resolve=>setTimeout(resolve,ms));
 const rgb=color=>{
@@ -61,17 +64,17 @@ try{
      const sectionNames=[['hero','.home-hero'],['recognition','.home-recognition'],['services','.home-services'],['clinicians','.home-clinicians'],['perspective','.home-perspective'],['getting-started','.home-start-steps'],['final','.home-final'],['header','header'],['footer','footer']];
      const styleInfo=el=>{if(!el)return null;const s=getComputedStyle(el),r=el.getBoundingClientRect();return {text:el.textContent?.trim().replace(/\s+/g,' ').slice(0,180),color:s.color,backgroundColor:s.backgroundColor,backgroundImage:s.backgroundImage.slice(0,160),fontSize:s.fontSize,fontFamily:s.fontFamily,lineHeight:s.lineHeight,display:s.display,visibility:s.visibility,opacity:s.opacity,outlineStyle:s.outlineStyle,outlineWidth:s.outlineWidth,rect:{x:r.x,y:r.y,w:r.width,h:r.height}}};
      const hero=document.querySelector('.home-hero');
-     const cta=hero?.querySelector('.home-hero-action--secondary');
-     const facts=hero?.querySelector('.home-hero-facts');
-     const primary=hero?.querySelector('.home-hero-action--primary');
+     const cta=hero?.querySelector('.home-hero-action--secondary, .actions .text-link');
+     const facts=hero?.querySelector('.home-hero-facts, .hero-fact');
+     const primary=hero?.querySelector('.home-hero-action--primary, .actions .button');
      const nav=document.querySelector('header .menu');
      const root=document.documentElement;
      const imgs=[...document.images].filter(im=>!im.complete||im.naturalWidth===0).map(im=>({src:im.getAttribute('src'),alt:im.alt}));
      const sections=sectionNames.map(([name,sel])=>({name,...styleInfo(document.querySelector(sel))}));
      const cards=[...document.querySelectorAll('.home-service-card,.home-clinician-card,.home-step-card,.services-primary-item,.team-clinician-card')].map(c=>{const r=c.getBoundingClientRect(),p=c.querySelector('p');return {label:c.querySelector('h2,h3')?.textContent?.trim().slice(0,90),width:Math.round(r.width),height:Math.round(r.height),pHeight:p&&Math.round(p.getBoundingClientRect().height),overflowX:c.scrollWidth>c.clientWidth+2,overflowY:c.scrollHeight>c.clientHeight+2}});
-     return {title:document.title,url:location.pathname,viewportWidth:innerWidth,scrollWidth:root.scrollWidth,scrollHeight:root.scrollHeight,h1:[...document.querySelectorAll('h1')].map(x=>x.textContent.trim()),sections,hero:hero?{background:styleInfo(hero),secondary:styleInfo(cta),primary:styleInfo(primary),status:styleInfo(facts),statusItems:[...facts?.querySelectorAll('li')||[]].map(styleInfo)}:null,missingImages:imgs,cards,nav:styleInfo(nav),headings:[...document.querySelectorAll('h1,h2')].map(h=>({tag:h.tagName,text:h.textContent.trim().slice(0,120),width:Math.round(h.getBoundingClientRect().width),overflow:h.scrollWidth>h.clientWidth+2})),links:[...document.querySelectorAll('a[href]')].map(a=>({href:a.getAttribute('href'),text:a.textContent.trim().slice(0,85)})),focusableCount:document.querySelectorAll('a[href],button,input,select,textarea').length};
+     return {title:document.title,url:location.pathname,viewportWidth:innerWidth,scrollWidth:root.scrollWidth,scrollHeight:root.scrollHeight,h1:[...document.querySelectorAll('h1')].map(x=>x.textContent.trim()),sections,hero:hero?{approved:document.body.hasAttribute('data-sb8-approved'),background:styleInfo(hero),copy:styleInfo(hero.querySelector('.hero-copy')),secondary:styleInfo(cta),primary:styleInfo(primary),status:styleInfo(facts),statusItems:[...facts?.querySelectorAll('li')||[]].map(styleInfo)}:null,missingImages:imgs,cards,nav:styleInfo(nav),headings:[...document.querySelectorAll('h1,h2')].map(h=>({tag:h.tagName,text:h.textContent.trim().slice(0,120),width:Math.round(h.getBoundingClientRect().width),overflow:h.scrollWidth>h.clientWidth+2})),links:[...document.querySelectorAll('a[href]')].map(a=>({href:a.getAttribute('href'),text:a.textContent.trim().slice(0,85)})),focusableCount:document.querySelectorAll('a[href],button,input,select,textarea').length};
    });
-   metric.file=file;metric.width=width;metric.http=response.status();
+   metric.file=file;metric.width=width;metric.http=response.status();metric.layout=await page.evaluate(layoutGeometry);
    records.push(metric);
    if(errors.length)browserErrors.push({file,width,errors});
    if(metric.missingImages.length)imageErrors.push({file,width,images:metric.missingImages});
@@ -86,18 +89,40 @@ try{
      filename=rewrites[filename]||filename;
      if(!fs.existsSync(path.resolve(root,filename)))brokenLinks.push({file,width,href:link.href,text:link.text});
    }
-   const axeResult=await page.addScriptTag({content:axe.source}).then(()=>page.evaluate(async()=>await window.axe.run(document,{runOnly:{type:'tag',values:['wcag2a','wcag2aa','wcag21a','wcag21aa']}})));
+   const axeResult=await page.addScriptTag({content:axe.source}).then(()=>page.evaluate(async()=>await window.axe.run(document,{runOnly:{type:'tag',values:['wcag2a','wcag2aa','wcag21a','wcag21aa','wcag22aa']}})));
    const thisViolations=axeResult.violations.map(v=>({id:v.id,impact:v.impact,description:v.help,targets:v.nodes.slice(0,9).map(n=>({target:n.target,summary:n.failureSummary?.slice(0,260)})),count:v.nodes.length}));
    violations.push({file,width,violations:thisViolations,incompleteContrast:axeResult.incomplete.filter(x=>x.id==='color-contrast').map(x=>x.nodes.length)});
    const safe=slug(file)+'-'+width;
    await page.screenshot({path:path.join(out,safe+'-full.jpg'),type:'jpeg',quality:67,fullPage:true,animations:'disabled'});
+   // Compare actual same-width renders, not an earlier contact sheet or source-only approximation.
+   if(references[file]&&([390,768,1440,1920,2560].includes(width))){
+     const reference=await browser.newPage();
+     try{
+       await reference.setViewport({width,height:900,deviceScaleFactor:1,isMobile:false,hasTouch:false});
+       const rr=await reference.goto(origin+'/ops/phase8a-photographic/'+references[file],{waitUntil:'domcontentloaded',timeout:30000});
+       await reference.evaluate(async()=>{await document.fonts.ready;const images=[...document.images];images.forEach(img=>img.loading='eager');await Promise.all(images.map(img=>Promise.race([img.decode().catch(()=>null),new Promise(r=>setTimeout(r,1800))])));});
+       if(rr.status()!==200)throw Error('Approved reference returned '+rr.status());
+       await reference.screenshot({path:path.join(out,safe+'-approved-reference.jpg'),type:'jpeg',quality:67,fullPage:true});
+       const entry={file,width,reference:references[file],candidateLayout:metric.layout,approvedLayout:await reference.evaluate(layoutGeometry)};
+       if(file==='team-founder.html'||file==='team-jasmine-wilson.html'){
+         entry.candidate=await page.evaluate(profileGeometry);entry.approved=await reference.evaluate(profileGeometry);
+         for(const [selector,expected] of Object.entries(entry.approved)){
+           const actual=entry.candidate[selector];
+           if(!expected||!actual||Math.abs(actual.x-expected.x)>2||Math.abs(actual.w-expected.w)>2||actual.maxWidth!==expected.maxWidth){
+             browserErrors.push({file,width,error:'Approved profile editorial geometry mismatch',selector,actual,expected});
+           }
+         }
+       }
+       referenceEvidence.push(entry);
+     }finally{await reference.close()}
+   }
    if(metric.hero){
      const hero=await page.$('.home-hero');
      if(hero)await hero.screenshot({path:path.join(out,safe+'-hero.png')});
-     const back=fromHex(bgFor(file,width));
+     const back=metric.hero.approved?rgb(metric.hero.background.backgroundColor):fromHex(bgFor(file,width));
      const status=metric.hero.status,secondary=metric.hero.secondary;
      const individualStatus=metric.hero.statusItems.map(item=>({text:item.text,color:item.color,fontSize:item.fontSize,contrast:contrast(rgb(item.color),back)}));
-     const navBlock={file,width,assumedHeroSurface:bgFor(file,width),statusColor:status?.color,secondaryColor:secondary?.color,statusContrast:contrast(rgb(status?.color),back),statusItems:individualStatus,secondaryContrast:contrast(rgb(secondary?.color),back),fontSize:status?.fontSize,primaryColor:metric.hero.primary?.color,primaryBackground:metric.hero.primary?.backgroundColor,primaryContrast:contrast(rgb(metric.hero.primary?.color),rgb(metric.hero.primary?.backgroundColor))};
+     const navBlock={file,width,assumedHeroSurface:metric.hero.approved?metric.hero.background.backgroundColor:bgFor(file,width),statusColor:status?.color,secondaryColor:secondary?.color,statusContrast:contrast(rgb(status?.color),back),statusItems:individualStatus,secondaryContrast:contrast(rgb(secondary?.color),back),fontSize:status?.fontSize,primaryColor:metric.hero.primary?.color,primaryBackground:metric.hero.primary?.backgroundColor,primaryContrast:contrast(rgb(metric.hero.primary?.color),rgb(metric.hero.primary?.backgroundColor))};
      heroEvidence.push(navBlock);
      if(navBlock.statusContrast!==null&&navBlock.statusContrast<4.5)browserErrors.push({file,width,error:'Hero status container contrast below WCAG AA',...navBlock});
      for(const item of individualStatus){
@@ -110,13 +135,15 @@ try{
      if(metric.hero.secondary&&parseFloat(metric.hero.secondary.opacity)<.99)browserErrors.push({file,width,error:'Hero secondary link opacity reduced'});
      for(const item of metric.hero.statusItems)if(parseFloat(item.opacity)<.99||item.visibility!=='visible')browserErrors.push({file,width,error:'A hero status item was hidden or faded',text:item.text,opacity:item.opacity});
      if(status&&parseFloat(status.fontSize)<14)browserErrors.push({file,width,error:'Hero status below 14px',fontSize:status.fontSize});
-     const link=await page.$('.home-hero-action--secondary');
+     if(metric.hero.approved&&(!status||!secondary||!metric.hero.primary||!back||navBlock.statusContrast===null||navBlock.secondaryContrast===null||navBlock.primaryContrast===null))browserErrors.push({file,width,error:'Missing required approved-home hero contrast measurements'});
+     const selector=metric.hero.approved?'.home-hero .actions .text-link':'.home-hero-action--secondary';
+     const link=await page.$(selector);
      if(link){
        await page.keyboard.press('Tab');await link.focus();const focus=await page.evaluate(()=>{const a=document.activeElement,s=getComputedStyle(a);return {text:a.textContent.trim(),outline:s.outlineStyle,outlineWidth:s.outlineWidth,outlineColor:s.outlineColor,boxShadow:s.boxShadow}});
        if(width===1024||width===1440||width===390){
          await page.screenshot({path:path.join(out,safe+'-focus.jpg'),type:'jpeg',quality:72,clip:{x:0,y:0,width,height:Math.min(650,900)},captureBeyondViewport:true});
-         await page.hover('.home-hero-action--secondary');
-         const hover=await page.evaluate(()=>{const s=getComputedStyle(document.querySelector('.home-hero-action--secondary'));return {color:s.color,textDecorationColor:s.textDecorationColor}});
+         await page.hover(selector);
+         const hover=await page.evaluate(sel=>{const s=getComputedStyle(document.querySelector(sel));return {color:s.color,textDecorationColor:s.textDecorationColor}},selector);
          keyboard.push({file,width,focus,hover});
        }
        if(focus.outline==='none'&&focus.boxShadow==='none')browserErrors.push({file,width,error:'Hero secondary focus has no visible outline'});
@@ -127,10 +154,10 @@ try{
  }
 }finally{await browser.close();await new Promise(resolve=>server.close(resolve));}
 const dedupBroken=[...new Map(brokenLinks.map(x=>[x.file+':'+x.href,x])).values()];
-const summary={browser:'Puppeteer Chromium',date:new Date().toISOString(),files:pages.length,viewports:widths,additionalViewportCases:extra,actualScreenshots:records.length,heroEvidence,keyboard,report:{browserErrors,imageErrors,brokenLinks:dedupBroken,accessibilityViolations:violations.filter(x=>x.violations.length>0)},records:records.map(({links,...rest})=>rest)};
+const summary={browser:'Puppeteer Chromium',date:new Date().toISOString(),files:pages.length,viewports:widths,additionalViewportCases:extra,actualScreenshots:records.length,referenceEvidence,heroEvidence,keyboard,report:{browserErrors,imageErrors,brokenLinks:dedupBroken,accessibilityViolations:violations.filter(x=>x.violations.length>0)},records:records.map(({links,...rest})=>rest)};
 fs.writeFileSync(path.join(out,'results.json'),JSON.stringify(summary,null,2));
-const gallery=['<!doctype html><meta charset="utf-8"><title>Stonebridge Full-Site Visual Review</title><style>body{background:#f5efe8;color:#163b61;font:16px system-ui;max-width:1200px;margin:auto;padding:24px}h2{margin-top:48px}img{width:100%;height:auto;border:1px solid #d6c9b9;border-radius:4px}.screens{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}a{color:#163b61}@media(max-width:800px){.screens{grid-template-columns:1fr}}</style><h1>Stonebridge full-site visual review</h1><p>Captured from the review branch in Chromium. No form submissions.</p><p><a href="results.json">Accessibility, hero contrast, overflow and link results (JSON)</a></p>'];
-for(const file of pages){gallery.push('<h2>'+file+'</h2><div class="screens">');for(const width of widths)gallery.push('<figure><figcaption>'+width+'px</figcaption><a href="'+slug(file)+'-'+width+'-full.jpg"><img loading="lazy" src="'+slug(file)+'-'+width+'-full.jpg" alt="'+file+' '+width+'px"></a></figure>');gallery.push('</div>');}
+const gallery=['<!doctype html><meta charset="utf-8"><title>Stonebridge Full-Site Visual Review</title><style>body{background:#f5efe8;color:#163b61;font:16px system-ui;max-width:1200px;margin:auto;padding:24px}h2{margin-top:48px}img{width:100%;height:auto;border:1px solid #d6c9b9;border-radius:4px}.screens{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px}a{color:#163b61}@media(max-width:800px){.screens{grid-template-columns:1fr}}</style><h1>Stonebridge full-site visual review</h1><p>Captured from the review branch in Chromium. No form submissions.</p><p><a href="results.json">Accessibility, hero contrast, overflow and link results (JSON)</a></p>'];
+for(const file of pages){gallery.push('<h2>'+file+'</h2><div class="screens">');for(const width of widths)gallery.push('<figure><figcaption>'+width+'px</figcaption><a href="'+slug(file)+'-'+width+'-full.jpg"><img loading="lazy" src="'+slug(file)+'-'+width+'-full.jpg" alt="'+file+' '+width+'px"></a></figure>');gallery.push('</div>');if(references[file]){gallery.push('<h3>Approved Phase 8A reference (same viewport)</h3><div class="screens">');for(const width of widths)gallery.push('<figure><figcaption>'+width+'px reference</figcaption><a href="'+slug(file)+'-'+width+'-approved-reference.jpg"><img loading="lazy" src="'+slug(file)+'-'+width+'-approved-reference.jpg" alt="Approved reference '+file+' '+width+'px"></a></figure>');gallery.push('</div>');}if(file==='team-founder.html'||file==='team-jasmine-wilson.html')gallery.push('<p><a href="'+slug(file)+'-2560-full.jpg">2560px candidate</a> · <a href="'+slug(file)+'-2560-approved-reference.jpg">2560px approved reference</a></p>');}
 gallery.push('</html>');fs.writeFileSync(path.join(out,'gallery.html'),gallery.join('\n'));
 console.log(JSON.stringify({files:pages.length,screenshots:records.length,missingImages:imageErrors.length,brokenLinks:dedupBroken.length,browserErrors:browserErrors.length,axeViolatingCases:violations.filter(x=>x.violations.length).length,heroEvidence,keyboard},null,2));
-if(browserErrors.length)process.exitCode=1;
+if(browserErrors.length||imageErrors.length||dedupBroken.length||violations.some(x=>x.violations.length)||records.length!==cases.length)process.exitCode=1;

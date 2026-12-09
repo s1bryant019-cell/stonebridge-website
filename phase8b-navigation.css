@@ -1,0 +1,32 @@
+/* Phase 8B grouped header foundation, extracted from approved 8A. Only active when .sb8-header is integrated. */
+.sb8-header{--navy:#102e46;--paper:#fdfaf5;--line:#d4c8b7;--accent:#795c37;--header:90px;font:16px/1.65 Inter,Arial,sans-serif;box-sizing:border-box}
+.sb8-header *, .sb8-header *::before,.sb8-header *::after{box-sizing:border-box}
+.sb8-header{position:sticky;top:0;z-index:20;background:var(--paper);border-bottom:1px solid var(--line)}.sb8-header .header-inner{width:calc(100% - 84px);max-width:1330px;margin:auto;display:grid;grid-template-columns:minmax(245px,1fr) auto minmax(200px,1fr);min-height:var(--header);align-items:center;gap:26px}.sb8-header .brand{display:flex;align-items:center;min-height:48px;width:max-content;max-width:100%}.sb8-header .brand img{width:270px;height:auto;display:block;max-width:100%}.sb8-header .desktop-nav{display:flex;gap:25px;align-items:center}.sb8-header .nav-group{position:relative}.sb8-header .nav-group summary,.sb8-header .compact>summary{list-style:none;cursor:pointer}.sb8-header .nav-group summary::-webkit-details-marker,.sb8-header .compact>summary::-webkit-details-marker,.sb8-header .disclosure summary::-webkit-details-marker{display:none}.sb8-header .desktop-nav summary,.sb8-header .portal{display:flex;align-items:center;gap:7px;min-height:44px;font-size:14px;font-weight:500;white-space:nowrap;color:var(--navy);text-decoration:none}.sb8-header .chevron{width:7px;height:7px;border-bottom:1px solid;border-right:1px solid;transform:rotate(45deg);margin-top:-4px}.sb8-header .nav-group[open]>summary .chevron{transform:rotate(225deg);margin-top:3px}.sb8-header .nav-group[open]>summary{color:var(--accent)}.sb8-header .dropdown{position:absolute;top:100%;left:-16px;min-width:230px;background:var(--paper);padding:9px 16px;border:1px solid var(--line);border-top:2px solid var(--accent);box-shadow:0 12px 24px #152d4212}.sb8-header .dropdown a{display:flex;align-items:center;min-height:44px;font-size:14px;text-decoration:none;padding:6px 0}.sb8-header .dropdown a+a{border-top:1px solid #e9e0d3}.sb8-header .dropdown a:hover{color:var(--accent);text-decoration:underline}.sb8-header .header-action{justify-self:end}.sb8-header .button{display:inline-flex;align-items:center;justify-content:center;min-height:48px;padding:12px 22px;border:1px solid var(--navy);background:var(--navy);color:var(--paper);border-radius:2px;font-size:14px;font-weight:600;line-height:1.35;text-decoration:none;text-align:center;max-width:100%;overflow-wrap:anywhere}.sb8-header .button:hover{background:#214661}.sb8-header .button.outline{background:transparent;color:var(--navy)}.sb8-header .button.outline:hover{background:#e8dfd2}.sb8-header .header-action .button{min-height:44px;font-size:13px;padding:10px 17px}.sb8-header .compact{display:none}.sb8-header .menu-mark{width:19px;display:grid;gap:5px}.sb8-header .menu-mark i{display:block;height:1px;background:currentColor}
+.sb8-header .header-inner{max-width:1360px}.sb8-header a:focus-visible,.sb8-header summary:focus-visible{outline:3px solid #315e7c;outline-offset:4px}.sb8-header .brand img{width:270px}.sb8-header .header-action .button{border-radius:2px;letter-spacing:.01em}
+@media(max-width:1200px){.sb8-header{--header:80px}.sb8-header .header-inner{width:calc(100% - 56px);grid-template-columns:minmax(0,1fr) auto auto;gap:20px}.sb8-header .desktop-nav{display:none}.sb8-header .brand img{width:248px}.sb8-header .compact{display:block;justify-self:end}.sb8-header .compact>summary{display:flex;gap:12px;align-items:center;font-size:14px;font-weight:600;min-height:44px;padding:9px 0;color:var(--navy)}.sb8-header .compact[open]>nav{position:absolute;right:0;top:100%;width:min(480px,100%);padding:14px 28px 24px;max-height:calc(100dvh - var(--header));overflow:auto;background:var(--paper);border:1px solid var(--line);box-shadow:0 12px 30px #102e4620}.sb8-header .compact .nav-group>summary{display:flex;align-items:center;justify-content:space-between;min-height:48px;border-bottom:1px solid var(--line);font-weight:600}.sb8-header .compact .dropdown{position:static;box-shadow:none;border:0;padding:0 0 0 12px}.sb8-header .compact .button{margin-top:14px}}
+@media(max-width:700px){.sb8-header{--header:70px}.sb8-header .header-inner{width:calc(100% - 36px);grid-template-columns:minmax(0,1fr) auto;gap:12px}.sb8-header .brand img{width:220px}.sb8-header .header-action{display:none}.sb8-header .compact[open]>nav{padding:10px 20px 24px;width:100%}}
+@media(max-width:350px){.sb8-header .header-inner{width:calc(100% - 28px)}.sb8-header .brand img{width:190px}}
+
+/* Keep old page-specific selectors from controlling the new header. */
+.sb8-header .dropdown{display:block;color:var(--navy)}
+.sb8-header .dropdown a{color:var(--navy)}
+.sb8-header .nav-group:not([open])>.dropdown{display:none}
+.sb8-header .sb8-empty-action{min-width:0}
+@media(max-width:1200px){.sb8-header .sb8-empty-action{display:none}.sb8-header:has(.sb8-empty-action) .header-inner{grid-template-columns:minmax(0,1fr) auto}}
+
+.sb8-header a[aria-current="page"]{font-weight:600;text-decoration:underline;text-underline-offset:4px}
+
+/* Text-only zoom: grid tracks can shrink and navigation wraps without horizontal overflow. */
+@media(min-width:1201px){.sb8-header .header-inner{grid-template-columns:minmax(0,1fr) minmax(0,2.15fr) minmax(0,1fr)}.sb8-header .desktop-nav{min-width:0;flex-wrap:wrap;justify-content:center;gap:4px 20px}.sb8-header .desktop-nav .nav-group{min-width:0;max-width:100%}.sb8-header .desktop-nav summary,.sb8-header .desktop-nav .portal{white-space:normal;overflow-wrap:anywhere}.sb8-header .header-action{min-width:0;max-width:100%}.sb8-header .brand{width:100%;max-width:100%;min-width:0}.sb8-header .brand img{object-fit:contain;object-position:left center}}
+.sb8-header a[aria-current="location"]{font-weight:600;text-decoration:underline;text-underline-offset:4px}
+
+/* Phase 8C owner refinement: preserve the authentic wordmark and all navigation behavior.
+   Brand gets more space; compact menu retains the existing breakpoints and target sizes. */
+.sb8-header .brand img{width:330px;height:auto;max-width:100%}
+@media(min-width:1201px){
+ .sb8-header .header-inner{grid-template-columns:minmax(0,1.16fr) minmax(0,2.10fr) minmax(0,.94fr);gap:20px}
+ .sb8-header .desktop-nav{gap:4px clamp(12px,1.35vw,20px)}
+}
+@media(min-width:701px) and (max-width:1200px){.sb8-header .brand img{width:288px}}
+@media(max-width:700px){.sb8-header .brand img{width:252px}}
+@media(max-width:350px){.sb8-header .brand img{width:224px}}

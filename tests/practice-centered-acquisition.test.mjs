@@ -6,18 +6,14 @@ const main=p=>read(p).match(/<main\b[\s\S]*?<\/main>/)[0];
 const booking='https://www.therapyportal.com/p/stonebridge60634/appointments/availability/';
 test('founder-first ordering is permanent on both homepage sources and team',()=>{
  for(const p of ['home-current.html','index.html','team.html']){
-  const h=main(p), cls=p==='team.html'?'clinician-card':'home-clinician-card';
-  const cards=[...h.matchAll(new RegExp('<article class="'+cls+'">[\\s\\S]*?<\\/article>','g'))].map(m=>m[0]);
-  assert.equal(cards.length,2,p);
-  assert.match(cards[0],/data-clinician="bryant" data-availability="caseload-full"/);
-  assert.match(cards[1],/data-clinician="wilson" data-availability="accepting-new-clients"/);
-  assert.ok(cards[0].includes('Founder &amp; Clinical Director'));
+  const h=main(p), first=h.indexOf('data-clinician="bryant" data-availability="caseload-full"'), second=h.indexOf('data-clinician="wilson" data-availability="accepting-new-clients"');
+  assert.ok(first>=0&&second>first,p);assert.ok(h.includes('Founder &amp; Clinical Director'));assert.ok(h.includes('founder-environmental.png'));assert.ok(h.includes('jasmine-wilson-headshot.png'));
  }
 });
 test('founder care section preserves closed caseload and separates patient and professional paths',()=>{
- const h=main('team-founder.html'), section=h.match(/<section class="cp-section" aria-labelledby="founder-psychotherapy-availability-title">[\s\S]*?<\/section>/)[0];
- for(const s of ["Continuing care through Stonebridge.","he is not accepting routine new psychotherapy clients.","She provides services under Dr. Bryant's clinical supervision.","Jasmine provides individual psychotherapy for adolescents ages 12 and older and adults",'href="/team-jasmine-wilson.html">Meet Jasmine Wilson','href="/team.html#clinicians">Explore Our Clinicians','href="/for-clinicians.html">Explore Professional Services','href="/forensic.html">Explore Forensic Services','href="portal.html">Client Portal'])assert.ok(section.includes(s),s);
- assert.ok(!h.includes(booking));assert.equal(h.split('Psychotherapy Caseload Currently Full').length-1,2);
+ const h=main('team-founder.html'), section=h.match(/<section class="study-practical" id="practical-details" aria-labelledby="founder-psychotherapy-availability-title">[\s\S]*?<\/section>/)[0];
+ for(const s of ["Continuing care through Stonebridge.","he is not accepting routine new psychotherapy clients.","She provides services under Dr. Bryant's clinical supervision.","Jasmine provides individual psychotherapy for adolescents ages 12 and older and adults",'href="/team-jasmine-wilson.html">Meet Jasmine Wilson','href="/team.html#clinicians">Explore our clinicians','Explore Professional Services','Explore Forensic Services','href="/portal.html">Existing client portal'])assert.ok(section.includes(s),s);
+ assert.ok(!h.includes(booking));assert.equal(h.split('Psychotherapy Caseload Currently Full').length-1,1);
 });
 test('individual psychotherapy pages retain founder-first order and verified Jasmine scope',()=>{
  for(const p of ['adult-therapy.html','adolescent-therapy.html']){

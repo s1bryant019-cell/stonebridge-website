@@ -510,7 +510,8 @@
       '.fees-hero',
       '.clinicians-hero',
       '.portal-hero',
-      '.founder-intro'
+      '.founder-intro',
+      '.study-opening'
     ].join(',');
 
     document.querySelectorAll('main img').forEach(function (img) {
@@ -847,6 +848,12 @@
   }
 
   function init() {
+    if (document.body.hasAttribute('data-sb8-approved')) {
+      initPsychologyTodayFooterSeal();
+      normalizeImageLoading();
+      initSkipLinks();
+      return;
+    }
     initPsychologyTodayFooterSeal();
     addRevisionStyles();
     normalizeCareersNavigation();

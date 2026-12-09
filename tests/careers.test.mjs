@@ -3,6 +3,8 @@ import assert from 'node:assert/strict';
 import fs from 'node:fs';
 const read = path => fs.readFileSync(new URL('../'+path,import.meta.url),'utf8');
 const listing='https://www.indeed.com/viewjob?jk=c611e2a12b9f6895&amp;from=shareddesktop_copy';
+const grouped = h => h.includes('data-sb8-navigation="true"');
+const groupNavs = h => [...h.matchAll(/<nav\b[^>]*aria-label="(?:Primary navigation|Compact navigation)"[^>]*>[\s\S]*?<\/nav>/g)].map(m=>m[0]);
 const pages=['home-current.html','index.html','about.html','team.html','team-founder.html','team-jasmine-wilson.html','services.html','adult-therapy.html','adolescent-therapy.html','individual-therapy.html','couples-therapy.html','family-therapy.html','parent-support.html','group-therapy.html','fees-insurance.html','for-clinicians.html','portal.html','contact.html','privacy-information.html','careers.html','new-clients.html','assessment.html','forensic.html'];
 test('LCPC opportunity has owner-approved details and an active Indeed application link',()=>{
  const h=read('careers.html');
@@ -19,9 +21,9 @@ test('future pathways are separate from current recruitment and not advertised a
 test('shared navigation and footer preserve Careers, with static fallback and new cache version',()=>{
  for(const page of pages){
   const h=read(page),nav=h.match(/<nav\b[^>]*class=["'][^"']*\bmenu\b[^"']*["'][^>]*>[\s\S]*?<\/nav>/i)?.[0],foot=h.match(/<footer\b[^>]*>[\s\S]*?<\/footer>/i)?.[0];
-  assert.ok(nav?.includes('href="careers.html"'),page+' static nav');
+  if(grouped(h)){const ns=groupNavs(h);assert.equal(ns.length,2,page);for(const n of ns)assert.ok(n.includes('href="/careers.html"'),page+' static grouped nav');}else assert.ok(nav?.includes('href="careers.html"'),page+' static nav');
   assert.ok(foot?.includes('href="careers.html"'),page+' static footer');
-  assert.match(h,/script\.js\?v=20261208navphase2/,page);
+  assert.match(h,grouped(h)?/script\.js\?v=20261209phase8b1/:/script\.js\?v=20261208navphase2/,page);
  }
  const js=read('script.js'),core=read('script-core.js');
  assert.ok(js.includes("navLink('careers.html','Careers','careers',active)"));
@@ -35,6 +37,7 @@ test('professional and forensic routes have adjacent independent static links an
  const expected=['index.html','about.html','team.html','services.html','new-clients.html','fees-insurance.html','for-clinicians.html','forensic.html','careers.html','portal.html'];
  for(const page of pages){
   const h=read(page),nav=h.match(/<nav\b[^>]*class=["'][^"']*\bmenu\b[^"']*["'][^>]*>[\s\S]*?<\/nav>/i)?.[0],foot=h.match(/<footer\b[^>]*>[\s\S]*?<\/footer>/i)?.[0];
+  if(grouped(h)){const ns=groupNavs(h);assert.equal(ns.length,2,page);for(const n of ns){const links=[...n.matchAll(/<a\b[^>]*href="([^"]+)"/g)].map(m=>m[1]);const expected=['/services.html','/new-clients','/fees-insurance.html','/contact.html#inquiry-form','/team.html#clinicians','/team-founder.html','/team-jasmine-wilson.html','/for-clinicians.html','/forensic.html','/about.html','/careers.html','/privacy-information.html','/portal.html'];assert.deepEqual(links.slice(0,expected.length),expected,page+' grouped order');assert.match(n,/<a href="\/for-clinicians\.html"[^>]*>Professional services<\/a><a href="\/forensic\.html"[^>]*>Forensic services<\/a>/);}for(const [href,label] of [['for-clinicians.html','Professional Services'],['forensic.html','Forensic Services']])assert.ok(new RegExp('<a[^>]*href="'+href+'"[^>]*>'+label+'</a>').test(foot),page+' footer '+label);continue;}
   const primary=nav.replace(/<div\b[^>]*class="dropdown-menu services-dropdown-menu"[^>]*>[\s\S]*?<\/div>/g,'');
   assert.deepEqual(Array.from(primary.matchAll(/<a\b[^>]*href="([^"]+)"/g),m=>m[1]),expected,page);
   for(const [href,label] of [['for-clinicians.html','Professional Services'],['forensic.html','Forensic Services']]){
@@ -50,7 +53,7 @@ test('professional and forensic routes have adjacent independent static links an
  assert.ok(js.includes("if (page === 'forensic.html') return 'forensic';"));
  assert.ok(js.includes("navLink('for-clinicians.html','Professional Services','professionals',active)"));
  assert.ok(js.includes("navLink('forensic.html','Forensic Services','forensic',active)"));
- const section=h=>h.match(/<section class="home-professional-services"[\s\S]*?<\/section>/)?.[0];
+ const section=h=>h.match(/<section class="section professional-spread"[\s\S]*?<\/section>/)?.[0];
  assert.ok(section(read('home-current.html')));
  assert.equal(section(read('home-current.html')),section(read('index.html')));
 });

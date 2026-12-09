@@ -11,7 +11,7 @@ test("every HTML page loads the current sticky-visibility script with targeted c
   assert.ok(paths.length >= 24);
   for (const path of paths) {
     const found = read(path).match(/src="script\.js\?v=([^"]+)"/g) ?? [];
-    const version = path === "professional-education-speaking.html" ? "20261208navphase2-educationphase5e" : path === "academic-scholarly-review.html" ? "20261208navphase2-scholarlyphase5d" : path === "individual-clinical-consultation.html" ? "20261208navphase2-consultationphase5c" : path === "external-clinical-supervision.html" ? "20261208navphase2-supervisionphase5b" : path === "assessment-report-support.html" ? "20261208navphase2-reportphase5a" : path === "for-clinicians.html" ? "20261208navphase2-hubphase3" : ["couples-therapy.html","family-therapy.html","parent-support.html"].includes(path) ? "20261208navphase2-availabilityphase4" : "20261208navphase2";
+    const version = read(path).includes('data-sb8-navigation="true"') ? "20261209phase8b1" : path === "professional-education-speaking.html" ? "20261208navphase2-educationphase5e" : path === "academic-scholarly-review.html" ? "20261208navphase2-scholarlyphase5d" : path === "individual-clinical-consultation.html" ? "20261208navphase2-consultationphase5c" : path === "external-clinical-supervision.html" ? "20261208navphase2-supervisionphase5b" : path === "assessment-report-support.html" ? "20261208navphase2-reportphase5a" : path === "for-clinicians.html" ? "20261208navphase2-hubphase3" : ["couples-therapy.html","family-therapy.html","parent-support.html"].includes(path) ? "20261208navphase2-availabilityphase4" : "20261208navphase2";
     assert.deepEqual(found, ['src="script.js?v=' + version + '"'], path);
     assert.ok(read(path).includes('<main'), path + " main present");
   }
@@ -76,7 +76,9 @@ test("owner-approved three inquiry-only pages have exact availability copy and n
     const h=read(path);
     assert.doesNotMatch(h,/Accepting new clients|Request an Appointment/i);
     assert.ok(!h.includes(portal),path);
-    assert.equal(h.split('href="contact.html#inquiry-form">Inquire About Availability</a>').length-1,3,path);
+    const links=[...h.matchAll(/<a\b[^>]*href="contact\.html#inquiry-form"[^>]*>Inquire About Availability<\/a>/g)];
+    assert.equal(links.length,h.includes('data-sb8-navigation="true"')?4:3,path);
+    if(h.includes('data-sb8-navigation="true"')){const header=h.match(/<header\b[\s\S]*?<\/header>/)[0];assert.equal([...header.matchAll(/<a\b[^>]*href="contact\.html#inquiry-form"[^>]*>Inquire About Availability<\/a>/g)].length,2,path+' both header CTAs');}
     assert.ok(h.includes('<span class="sb-utility-strip__item">Inquire About Availability</span>'));
     assert.ok(h.includes('Please inquire about '+service+' availability. Clinician availability and clinical fit must be confirmed before scheduling. An inquiry does not confirm an appointment.'));
     assert.ok(h.includes('Request a free 10–15 minute consultation to discuss availability, clinical fit, and possible next steps.'));

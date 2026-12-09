@@ -511,7 +511,7 @@
       var visual = window.visualViewport;
       var top = visual ? Math.max(0, visual.offsetTop) : 0;
       var bottom = visual ? Math.min(window.innerHeight, visual.offsetTop + visual.height) : window.innerHeight;
-      var header = document.querySelector('.site-header');
+      var header = document.querySelector('.sb8-header, .site-header');
       if (header) {
         var headerStyle = window.getComputedStyle(header);
         var headerRect = header.getBoundingClientRect();
@@ -598,7 +598,7 @@
   function ensureMobileConsultationCTA() {
     var page = pageName();
     var eligible = [
-      'index.html', 'about.html', 'team.html', 'team-founder.html', 'team-jasmine-wilson.html',
+      'index.html', 'home-current.html', 'about.html', 'team.html', 'team-founder.html', 'team-jasmine-wilson.html',
       'services.html', 'individual-therapy.html', 'couples-therapy.html',
       'family-therapy.html', 'parent-support.html', 'fees-insurance.html',
       'new-clients.html', 'new-clients', 'psychotherapy.html',
@@ -623,6 +623,11 @@
   }
 
   function init() {
+    if (document.body.hasAttribute('data-sb8-approved')) {
+      ensureMobileConsultationCTA();
+      loadCore();
+      return;
+    }
     ensureStylesheet('stonebridge-brand-sync', 'stonebridge-brand-sync.css?v=20261208navphase2');
     ensureStylesheet('stonebridge-hotfix', 'stonebridge-hotfix.css?v=20261016hero-phase-fix1');
     normalizeHeader();

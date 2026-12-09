@@ -39,6 +39,13 @@ async function visit(server,pathname,width,variant,capture) {
   });
   await new Promise(r=>setTimeout(r,250));
   const metric=await page.evaluate(()=>{
+   if(document.body.hasAttribute("data-sb8-approved")) {
+     const hero=document.querySelector(".home-hero"), closing=document.querySelector(".home-closing"), quote=document.querySelector(".sb8-perspective blockquote"), perspective=quote.closest("section"), label=perspective.querySelector(".eyebrow");
+     const rect=e=>e.getBoundingClientRect(), css=e=>getComputedStyle(e), cards=[...document.querySelectorAll(".care-gallery .care-feature")];
+      const quoteWrap=rect(quote.closest(".wrap")), quoteRect=rect(quote), closingWrap=rect(closing.querySelector(".wrap")), closingSplit=rect(closing.querySelector(".split")), closingCopy=rect(closing.querySelector(".split>div:first-child")), closingDetails=rect(closing.querySelector(".closing-details"));
+      const center=r=>(r.left+r.right)/2, trust=[...document.querySelectorAll(".trust-band .wrap>*")], portrait=document.querySelector(".clinician-spread .jasmine-portrait img"), portraitCopy=rect(document.querySelector(".clinician-spread .jasmine-copy")), portraitRect=rect(portrait);
+     return {approved:true,path:location.pathname,width:innerWidth,scrollWidth:document.documentElement.scrollWidth,heroActionLabels:[...hero.querySelectorAll(".actions a")].map(a=>a.textContent.trim()),heroActions:[...hero.querySelectorAll(".actions a")].map(a=>({href:a.getAttribute("href"),height:rect(a).height})),serviceCardCount:cards.length,adultDestination:cards[0].querySelector("a").getAttribute("href"),adolescentDestination:cards[1].querySelector("a").getAttribute("href"),responseMentions:(closing.textContent.match(/24–48 hours/g)||[]).length,heroFactsDisplay:css(hero.querySelector(".hero-fact")).display,closingActions:[...closing.querySelectorAll(".actions a")].map(a=>a.getAttribute("href")),perspective:{quoteText:quote.textContent.trim(),labelText:label.textContent.trim(),height:rect(perspective).height,quoteWidth:quoteRect.width,quoteWrapWidth:quoteWrap.width,quoteAlignment:Math.abs(quoteRect.left-quoteWrap.left),quoteVisibility:css(quote).visibility,quoteOpacity:css(quote).opacity,paddingTop:css(perspective).paddingTop,paddingBottom:css(perspective).paddingBottom},closingAlignment:Math.max(Math.abs(center(closingWrap)-center(closingSplit)),Math.abs(center(closingSplit)-center(closingCopy)),Math.abs(center(closingSplit)-center(closingDetails))),trustVisible:trust.filter(e=>rect(e).width>0&&rect(e).height>0&&css(e).visibility==="visible").length,trustMaxGap:Math.max(0,...trust.slice(1).map((e,i)=>Math.abs(rect(e).top-rect(trust[i]).top)<4?rect(e).left-rect(trust[i]).right:0)),portraitSource:new URL(portrait.currentSrc).pathname,portraitVisible:portrait.naturalWidth>0&&portraitRect.width>0&&portraitRect.height>0&&(portraitRect.right<=portraitCopy.left+1||portraitRect.bottom<=portraitCopy.top+1),decorativePortraitFigures:document.querySelectorAll(".clinician-spread .context-photo").length,missingImages:[...document.images].filter(i=>i.src.startsWith(location.origin)&&!i.naturalWidth).map(i=>i.src)};
+   }
    const home=document.querySelector(".sb-utility-strip--home-intro");
    const quiet=document.querySelector(".sb-utility-strip--quiet-transition");
    const band=home||quiet;
@@ -125,6 +132,18 @@ try {
  for(const row of homeRows){
   if(row.scrollWidth>row.width)throw new Error("Horizontal overflow at "+row.width);
   const p=row.perspective;
+  if(row.approved){
+    if(row.heroActionLabels.join("|")!=="Request an Appointment|Meet Our Clinicians")throw Error("Hero actions "+row.width);
+    if(row.heroActions.some(a=>a.height<44)||row.heroActions[0].href!=="https://www.therapyportal.com/p/stonebridge60634/appointments/availability/"||row.heroActions[1].href!=="/team.html#clinicians")throw Error("Hero destination/target size "+row.width);
+    if(row.serviceCardCount!==6||row.adultDestination!=="/adult-therapy.html"||row.adolescentDestination!=="/adolescent-therapy.html")throw Error("Clinical pathways "+row.width);
+    if(row.responseMentions!==1||row.heroFactsDisplay==="none"||row.missingImages.length)throw Error("Content/image integrity "+row.width);
+    if(!row.closingActions.includes("/contact.html#inquiry-form")||!row.closingActions.includes(row.heroActions[0].href))throw Error("Closing pathways "+row.width);
+    if(p.quoteText!=="“We do not choose every part of the story we inherit. We can still become more intentional authors of how we live it.”"||p.labelText!=="The Stonebridge perspective"||p.quoteVisibility!=="visible"||p.quoteOpacity!=="1"||!Number.isFinite(p.quoteWrapWidth)||Math.abs(p.quoteWidth-p.quoteWrapWidth)>2||p.quoteAlignment>2||Math.abs(parseFloat(p.paddingTop)-parseFloat(p.paddingBottom))>8)throw Error("Perspective integrity "+row.width);
+    if(!Number.isFinite(row.closingAlignment)||row.closingAlignment>2)throw Error("Closing composition off center "+row.width+" "+row.closingAlignment);
+    if(row.trustVisible!==3||row.trustMaxGap>66)throw Error("Information strip spacing or visibility "+row.width);
+    if(row.decorativePortraitFigures!==0||row.portraitSource!=="/jasmine-wilson-headshot.png"||!row.portraitVisible)throw Error("Jasmine portrait composition "+row.width);
+    continue;
+  }
   if(!p?.present||p.paragraphCount!==0)throw new Error("Perspective must contain only its gold label and quote at "+row.width);
   if(p.labelText!=="The Stonebridge perspective")throw new Error("Perspective label changed at "+row.width);
   if(p.quoteText!=="“We do not choose every part of the story we inherit. We can still become more intentional authors of how we live it.”")throw new Error("Approved quotation changed at "+row.width);

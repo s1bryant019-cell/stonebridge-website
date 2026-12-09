@@ -6,8 +6,8 @@ const read = file => readFileSync(new URL("../" + file, import.meta.url), "utf8"
 
 test("dedicated adult and adolescent routes are discoverable and legacy overview anchors remain", () => {
   for (const page of ["home-current.html", "index.html", "services.html"]) {
-    assert.match(read(page), /href="adult-therapy\.html"/);
-    assert.match(read(page), /href="adolescent-therapy\.html"/);
+    assert.match(read(page), /href="\/?adult-therapy\.html"/);
+    assert.match(read(page), /href="\/?adolescent-therapy\.html"/);
   }
   const overview = read("individual-therapy.html");
   assert.match(overview, /id="adult-therapy"/);
@@ -46,6 +46,5 @@ test("Lobby requests carry only the supported inquiry context and retain privacy
 
 test("professional fees retain the mobile card layout and safe wrapping", () => {
   const page = read("for-clinicians.html");
-  assert.match(page, /@media\(max-width:720px\)/);
-  assert.match(page, /\.clinicians-fee-table td\{\s*display:block;\s*min-width:0;\s*overflow-wrap:anywhere;/);
+  assert.match(page,/class="service-ledger"/);assert.equal((page.match(/<div class="price">/g)||[]).length,5);assert.match(read("phase8b-approved-routes.css"),/overflow-wrap:anywhere/);assert.match(read("ops/phase8a-photographic/photographic.css"),/@media\(max-width:700px\)/);
 });

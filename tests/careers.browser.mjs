@@ -5,6 +5,8 @@ import fs from 'node:fs';
 const base='http://127.0.0.1:4173';
 const pages=['home-current.html','index.html','about.html','team.html','team-founder.html','team-jasmine-wilson.html','services.html','adult-therapy.html','adolescent-therapy.html','individual-therapy.html','couples-therapy.html','family-therapy.html','parent-support.html','group-therapy.html','fees-insurance.html','for-clinicians.html','portal.html','contact.html','privacy-information.html','careers.html','new-clients.html','assessment.html','forensic.html','bcbs-therapy-illinois.html','adolescent-therapy-illinois.html','trauma-therapy-illinois.html'];
 fs.mkdirSync('artifacts/careers',{recursive:true});
+async function groupedHeader(page,width,path){const header=page.locator('header.sb8-header');assert.equal(await header.count(),1,path);const compact=width<=1200,outer=header.locator('.compact'),nav=compact?outer.locator('nav'):header.locator('.desktop-nav');assert.equal(await outer.isVisible(),compact,path+' breakpoint');if(compact&&(await outer.getAttribute('open'))===null){await outer.locator(':scope > summary').focus();await page.keyboard.press('Enter');assert.equal(await outer.getAttribute('open'),'');}const expected=['/services.html','/new-clients','/fees-insurance.html','/contact.html#inquiry-form','/team.html#clinicians','/team-founder.html','/team-jasmine-wilson.html','/for-clinicians.html','/forensic.html','/about.html','/careers.html','/privacy-information.html','/portal.html'];assert.deepEqual((await nav.locator('a').evaluateAll(es=>es.map(e=>e.getAttribute('href')))).slice(0,expected.length),expected,path);for(const [label,hrefs] of [['Care',['/new-clients']],['Clinicians',['/team-founder.html','/team-jasmine-wilson.html']],['Professionals',['/for-clinicians.html','/forensic.html']],['Practice',['/careers.html']]]){const d=nav.locator('.nav-group').filter({has:page.locator('summary',{hasText:label})}),summary=d.locator('summary');await summary.focus();await page.keyboard.press('Enter');assert.equal(await d.getAttribute('open'),'');for(const href of hrefs){const a=d.locator('a[href="'+href+'"]');await a.scrollIntoViewIfNeeded();await a.focus();assert.ok(await a.isVisible(),path+' '+href);assert.ok(await a.evaluate(e=>{const r=e.getBoundingClientRect(),x=r.left+r.width/2,y=r.top+r.height/2;return r.left>=-1&&r.right<=innerWidth+1&&e.contains(document.elementFromPoint(x,y));}),path+' '+href+' unobstructed');if(href==='/'+path||href==='/new-clients'&&path==='new-clients.html')assert.equal(await a.getAttribute('aria-current'),'page');}await page.keyboard.press('Escape');assert.equal(await d.getAttribute('open'),null);assert.ok(await summary.evaluate(e=>document.activeElement===e));}if(compact){await outer.locator(':scope > summary').focus();await page.keyboard.press('Escape');assert.equal(await outer.getAttribute('open'),null);}assert.equal(await page.locator('footer a[href="careers.html"]').count(),1,path+' footer');assert.equal(await page.locator('footer a[href="for-clinicians.html"]').innerText(),'Professional Services');assert.equal(await page.locator('footer a[href="forensic.html"]').innerText(),'Forensic Services');assert.ok(await header.evaluate(h=>h.scrollWidth<=innerWidth+1),path+' header overflow');assert.ok(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+1),path+' page overflow');const axe=await new AxeBuilder({page}).include('header.sb8-header').withTags(['wcag2a','wcag2aa','wcag21a','wcag21aa']).analyze();assert.deepEqual(axe.violations.map(v=>({id:v.id,nodes:v.nodes.map(n=>n.target)})),[],path+' header axe');}
+
 for(const [name,engine] of Object.entries({chromium,firefox,webkit})){
  const browser=await engine.launch();
  try {
@@ -13,7 +15,7 @@ for(const [name,engine] of Object.entries({chromium,firefox,webkit})){
    await ctx.route('**/*',route=>route.request().url().startsWith(base+'/')?route.continue():route.abort());
    const page=await ctx.newPage();
    await page.goto(base+'/careers.html',{waitUntil:'load'});
-   await page.locator('header .menu a[href="careers.html"]').waitFor({state:'attached'});
+   await page.locator('header.sb8-header,header .menu a[href="careers.html"]').first().waitFor({state:'attached'});
    await page.waitForFunction(()=>document.querySelector('footer a[href="careers.html"]') && document.getElementById('stonebridge-script-core'));
    await page.evaluate(()=>document.fonts.ready);
    const role=page.locator('.careers-position');
@@ -48,8 +50,9 @@ for(const [name,engine] of Object.entries({chromium,firefox,webkit})){
    });
    assert.deepEqual(failures,[],name+' '+width+' careers clipping');
    await page.evaluate(()=>scrollTo(0,0));
-   const menu=page.locator('header .menu a[href="careers.html"]');
-   const toggle=page.locator('header .mobile-toggle');
+   if(await page.locator('header.sb8-header').count()){await groupedHeader(page,width,'careers.html');assert.equal(await page.locator('header.sb8-header .button').count(),0);}else{
+    const menu=page.locator('header .menu a[href="careers.html"]');
+    const toggle=page.locator('header .mobile-toggle');
    if(await toggle.isVisible()){await toggle.click();await menu.scrollIntoViewIfNeeded();}
    assert.equal(await menu.count(),1);
    assert.equal(await menu.isVisible(),true);
@@ -60,6 +63,7 @@ for(const [name,engine] of Object.entries({chromium,firefox,webkit})){
    else {
     const out=await page.locator('header').evaluate(header=>Array.from(header.querySelectorAll('.menu>a, .brand-link')).filter(e=>e.getClientRects().length&& (e.getBoundingClientRect().left<0||e.getBoundingClientRect().right>innerWidth+1)).map(e=>e.textContent));
     assert.deepEqual(out,[],name+' '+width+' header clipping');
+   }
    }
    if(width===1440||width===390){
     const axe=await new AxeBuilder({page}).withTags(['wcag2a','wcag2aa','wcag21a','wcag21aa']).analyze();
@@ -78,7 +82,8 @@ for(const [name,engine] of Object.entries({chromium,firefox,webkit})){
    for(const path of ['home-current.html','for-clinicians.html','forensic.html','new-clients.html']){
     const response=await page.goto(base+'/'+path,{waitUntil:'load'});
     assert.equal(response.status(),200,path);
-    await page.waitForFunction(()=>document.getElementById('stonebridge-script-core')&&document.querySelector('header .menu > a[href="forensic.html"]'));
+    if(await page.locator('header.sb8-header').count()){await groupedHeader(page,width,path);continue;}
+     await page.waitForFunction(()=>document.getElementById('stonebridge-script-core')&&document.querySelector('header .menu > a[href="forensic.html"]'));
     await page.evaluate(()=>document.fonts.ready);
     const header=page.locator('header.site-header');
     const links=header.locator('.menu > a');
@@ -137,12 +142,10 @@ for(const [name,engine] of Object.entries({chromium,firefox,webkit})){
    }
    // Prove both new navigation routes work, rather than checking only hrefs.
    await page.goto(base+'/home-current.html',{waitUntil:'load'});
-   const toggle=page.locator('header .mobile-toggle');
-   if(await toggle.isVisible())await toggle.click();
-   await page.locator('header .menu > a[href="for-clinicians.html"]').click();
+   async function visitProfessional(href){const h=page.locator('header.sb8-header');if(await h.count()){const compact=h.locator('.compact');const nav=await compact.isVisible()?compact.locator('nav'):h.locator('.desktop-nav');if(await compact.isVisible())await compact.locator(':scope > summary').click();await nav.locator('.nav-group').filter({has:page.locator('summary',{hasText:'Professionals'})}).locator('summary').click();await nav.locator('a[href="/'+href+'"]').click();}else{const toggle=page.locator('header .mobile-toggle');if(await toggle.isVisible())await toggle.click();await page.locator('header .menu > a[href="'+href+'"]').click();}}
+   await visitProfessional('for-clinicians.html');
    await page.waitForURL('**/for-clinicians.html');
-   if(await toggle.isVisible())await toggle.click();
-   await page.locator('header .menu > a[href="forensic.html"]').click();
+   await visitProfessional('forensic.html');
    await page.waitForURL('**/forensic.html');
    await ctx.close();
   }
@@ -163,6 +166,7 @@ for(const [name,engine] of Object.entries({chromium,firefox,webkit})){
       console.log('PASS campaign footer '+path+' '+width);
       continue;
      }
+     if(await page.locator('header.sb8-header').count()){await groupedHeader(page,width,path);console.log('PASS grouped nav/footer '+path+' '+width);continue;}
      await menu.waitFor({state:'attached'});
      await page.waitForFunction(()=>document.getElementById('stonebridge-script-core'));
      assert.equal(await menu.count(),1,path);

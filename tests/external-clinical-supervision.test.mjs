@@ -13,7 +13,7 @@ test('Phase 5B eligibility, clinical supervision scope, written agreement, fee, 
  assert.ok(h.includes('rel="canonical" href="https://stonebridgepsychgroup.com/'+page+'"'));
  assert.ok(h.includes('property="og:url" content="https://stonebridgepsychgroup.com/'+page+'"'));
  assert.ok(read('sitemap.xml').includes('https://stonebridgepsychgroup.com/'+page));
- const hub=read('for-clinicians.html').match(/<article class="clinicians-service-row hub-service" id="consultation-supervision"[\s\S]*?<\/article>/)[0];
- assert.ok(hub.includes('href="'+page+'"'));assert.ok(hub.includes('href="'+inquiry+'">Inquire About External Supervision</a>'));
+ const hub=read('for-clinicians.html').match(/<article class="(?:clinicians-service-row hub-service|service-row)" id="consultation-supervision"[\s\S]*?<\/article>/)[0];
+ assert.ok(hub.includes('href="/'+page+'"'));assert.ok([...hub.matchAll(/<a\b[^>]*href="([^"]+)"[^>]*>([^<]+)<\/a>/g)].some(m=>m[1]===inquiry&&m[2]==="Inquire About External Supervision"));
  assert.ok(read('script.js').includes("var externalSupervision = page === '"+page+"'"));
 });

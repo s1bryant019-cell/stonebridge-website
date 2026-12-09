@@ -1,0 +1,35 @@
+name: Phase 8A coordinated clinician creative profile evidence
+on:
+  pull_request:
+    paths:
+      - 'ops/phase8a-photographic/founder-creative-*'
+      - 'ops/phase8a-photographic/founder.html'
+      - 'ops/phase8a-photographic/jasmine.html'
+      - '.github/workflows/phase8a-founder-creative.yml'
+permissions:
+  contents: read
+jobs:
+  review:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.event.pull_request.head.sha }}
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - run: |
+          npm install --no-save --no-package-lock playwright@1.64.1 @axe-core/playwright
+          npx playwright install --with-deps chromium
+      - run: |
+          mkdir -p phase8a-coordinated-profile-proof
+          git rev-parse HEAD > phase8a-coordinated-profile-proof/tested-commit.txt
+          python3 -m http.server 8001 --bind 127.0.0.1 >/tmp/phase8a-founder-creative.log 2>&1 &
+          for i in $(seq 1 30); do curl -fsS http://127.0.0.1:8001/ops/phase8a-photographic/founder-creative-study.html >/dev/null && break; sleep 1; done
+          node ops/phase8a-photographic/founder-creative-review.browser.mjs
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: phase8a-coordinated-profile-proof
+          path: phase8a-coordinated-profile-proof/
+          if-no-files-found: error

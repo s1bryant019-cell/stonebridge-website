@@ -10,7 +10,8 @@ const report={browserFullZoom:[],firefoxTextOnlyZoom:[],errors:[]};
 const sleep=(ms)=>new Promise(r=>setTimeout(r,ms));
 const measure=()=>({width:innerWidth,docWidth:document.documentElement.scrollWidth,
  overflow:document.documentElement.scrollWidth>innerWidth+1,
- dpr:devicePixelRatio,rootFontPx:parseFloat(getComputedStyle(document.documentElement).fontSize)});
+ dpr:devicePixelRatio,rootFontPx:parseFloat(getComputedStyle(document.documentElement).fontSize),
+ offenders:document.documentElement.scrollWidth>innerWidth+1?[...document.querySelectorAll('header,header *,main,main *')].filter(e=>e.getClientRects().length&&getComputedStyle(e).position!=='fixed').map(e=>({element:e.tagName,className:typeof e.className==='string'?e.className:'',text:e.textContent.trim().slice(0,80),right:Math.round(e.getBoundingClientRect().right),scroll:e.scrollWidth,client:e.clientWidth})).filter(x=>x.right>innerWidth+1||x.scroll>x.client+2).sort((a,b)=>b.right-a.right).slice(0,15):[]});
 function windowFor(className){
  const s=execFileSync('xdotool',['search','--class',className],{encoding:'utf8'}).trim().split('\n');
  if(!s.at(-1))throw new Error(className+' GUI window not found');
@@ -52,8 +53,8 @@ function key(win,what){execFileSync('xdotool',['key','--window',win,'--clearmodi
     await fp.goto(base+'/'+file,{waitUntil:'load',timeout:25000});
     const m=await fp.evaluate(measure);
     report.firefoxTextOnlyZoom.push({file,zoomPercent:target,viewportRequestedCssPx:width,...m});
-    if(target===200&&['index.html','new-clients.html','team.html','team-jasmine-wilson.html'].includes(file)&&width===320){
-      await fp.screenshot({path:out+'/'+file+'-firefox-text-only-200-at-320.jpg',type:'jpeg',quality:70,fullPage:false,animations:'disabled'});
+    if(target===200&&(m.overflow||['index.html','new-clients.html','team.html','team-jasmine-wilson.html'].includes(file)&&width===320)){
+      await fp.screenshot({path:out+'/'+file+'-firefox-text-only-200-at-'+width+'.jpg',type:'jpeg',quality:70,fullPage:false,animations:'disabled'});
     }
    }
   }

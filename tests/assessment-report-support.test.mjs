@@ -9,7 +9,7 @@ test('Phase 5A exact service scope, responsibilities, pricing, confidentiality a
  assert.equal((main.match(/<h1\b/g)||[]).length,1);
  assert.ok(h.includes('rel="canonical" href="https://stonebridgepsychgroup.com/'+page+'"'));
  assert.ok(read('sitemap.xml').includes('https://stonebridgepsychgroup.com/'+page));
- assert.ok(read('for-clinicians.html').includes('href="'+page+'"'));
+ assert.ok(read('for-clinicians.html').includes('href="/'+page+'"'));
  assert.equal(main.split('href="'+inquiry+'"').length-1,2);
  assert.doesNotMatch(main,/therapyportal\.com|<form\b|Request an Appointment/);
  assert.ok(read('script.js').includes("var reportSupport = page === '"+page+"'"));

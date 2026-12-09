@@ -7,10 +7,7 @@ const read = p => readFileSync(new URL("../" + p, import.meta.url), "utf8");
 test("home intro becomes purely decorative on desktop and mobile", () => {
   for (const path of ["index.html", "home-current.html"]) {
     const html = read(path);
-    assert.match(html, /sb-utility-strip--home-intro" aria-hidden="true"><\/div>/);
-    assert.match(html, /height:24px/);
-    assert.match(html, /height:14px/);
-    assert.match(html, /class="home-hero-facts"/);
+    assert.match(html, /class="trust-band"/);assert.match(html,/class="hero-fact"/);assert.doesNotMatch(html,/sb-utility-strip--home-intro/);
     assert.match(html, /Request an Appointment/);
     assert.match(html, /Request a Free Consultation/);
     assert.match(html, /home-hero-room/);

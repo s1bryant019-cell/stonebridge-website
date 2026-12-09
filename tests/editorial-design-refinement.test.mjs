@@ -9,22 +9,19 @@ test("homepage restores the original composition with a concise appointment-firs
     const html=read(path);
     assert.match(html,/A steadier place to/);
     assert.match(html,/Request an Appointment/);
-    assert.match(html,/href="team\.html">Meet Our Clinicians<\/a>/);
+    assert.match(html,/href="\/team\.html#clinicians"[^>]*>Meet Our Clinicians<\/a>/);
     assert.match(html,/home-hero-room/);
-    assert.match(html,/class="home-hero-facts"/);
-    assert.match(html,/Aetna, BCBSIL, UHC, Optum, Medicaid FFS &amp; Guidehealth — Eligibility Varies/);
-    assert.match(html,/class="home-services-grid"/);
-    assert.equal((html.match(/class="home-service-card"/g)||[]).length,6);
-    assert.match(html,/href="adult-therapy\.html"/);
-    assert.match(html,/href="adolescent-therapy\.html"/);
+    assert.match(html,/class="hero-fact"/);
+    assert.match(html,/Aetna, BCBSIL, UHC, Optum, Medicaid FFS and Guidehealth eligibility varies/);
+    assert.match(html,/class="care-gallery"/);
+    assert.equal((html.match(/class="care-feature[^"]*"/g)||[]).length,6);
+    assert.match(html,/href="\/adult-therapy\.html"/);
+    assert.match(html,/href="\/adolescent-therapy\.html"/);
     assert.doesNotMatch(html,/home-insurance-band|Using Insurance for Therapy\?/);
     assert.doesNotMatch(html,/<p class="home-hero-support">/);
     assert.equal((html.match(/24–48 hours/g)||[]).length,1);
-    assert.match(html,/sb-utility-strip--home-intro" aria-hidden="true"/);
-    assert.match(html,/height:24px/);
-    assert.match(html,/height:14px/);
-    assert.match(html,/When something feels <span class="home-recognition-nowrap">difficult to change/);
-    assert.match(html,/You do not need a diagnosis or perfect words before reaching out/);
+    assert.match(html,/class="trust-band"/);assert.match(html,/Common reasons people seek therapy/);assert.match(html,/Care begins with fit/);
+    assert.match(html,/[Yy]ou do not need a diagnosis or perfect words before reaching out/);
   }
 });
 

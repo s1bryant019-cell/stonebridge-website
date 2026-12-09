@@ -10,7 +10,8 @@ for(const [browserName,engine] of Object.entries({chromium,firefox,webkit})){
   await page.keyboard.press('Tab');
   const first=await page.evaluate(()=>document.activeElement?.textContent?.trim()||'');
   const menu=page.locator('button.mobile-toggle');let opened=null,escapeState=null;
-  if(await menu.isVisible()){
+  if(await page.locator('header.sb8-header .compact').isVisible()){const d=page.locator('header.sb8-header .compact'),summary=d.locator(':scope > summary');await summary.focus();await page.keyboard.press('Enter');opened=String((await d.getAttribute('open'))!==null);await page.keyboard.press('Escape');escapeState=String((await d.getAttribute('open'))!==null);if(!await summary.evaluate(e=>document.activeElement===e))throw Error('Grouped menu Escape did not restore focus');}
+  else if(await menu.isVisible()){
    await menu.focus();await page.keyboard.press('Enter');
    opened=await menu.getAttribute('aria-expanded');
    await page.keyboard.press('Escape');

@@ -9,14 +9,14 @@ const booking = 'https://www.therapyportal.com/p/stonebridge60634/appointments/a
 const full = 'Psychotherapy Caseload Currently Full';
 
 test('founder has closed psychotherapy status, professional hours and distinct paths', () => {
-  assert.equal(founder.split(full).length - 1, 2);
+  assert.equal(founder.split(full).length - 1, 1);
   assert.doesNotMatch(founder, /Accepting new clients|Appointments outside these|Request an Appointment with Dr\. Bryant/i);
   assert.ok(!founder.includes(booking));
-  assert.match(founder, /<strong>Fri<\/strong><span>10 AM–5 PM/);
+  assert.match(founder, /<summary>Professional working hours<\/summary>/);
   assert.match(founder, /<strong>Friday<\/strong><span>10:00 AM–5:00 PM/);
-  assert.equal(founder.split("These hours reflect Dr. Bryant's general professional working schedule and do not indicate availability for new psychotherapy clients.").length - 1, 2);
+  assert.equal(founder.split("These hours reflect Dr. Bryant's general professional working schedule and do not indicate availability for new psychotherapy clients.").length - 1, 1);
   for (const [href,label] of [['team.html#clinicians','Explore Care at Stonebridge'],['for-clinicians.html','Explore Professional Services'],['portal.html','Client Portal']]) {
-    assert.ok(founder.includes('href="' + href + '">' + label));
+    assert.match(founder,new RegExp('href="/?'+href.replace(/[.]/g,'\\.')+'"[^>]*>'+label));
   }
 });
 
@@ -25,8 +25,8 @@ test('both homepage sources and team render clinician-specific status with profi
     const html = read(path);
     assert.ok(html.includes('data-clinician="bryant" data-availability="caseload-full">' + full));
     assert.ok(html.includes('data-clinician="wilson" data-availability="accepting-new-clients">Accepting New Clients'));
-    assert.match(html, /href="team-founder.html">Meet Dr. Bryant/);
-    assert.ok(html.includes('href="team-jasmine-wilson.html"'));
+    assert.match(html, /href="\/team-founder\.html"[^>]*>Meet Dr\. Bryant/);
+    assert.ok(html.includes('href="/team-jasmine-wilson.html"'));
     assert.ok(html.includes(booking));
   }
 });
@@ -64,8 +64,8 @@ test('stale or fabricated clinician preference is rejected before email delivery
 test('Jasmine accepts new clients with owner-confirmed telehealth patient hours', () => {
   const html = read('team-jasmine-wilson.html');
   assert.equal(html.split('data-clinician="wilson" data-availability="accepting-new-clients">Accepting New Clients').length - 1, 2);
-  assert.equal(html.split('<strong>Friday</strong><span>4:00–6:00 PM CT</span>').length-1,2);
-  assert.equal(html.split('<strong>Saturday</strong><span>8:00 AM–12:00 PM CT</span>').length-1,2);
+  assert.equal(html.split('<strong>Friday</strong><span>4:00–6:00 PM CT</span>').length-1,1);
+  assert.equal(html.split('<strong>Saturday</strong><span>8:00 AM–12:00 PM CT</span>').length-1,1);
   const main=html.match(/<main\b[\s\S]*?<\/main>/)[0];
   assert.doesNotMatch(main,/Tuesday|planned practice days|Hours pending confirmation|3:00–4:00 PM/i);
   assert.match(main,/telehealth only/i);
