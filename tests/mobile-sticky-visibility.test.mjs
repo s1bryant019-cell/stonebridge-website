@@ -61,7 +61,7 @@ function harness(width, { path = "/index.html", hero = true, second = true } = {
     querySelector(selector) {
       if (selector === ".sb-mobile-consultation-cta") return null;
       if (selector === "main") return main;
-      if (selector === ".site-header") return header;
+      if (selector === ".sb8-header, .site-header") return header;
       if (selector === "footer") return footer;
       throw new Error("Unexpected selector: " + selector);
     },

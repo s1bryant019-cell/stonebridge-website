@@ -13,3 +13,5 @@
 .sb8-header .nav-group:not([open])>.dropdown{display:none}
 .sb8-header .sb8-empty-action{min-width:0}
 @media(max-width:1200px){.sb8-header .sb8-empty-action{display:none}.sb8-header:has(.sb8-empty-action) .header-inner{grid-template-columns:minmax(0,1fr) auto}}
+
+.sb8-header a[aria-current="page"]{font-weight:600;text-decoration:underline;text-underline-offset:4px}
