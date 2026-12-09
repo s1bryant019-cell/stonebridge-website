@@ -107,3 +107,17 @@ Full-site artifact contained nine accessibility-violating viewport cases (five h
 
 ## Checkpoint 10 — exact test failures and responsive refinement
 At ad924584, hardened full-site visual/accessibility and grouped navigation workflows passed; source and home hierarchy passed. Five professional detail browser cases still targeted obsolete relative hrefs, while actual approved root-relative routes are correct. Founder browser link test now verifies exact destination and visible text with focus rather than a name affected by generated decorative arrow. Real Phase 6 hit-area failure at 390px Hub addressed without reducing its 44px contract; diagnostics now identify failing target. Six genuine Firefox 200% overflow cases (Jasmine 640 and 320; Home, Portal, Founder and Hub 320) addressed by shrinkable grid tracks, wrapping text, mobile degree layout and actual hero bounds, without clipping or font reduction. Review of all route captures at 1440/768/390 found Lobby image blank on narrower layouts, orphaned Services half-width rows and repeated professional-detail hero photography. Correct image geometry, remove silent image failure removal, give parent/group full-row editorial compositions, and alternate existing same-page scholarly, consultation and education imagery into their hero while retaining the original consultation photograph as secondary context. No new assets, clinical claims or pricing changes. Revalidate all mandatory workflows and inspect resulting screenshot set; no final acceptance claimed.
+
+
+## Formal Phase 8 closure and administrative reconciliation — 2026-12-09
+
+**CLOSED / ACCEPTED.** This dated entry supersedes earlier prospective checkpoint, preview-only and draft/unmerged status language; retain those entries as historical evidence. Owner continuation brief confirms independent oversight acceptance, 21/21 pre-release validation, post-merge regression passed and 84/84 live production browser cases passed. GitHub independently confirms [production smoke run 48429358681](https://github.com/s1bryant019-cell/stonebridge-website/actions/runs/48429358681) completed successfully, including browser validation and artifact upload. The case count is owner-reported; no fresh browser run was performed.
+
+- Approved Phase 8A reference: 7f9db98b10f825909b1678afaf3cd8cfe7f4ebc6. PR #94 is now administratively merged/closed following PR #95 integration, with unchanged reference head SHA and merge SHA. Do not modify the reference.
+- Accepted candidate: c29750f1cec621060ad3ca8d35ad6e33412ed2c9.
+- Production merge: d1f95ae0b296c0e65cd209639df34f9fecd3d758; PR #95 merged/closed. GitHub comparison returned zero changed files versus accepted candidate.
+- Production deployment: dpl_D8dEvNLrkXhQCs9ug82bVaqQT5WQ; prior rollback dpl_2Bnn4m5P7TGpTMGiVJfthHpSHHRi retained per release record. No redeploy or rollback performed.
+- [Formal closure in PR #95](https://github.com/s1bryant019-cell/stonebridge-website/pull/95#issuecomment-7569854023).
+- Roadmap: 8/11 completed (72.7%). Phase 9 active, Phase 10/11 pending. No creative reopening.
+
+This administrative documentation update is isolated from production. Phase 9 inventory: ops/phase9-clinical-reconciliation-inventory.md.
