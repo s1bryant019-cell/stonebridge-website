@@ -14,8 +14,8 @@ Dr. Stephen W. Bryant — Founder & Clinical Director — remains first-listed a
 4. Practice-centered patient acquisition — Complete.
 5. Dedicated professional service landing pages — Complete.
 6. Professional Inquiry Infrastructure — Complete; structured direct email released in production at 09236214800066cab43584fe27b69a11da51a776.
-7. SEO & Technical Optimization — Current; technical-only candidate, preview-only pending explicit owner acceptance.
-8. Comprehensive Sitewide Design, Content & User Experience Optimization — Deferred.
+7. SEO & Technical Optimization — Complete; production baseline e47fee84dceeeddb9212f4cc9d570be0e5a18309.
+8. Comprehensive Sitewide Design, Content & User Experience Optimization — Phase 8A current, design development only; Phase 8B awaits explicit aesthetic acceptance.
 9. Clinical Availability & Scheduling Reconciliation — Deferred.
 10. Professional Services Marketing — Deferred; must not begin until Phases 8 and 9 are completed and accepted.
 11. Revenue Monitoring & Performance Optimization — Deferred.
@@ -42,3 +42,13 @@ Preserve all previously established clinical availability reconciliation require
 ## Phase 6 release controls
 
 Phase 5 production baseline: 3eb7c6b7bd2fdc51b078b6b2cfe1f4c0352b13ee. PR #91 is a documented non-delivering prototype and must not be merged. Production candidate uses structured direct email only, with visible recipient and exact service-specific subjects, qualification instructions, established rates, confidentiality safeguards, and secure transfer after review. No website-side collection, automated submissions, new services, payment or scheduling changes. Preserve patient consultation, forensic services, TherapyPortal, existing professional scope and fee schedule. Phase 7 is separately authorized; do not initiate Phase 8 or subsequent phases without separate authorization.
+
+## Phase 8A owner design direction — photography as a controlling element (December 9, 2026)
+Grouped dropdown navigation and improved organizational direction are accepted in principle. Overall visual design is not accepted. The objective is to reduce informational clutter, not visual richness. Restore the premium character of Stonebridge: understated luxury, editorial sophistication, professional authority, residential warmth, architectural coherence, visual restraint and effortless navigation.
+
+- Restore meaningful approved clinical service photography on the homepage and relevant service pages; incorporate architectural, environmental and residential photography throughout the visitor journey, not just heroes. Preserve all existing approved photo assets and imagery, including the environmental founder office portrait as a prominent homepage feature, approved portraits and book covers/publication imagery. Do not introduce unapproved stock images, replace portraits or imply illustrative interiors are operational physical offices. Use equivalent responsive derivatives only with image-quality review.
+- Varied editorial compositions, asymmetric image/text arrangements, deliberate image proportions and crops, selective full-width photographs, strong serif hierarchy, transitions between warm ivory, navy and photographic surfaces, restrained accents and purposeful whitespace. Avoid excessive bordered cards, repetitive service rows, uniform section layouts, generic templates and long uninterrupted text. Premium does not mean all beige or visually minimal.
+- Preserve accepted-in-principle grouped dropdowns; refine logo proportions, balance, type, contextual CTA, sticky and responsive behavior. Header highest priority, deliberate audience-specific CTA distinctions remain protected.
+- Homepage: photography-led institutional presentation, meaningful six clinical service images, environmental founder portrait, distinctive professional and clinical compositions. Hub: concise, organized, visible fees and streamlined inquiry with photographic character and selective contrast. Founder profile: environment, professional identity, clinical expertise, scholarship and institutional leadership. Clinician language: contextual images and professional portraits; no uniform headshot cards. Dr. Bryant first and visually prominent.
+- Preserve all approved services, rates, qualifications, responsibilities, confidentiality and clinical boundaries, clinical availability, inquiry/appointment functionality, SEO, metadata and tracking. Maintain content-preservation ledger. Actual desktop, tablet and mobile render comparisons required; technical success is not aesthetic acceptance.
+- PR #94 remains draft/unmerged; Phase 7 remains production. Isolated design proposals only. Do not initiate Phase 8B, Phase 9, or professional marketing without required explicit acceptance and sequencing.

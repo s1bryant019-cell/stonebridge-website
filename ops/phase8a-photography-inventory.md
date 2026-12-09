@@ -1,0 +1,30 @@
+# Phase 8A approved photography inventory and design use
+Source: Phase 7 production e47fee84dceeeddb9212f4cc9d570be0e5a18309. Root asset tree and main-image sources for 33 root HTML documents reviewed. Inventory distinguishes actual approved page use from unreferenced repository assets. No images newly generated, stock additions or replacement portraits. Assets not shown in a representative prototype remain protected, not deletion-authorized.
+
+| Existing visual family | Approved source usage | Proposed use |
+|---|---|---|
+| home-hero-room.png / 884.webp | both homepages | prominent broad homepage hero |
+| thoughtful_man_in_cozy_home_office, focused_study_in_a_cozy_bedroom, couples_teletherapy_in_a_cozy_living_room, cozy_family_telehealth_session, cozy_home_office_video_call (PNG + 640/960 WebP) | both homepage clinical grids | restored adult, adolescent, couples, family, parent photography; asymmetrical two featured compositions + four supporting images |
+| group-therapy-hero-960/1600/2048.webp; Group Therapy - Hero.png; teen-cooperative-group-participant.jpg and 1600.webp; teen-cooperative-group-desk-1600.webp; the-lobby-wordmark.png | homepage/group care; group source has Lobby wordmark and participant | group card and preserve program-specific photography for 8B |
+| founder-environmental.png (2.83 MB) | both homepages | prominent full-width founder feature; founder profile hero and directory; original unaltered, optimized derivative recommended before 8B |
+| dr-stephen-bryant-headshot-20260922.webp / original PNG; jasmine-wilson-headshot.png | team, profiles, campaign pages; Jasmine on homepage | selective credential portrait on founder; Jasmine actual portrait paired with approved contextual imagery; no synthetic portrait replacement |
+| profile-nature-hero.jpg | founder and Jasmine profiles | landscape interlude, original nature visual retained |
+| team-hero-final.webp, team-consultation-chair.webp | team | clinician directory hero, contextual room composition; Hub first category |
+| team-consultation-room.png and 960/1600/2048.webp | Hub, all five dedicated professional services, family | Hub hero; homepage professional spread; preserve dedicated professional and family imagery |
+| hero-assessment-books.jpg and 960/1600/2000.webp | assessment | scholarly/education editorial category visual; assessment remains unchanged |
+| hero-psychotherapy-room.jpg and 960/1600/2000.webp | adult, adolescent, individual | preserve actual service hero; future service compositions with corresponding homepage image |
+| couples-therapy-hero.png and 960/1600/2000.webp; Parent Support - Hero.png and parent-support-hero variants | couples and parent support | preserve respective page images; no modality availability changes |
+| hero-services-room.jpg and 960/1600/2000.webp | services | Hub peer/organization composition, preserve clinical overview image |
+| hero-about-interior.jpg and 960/1600/2000.webp; about-bridge-hero.png | About/New Clients, Fees | preserve original imagery; about-bridge large source requires quality-reviewed derivative |
+| hero-contact-desk.jpg and responsive variants | contact, privacy, retired fit screener source | preserve context and functional pathways; never reactivate retired screener |
+| hero-forensic-formal.jpg and responsive variants | forensic | preserve separate legal pathway |
+| hero-portal-workspace.jpg and variants; careers-hero-office.png and variants | portal, careers | retain respective contexts |
+| Adolescent Therapy landing page hero.jpg, BCBS Illinois landing page hero.jpg, Trauma Therapy landing page hero.jpg | acquisition campaigns | retain campaign-specific imagery; optimize only equivalent derivatives; review exact crops |
+| book-presence-over-performance.webp, book-beyond-burnt-out.webp, book-scholastic-burnout-spiral.webp | founder and About | larger editorial book display, original publication states and links |
+| Other repository visual assets: arch-panel, about-arch-v11, home-bridge-v11, stone_arch_bridge_over_calm_water, team-nature-hero, team-secondary-botanical, team-hero-office, Consultation Detail, cozy_virtual_farm_game_meetup, fees-hero variants, logos and icons | existing repository library; not verified as active main images in reviewed current pages | retain; do not assume unused equals approved for a new use; no substitutions in this review |
+
+## Composition decisions
+Home: existing room hero expanded, six illustrated care pathways, broad navy founder environmental feature, Jasmine portrait with contextual photography, separate professional image-and-text spread. Hub: retained fee hierarchy and short inquiry buttons, grouped into clinical/assessment and scholarly/education editorial spreads; darker organization/peer section and preserved inquiry safeguards. Founder: environmental portrait as hero, nature interlude, small approved headshot beside background, larger existing books. Directory: environmental founder feature first; Jasmine's actual portrait and illustrative contextual room second. All illustrative interiors are expressly distinguished from operational physical offices. Existing appointment paths, service mail subjects and fees remain. No changes to root site, assets, backend, SEO or clinical availability. The owner reference informs composition and contrast only; no use of its photograph, branding or copy.
+
+## Technical boundaries
+Original environmental portrait/Jasmine image sizes remain in prototype; no new compression or cropping files created. Responsive optimized service variants reused. Photo crop and actual visual review required; no claim of production speed or field CWV improvement. Full source-to-final ledger, clinical scope, exact terms, header static/runtime and accessibility, production performance and all service-page compositions remain 8B/8C gates. Keep PR #94 unmerged.
