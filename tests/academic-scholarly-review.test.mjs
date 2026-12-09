@@ -14,7 +14,7 @@ test('Phase 5D scholarly review scope, academic integrity, fee, safeguards and S
  assert.ok(h.includes('rel="canonical" href="https://stonebridgepsychgroup.com/'+page+'"'));
  assert.ok(h.includes('property="og:url" content="https://stonebridgepsychgroup.com/'+page+'"'));
  assert.ok(read('sitemap.xml').includes('https://stonebridgepsychgroup.com/'+page));
- const hub=read('for-clinicians.html').match(/<article class="clinicians-service-row hub-service" id="scholarly-review"[\s\S]*?<\/article>/)[0];
- assert.ok(hub.includes('href="'+page+'"'));assert.ok(hub.includes('href="'+inquiry+'">Request Scholarly Review</a>'));
+ const hub=read('for-clinicians.html').match(/<article class="(?:clinicians-service-row hub-service|service-row)" id="scholarly-review"[\s\S]*?<\/article>/)[0];
+ assert.ok(hub.includes('href="/'+page+'"'));assert.ok(hub.includes('href="'+inquiry+'">Request Scholarly Review</a>'));
  assert.ok(read('script.js').includes("var scholarlyReview = page === '"+page+"'"));
 });

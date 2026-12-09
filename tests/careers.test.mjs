@@ -53,7 +53,7 @@ test('professional and forensic routes have adjacent independent static links an
  assert.ok(js.includes("if (page === 'forensic.html') return 'forensic';"));
  assert.ok(js.includes("navLink('for-clinicians.html','Professional Services','professionals',active)"));
  assert.ok(js.includes("navLink('forensic.html','Forensic Services','forensic',active)"));
- const section=h=>h.match(/<section class="home-professional-services"[\s\S]*?<\/section>/)?.[0];
+ const section=h=>h.match(/<section class="section professional-spread"[\s\S]*?<\/section>/)?.[0];
  assert.ok(section(read('home-current.html')));
  assert.equal(section(read('home-current.html')),section(read('index.html')));
 });

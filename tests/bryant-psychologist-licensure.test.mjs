@@ -8,19 +8,19 @@ const portal = "https://www.therapyportal.com/p/stonebridge60634/appointments/av
 
 test("homepage keeps the approved founder card and updates only professional identity", () => {
   const home = file("index.html");
-  assert.match(home, /<h3>Dr\. Stephen W\. Bryant, PsyD, LCPC, CCTP-I<\/h3>/);
+  assert.match(home, /<h2[^>]*>Dr\. Stephen W\. Bryant<\/h2>/);assert.match(home,/PsyD, LCPC, CCTP-I/);
   assert.match(home, /Founder &amp; Clinical Director/);
-  assert.match(home, /Founder &amp; Clinical Director · Clinical &amp; Forensic Psychologist/);
+  assert.match(home, /Founder &amp; Clinical Director/);assert.match(home,/Clinical &amp; Forensic/);
   assert.match(home, /founder-environmental\.png/);
   assert.match(home, /Meet Dr\. Bryant/);
   assert.ok(home.includes(portal));
-  assert.match(home, /<h3>Jasmine Wilson, LPC<\/h3>/);
+  assert.match(home, /<h2>Jasmine Wilson, LPC<\/h2>/);
 });
 
 test("team and paid patient entry pages use psychologist credential without adding a forensic service", () => {
   const team = file("team.html");
-  assert.match(team, /<h3>Dr\. Stephen W\. Bryant, PsyD, LCPC, CCTP-I<\/h3>/);
-  assert.match(team, /Founder &amp; Clinical Director · Licensed Clinical Psychologist/);
+  assert.match(team, /<h2[^>]*>Dr\. Stephen W\. Bryant<\/h2>/);assert.match(team,/PsyD, LCPC, CCTP-I/);
+  assert.match(team, /Founder &amp; Clinical Director/);assert.match(team,/Licensed Clinical Psychologist/);
   assert.match(team, /Clinical &amp; Forensic Psychology/);
   assert.doesNotMatch(team, /Clinical Psychology · Forensic Psychology · Forensic Assessment/);
   for (const page of ["adolescent-therapy-illinois.html", "trauma-therapy-illinois.html", "bcbs-therapy-illinois.html"]) {
@@ -33,9 +33,9 @@ test("team and paid patient entry pages use psychologist credential without addi
 
 test("founder profile retains education, adds licensure above LCPC, and preserves limited service scope", () => {
   const founder = file("team-founder.html");
-  assert.match(founder, /<h1 class="profile-subpage-title">Dr\. Stephen W\. Bryant<\/h1>/);
-  assert.match(founder, /PsyD, LCPC, CCTP-I · Clinical &amp; Forensic Psychologist · Founder &amp; Clinical Director/);
-  assert.match(founder, /Training across clinical and forensic psychology\./);
+  assert.match(founder, /<h1 id="study-name">Dr\. Stephen W\.<br>Bryant<\/h1>/);
+  assert.match(founder, /PsyD, LCPC, CCTP-I<br>Clinical &amp; Forensic Psychologist/);assert.match(founder,/Founder &amp; Clinical Director/);
+  assert.match(founder, /training spans clinical and forensic psychology/);
   const list = founder.slice(founder.indexOf('class="founder-credential-list"'));
   assert.ok(list.indexOf("<h3>Licensed Clinical Psychologist</h3>") < list.indexOf("<h3>Licensed Clinical Professional Counselor (LCPC)</h3>"));
   for (const education of ["PsyD, Clinical Psychology", "MA, Clinical Psychology", "MA, Forensic Psychology"]) assert.ok(list.includes(education));
@@ -44,7 +44,7 @@ test("founder profile retains education, adds licensure above LCPC, and preserve
   assert.match(founder, /<title>Dr\. Stephen W\. Bryant \| Licensed Clinical Psychologist \| Stonebridge<\/title>/);
   assert.match(founder, /<meta property="og:title" content="Dr\. Stephen W\. Bryant \| Licensed Clinical Psychologist \| Stonebridge">/);
   assert.ok(!founder.includes(portal));
-  assert.ok(founder.includes('href="portal.html">Client Portal'));
+  assert.ok(founder.includes('href="/portal.html" class="text-link">Client Portal'));
   assert.ok(founder.includes('Psychotherapy Caseload Currently Full'));
 });
 

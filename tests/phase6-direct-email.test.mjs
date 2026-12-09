@@ -12,7 +12,7 @@ test('Phase 6 direct email retains all services, rates, subjects and confidentia
   assert.equal(main.split('href="'+mail+'"').length-1,2);
   assert.ok(main.includes('Appropriate secure transfer arrangements must be established'));assert.ok(main.includes('Do not attach sensitive documents'));
   assert.ok(main.includes('professional role or credentials'));assert.ok(main.includes('timeline')||main.includes('timeframe'));
-  const row=hub.match(new RegExp('<article class="clinicians-service-row hub-service" id="'+id+'"[\\s\\S]*?<\\/article>'))[0];
+  const row=hub.match(new RegExp('<article class="(?:clinicians-service-row hub-service|service-row)" id="'+id+'"[\\s\\S]*?<\\/article>'))[0];
   assert.ok(row.includes('href="'+mail+'"'));assert.ok(row.includes('Email subject: <strong>'+subject+'</strong>'));
   assert.doesNotMatch(main,/<form\b|<input\b|<textarea\b|<select\b|professional-inquiry\.html|\/api\/|therapyportal\.com/i);
  }
