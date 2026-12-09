@@ -29,3 +29,6 @@ Reference: completed photographic evidence at b509c905, desktop/tablet/mobile ca
 
 ## Final content and usability refinement
 Same profile architecture with four restrained disclosure groups; essential clinical content and decision pathways initially visible, original images and detailed substantive content available. Directory and Hub only narrowly condensed; homepage unchanged. Evidence workflow adds before/after actual browser captures, expanded profile captures and reading-comparison.json (default page heights and main word counts, expanded total words and additional words). Before fixtures originate at a1da9521446678f29350cbe28f59387a2e679c84. Final aesthetic acceptance remains owner-controlled; no Phase 8B authorization.
+
+## Structural consolidation review
+Six founder sections and five Jasmine sections, shared clinical/practical/background compositions, visible book presentation, original photography and compact closing. No independent clinical methods band or scope strip. The browser workflow includes the preceding candidate as exact fixtures, captures actual full-page comparisons at 1440/768/390, and writes structure-comparison.json with default/expanded heights, visible/expandable words, major sections, and viewport equivalents (900px test viewport). Final owner acceptance remains pending. PR #94 draft/unmerged.

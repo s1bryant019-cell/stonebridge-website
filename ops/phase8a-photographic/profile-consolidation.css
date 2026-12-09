@@ -1,0 +1,27 @@
+/* Content-driven profile compositions; independent of locked homepage and directory. */
+.profile .profile-composition{padding:clamp(28px,3.2vw,46px) 0}
+.profile .profile-composition>.cp-shell{max-width:1060px}
+.profile .profile-composition h2{margin:0 0 22px}
+.profile .profile-editorial-grid,.profile .profile-background-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(24px,4vw,54px);align-items:start}
+.profile .profile-editorial-grid>div,.profile .profile-background-grid>div{min-width:0}
+.profile .profile-editorial-grid h3{margin:0 0 8px}
+.profile .profile-editorial-grid p{margin-bottom:12px}
+.profile .profile-editorial-grid .cp-focus-grid article{padding:12px 0}
+.profile .profile-editorial-grid .cp-focus-grid article h3{margin-bottom:5px}
+.profile .profile-editorial-grid .cp-focus-grid article p{margin-bottom:0}
+.profile .profile-editorial-grid .profile-disclosure{margin:12px 0 0}
+.profile .profile-editorial-grid .therapy-method-quote{margin:14px 0}
+.profile .profile-fit{margin:20px 0 0}
+.profile .profile-fit ul{margin:8px 0 0}
+.profile .profile-editorial-grid .actions{margin:14px 0;gap:10px 16px}
+.profile .practical-composition .profile-editorial-grid h3:not(:first-child){margin-top:20px}
+.profile .practical-composition .cp-availability{margin:8px 0 12px}
+.profile .practical-composition .founder-availability-grid{grid-template-columns:repeat(2,minmax(0,1fr));margin:10px 0}
+.profile .profile-background-grid{align-items:center;grid-template-columns:minmax(0,1.15fr) minmax(0,.85fr)}
+.profile .profile-background-grid .profile-environment{width:100%;max-width:none;padding:0;margin:0}
+.profile .profile-background-grid .profile-environment img{width:100%;height:auto;max-height:none;object-fit:contain;object-position:center}
+.profile .profile-background-grid .profile-environment figcaption{padding:8px 0 0}
+.profile .founder-books-section{padding:clamp(28px,3.2vw,46px) 0}
+.profile .founder-final-band,.profile .cp-final{padding:30px 0}
+@media(max-width:850px){.profile .profile-editorial-grid,.profile .profile-background-grid{grid-template-columns:minmax(0,1fr);gap:24px}.profile .profile-background-grid .profile-environment{max-width:520px}.profile .profile-composition>.cp-shell{max-width:680px}}
+@media(max-width:700px){.profile .profile-composition h2{margin-bottom:16px}.profile .profile-editorial-grid,.profile .profile-background-grid{gap:20px}.profile .profile-background-grid .profile-environment{max-width:100%}}
