@@ -14,7 +14,7 @@ const expected=approved
  .replace('Thoughtful, relational psychotherapy for adults, adolescents, couples and families across Illinois.','Thoughtful, relational psychotherapy for adults, adolescents, couples and families through secure telehealth across Illinois.')
  .replace('<p class="image-context">Care is provided by secure telehealth throughout Illinois, not at the spaces pictured.</p>','')
  .replace('<span>Serving Illinois via telehealth</span></div>','<span>Serving Illinois via telehealth · Interior imagery is illustrative.</span></div>');
-assert.equal(controlling,expected,'Controlling homepage must equal approved Alternative A plus only the three approved copy edits');
+assert.equal(controlling,expected.replace('<link rel="stylesheet" href="portrait-review.css">','<link rel="stylesheet" href="portrait-review.css"><link rel="stylesheet" href="composition-refinement.css">'),'Controlling homepage must equal approved Alternative A, three approved copy edits and the authorized composition stylesheet only');
 const origin='http://127.0.0.1:8001',prefix='/ops/phase8a-photographic/',out='phase8a-portrait-proof';
 fs.mkdirSync(out,{recursive:true});
 const results=[];const browser=await chromium.launch();

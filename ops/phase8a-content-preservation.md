@@ -50,3 +50,6 @@ Maintain all previous source-to-proposal preservation requirements. Restore six 
 
 ## Owner-approved final homepage composition and copy
 Alternative A is locked: exact approved section markup and CSS, original Jasmine portrait and contextual photo, 4:5 controlled frame and responsive layout. Founder band, all unrelated homepage design, six care pathways, professional/forensic links, consultation and appointment routes are retained. The owner-approved hero and directory introductions integrate secure Illinois telehealth; three inline imagery notes are replaced with discreet footer clarification (“Interior imagery is illustrative.”). No clinical scope, eligibility, availability, fee or professional-inquiry changes. Alternative B remains review history only. Phase 8B is not authorized; full clause/route reconciliation remains a release gate.
+
+## Final composition refinement
+All five controlling HTML pages are unchanged except loading `composition-refinement.css`. No content or link removals, new imagery, fee changes, profile architecture changes or clinical availability changes. Closing disclosure and appointment/consultation pathways retained. Historical portrait assertions remain strict, permitting only the explicit authorized stylesheet link; earlier baseline and alternatives are unchanged.

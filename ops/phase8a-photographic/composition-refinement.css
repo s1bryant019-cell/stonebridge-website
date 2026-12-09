@@ -1,0 +1,63 @@
+/* Phase 8A targeted composition refinement. Only controlling proposals load this sheet.
+   Locked homepage hero, founder feature, Alternative A and navigation are untouched. */
+.home .home-closing{padding:clamp(38px,4.4vw,64px) 0}
+.home .home-closing .split{display:block;max-width:940px;margin:0 auto}
+.home .home-closing .split>div:first-child{text-align:center;max-width:740px;margin:auto}
+.home .home-closing h2{font-size:clamp(2.5rem,4.2vw,4rem);margin-bottom:12px}
+.home .home-closing .split>div:first-child>p:not(.eyebrow){max-width:640px;margin:0 auto}
+.home .home-closing .actions{justify-content:center;gap:12px;margin:22px 0 0}
+.home .home-closing .actions .button{flex:0 1 auto;width:auto;min-width:220px}
+.home .home-closing .closing-details{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:14px 32px;border:0;border-top:1px solid #718493;padding:22px 0 0;margin:30px auto 0}
+.home .home-closing .closing-details>p{margin:0;max-width:none;font-size:15px;line-height:1.65}
+.home .home-closing .closing-details>.disclosure{grid-column:1/-1;margin:0}
+.home .home-closing .detail-body{max-width:76ch}
+.home .home-closing .closing-details a{text-decoration:underline;text-underline-offset:3px}
+.home .home-closing .button:not(.outline):hover{background:#e9ddcc;color:var(--navy)}
+/* Directory: correct intrinsic portrait stretching without substituting any photography. */
+.team .clinician-spread{padding:clamp(36px,4.2vw,60px) 0}
+.team .jasmine-spread{grid-template-columns:minmax(0,1.05fr) minmax(0,1.22fr) minmax(0,.8fr);gap:clamp(24px,3vw,40px);align-items:center}
+.team .jasmine-portrait{position:relative;aspect-ratio:4/5;width:100%;height:auto;max-width:none;min-height:0;margin:0;overflow:hidden;align-self:center}
+.team .jasmine-spread .jasmine-portrait img{position:absolute;inset:0;width:100%;height:100%;max-height:none;aspect-ratio:auto;object-fit:cover;object-position:50% 42%}
+.team .jasmine-spread .context-photo{position:relative;aspect-ratio:3/4;height:auto;min-height:0;width:100%;margin:0}
+.team .jasmine-spread .context-photo img{position:absolute;inset:0;width:100%;height:100%;aspect-ratio:auto;object-fit:contain}
+.team .inquiry-section .split,.hub .inquiry-section .split{grid-template-columns:minmax(0,.92fr) minmax(0,1.08fr);gap:clamp(24px,4vw,54px);max-width:1080px;margin:auto;align-items:start}
+.team .inquiry-section .actions{gap:10px 12px}
+.team .inquiry-section .actions .button{flex:0 1 auto}
+.hub .expertise-spread{align-items:center;gap:clamp(24px,3.3vw,40px)}
+.hub .expertise-spread .expertise-visual{align-self:center}
+.hub .visual-caption{padding:16px 20px 14px}
+.hub .peer-section .split{align-items:center;gap:clamp(24px,4vw,54px)}
+.hub .peer-photo{max-width:100%;margin-top:20px}
+.hub .inquiry-section .qualification{padding-bottom:8px;margin-bottom:12px}
+/* Profiles retain editorial rail/content structure and all substantive text.
+   Limit excessive line lengths and rail width; headings and content share a consistent grid. */
+.profile .cp-layout,.profile .therapy-method-layout,.profile .cp-practical,.profile .cp-fit-background,.profile .founder-fit-background-grid{max-width:1060px;grid-template-columns:minmax(0,.8fr) minmax(0,1.2fr);gap:clamp(24px,3.4vw,48px)}
+.profile .cp-section,.profile .founder-therapy-combined,.profile .founder-fit-background-section,.profile .founder-credibility-combined,.profile .founder-availability,.profile .founder-scope-strip{padding:clamp(30px,3.6vw,52px) 0}
+.profile .scope-strip-inner{max-width:1060px}
+.profile .scope-strip-inner p{max-width:82ch}
+.profile .founder-final-inner,.profile .cp-final-inner{justify-content:center;max-width:1060px;text-align:center;gap:16px 28px}
+.profile .founder-final-inner h2,.profile .cp-final-inner h2{margin:0}
+.profile .sb-final-cta-links{justify-content:center}
+@media(min-width:701px) and (max-width:1000px){
+ .team .jasmine-spread{grid-template-columns:minmax(0,.92fr) minmax(0,1.08fr);gap:18px 28px}
+ .team .jasmine-portrait{grid-row:1/3;grid-column:1}
+ .team .jasmine-copy{grid-row:1;grid-column:2;align-self:end}
+ .team .jasmine-spread .context-photo{grid-row:2;grid-column:2;aspect-ratio:2.3/1}
+}
+@media(max-width:850px){
+ .profile .cp-layout,.profile .therapy-method-layout,.profile .cp-practical,.profile .cp-fit-background,.profile .founder-fit-background-grid{grid-template-columns:minmax(0,1fr);gap:18px;max-width:680px}
+ .profile .cp-section-intro,.profile .therapy-method-intro{max-width:62ch}
+}
+@media(max-width:700px){
+ .home .home-closing .closing-details{grid-template-columns:1fr;gap:12px;margin-top:24px;padding-top:18px}
+ .home .home-closing .actions{gap:10px}
+ .home .home-closing .actions .button{min-width:0}
+ .team .jasmine-spread{grid-template-columns:minmax(0,1fr);gap:24px;max-width:440px;margin:auto}
+ .team .jasmine-portrait{max-width:340px;justify-self:start}
+ .team .jasmine-spread .context-photo{grid-column:1;aspect-ratio:2.25/1}
+ .team .inquiry-section .split,.hub .inquiry-section .split{grid-template-columns:1fr;gap:22px}
+ .hub .expertise-spread .expertise-visual{width:100%}
+ .hub .peer-section .split{gap:24px}
+ .profile .founder-final-inner,.profile .cp-final-inner{justify-content:center}
+}
+@media(max-width:480px){.home .home-closing .actions .button{width:100%;flex:1 1 100%;max-width:340px}}
