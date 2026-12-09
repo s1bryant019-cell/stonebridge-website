@@ -60,7 +60,7 @@ function clearError(el){el.removeAttribute("aria-invalid");const err=get(el.id+"
 function clearStatus(){status.hidden=true;status.textContent="";status.removeAttribute("data-error");}
 function sync(){
  const selected=known(service.value)?services[service.value]:null;
- for(const [section,code] of sections){const show=service.value===code;section.hidden=!show;section.disabled=!show;if(!show)for(const el of section.querySelectorAll("input,select")){el.value="";clearError(el);}}
+ for(const [section,code] of sections){const show=service.value===code||(code==="education-speaking"&&service.value==="organization"&&get("pi-scope").value==="Presentation, workshop or training");section.hidden=!show;section.disabled=!show;if(!show)for(const el of section.querySelectorAll("input,select")){el.value="";clearError(el);}}
  fee.textContent=selected?selected.fee+". "+selected.qualification:"Choose a service to view pricing and qualifications.";
  fallback.href="mailto:info@stonebridgepsychgroup.com?subject="+encodeURIComponent(selected?selected.subject:"Professional Services Inquiry");
  fallback.textContent=selected?"Email about "+selected.label:"Email Stonebridge Professional Services";clearError(service);clearStatus();
@@ -82,6 +82,7 @@ get("pi-review").addEventListener("click",review);
 get("pi-clear").addEventListener("click",()=>{reset();service.focus();});
 form.addEventListener("input",e=>{clearStatus();if(e.target.id)clearError(e.target);});
 service.addEventListener("change",sync);
+get("pi-scope").addEventListener("change",sync);
 window.addEventListener("pagehide",reset);
 controls.disabled=false;reset();
 })();
