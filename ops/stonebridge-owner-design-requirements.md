@@ -1,19 +1,44 @@
 # Stonebridge — controlling owner design requirements
 
-Recorded December 8, 2026, during Phase 4. This is a requirements record, not authorization to start any additional phase.
+Revised owner roadmap, authorized December 2026. This record supersedes earlier phase numbering and is not authorization to initiate later phases.
 
 ## Permanent clinician hierarchy
 
 Dr. Stephen W. Bryant — Founder & Clinical Director — remains first-listed and the principal professional identity in general clinician listings, followed by Jasmine Wilson, LPC — Postgraduate Clinical Associate. Preserve the founder's established visual prominence, photography, credentials, professional identity and institutional leadership. Never reorder clinicians dynamically or statically based on appointment availability. Distinguish accurate availability and appropriate referrals from institutional hierarchy. Preserve founder-to-clinician referrals, patient choice, and clinical fit/availability confirmation. Source and rendered regression tests enforce founder-first ordering.
 
-## Phase 11 — highest design priority: comprehensive sitewide header harmonization
+## Controlling development sequence
 
-Deferred until Phase 11 receives explicit owner authorization. Establish a consistent sitewide header architecture, logo placement, navigation, spacing, dimensions, sticky behavior, and responsive presentation. Preserve intentional audience-specific CTA variations: patient booking where appropriate, availability inquiry where availability is unconfirmed, founder referrals, professional inquiry, group inquiry, and intentional contextual exclusions. Audit actual desktop/tablet/mobile header behavior and fallback/runtime consistency before implementation; preserve approved branding, logo assets, navigation destinations, accessibility and functionality. Do not equate harmonization with identical CTA text on all pages.
+1. Homepage professional services visibility — Complete.
+2. Navigation optimization — Complete.
+3. Professional Services Hub — Complete.
+4. Practice-centered patient acquisition — Complete.
+5. Dedicated professional service landing pages — Complete.
+6. Professional Inquiry Infrastructure — Current; structured direct email without website-side collection, preview-only pending explicit owner acceptance.
+7. SEO & Technical Optimization — Deferred.
+8. Comprehensive Sitewide Design, Content & User Experience Optimization — Deferred.
+9. Clinical Availability & Scheduling Reconciliation — Deferred.
+10. Professional Services Marketing — Deferred; must not begin until Phases 8 and 9 are completed and accepted.
+11. Revenue Monitoring & Performance Optimization — Deferred.
 
-Phase 4's targeted availability CTA corrections are not a header redesign. Do not change header layout, shared navigation structure, logo, spacing, dimensions, breakpoint or sticky behavior for this assignment.
+## Phase 8 — comprehensive sitewide design, content and user experience optimization
 
-Phase 5, Phase 10 and Phase 11 have not been initiated. Each requires separate explicit authorization.
+Incorporates the entire original Phase 11 comprehensive harmonization scope. Comprehensive header harmonization remains the highest design priority. Before implementation, complete a comprehensive sitewide visual and content inventory and return representative design proposals for explicit owner approval. Phase 8 requires separate authorization; no premature implementation.
 
-## Phase 5C owner-authorized Phase 11 requirements clarification
+Permanent requirements:
+- Comprehensive header harmonization: consistent architecture, logo placement and proportions, navigation, dimensions, spacing, sticky behavior and responsive presentation.
+- Reduction of excessive text density and repetition; streamlined headlines and introductory copy.
+- Improved visual hierarchy and readability; progressive disclosure of detailed information.
+- Simplified visitor journeys; navigation and CTA consistency.
+- Typography and color consistency; hero sections and imagery; spacing and layout consistency.
+- Buttons, cards and fee presentation; clinician profile consistency; footer consistency.
+- Desktop, tablet and mobile review; accessibility and deferred issues; final sitewide visual and functional validation.
 
-Recorded December 8, 2026. Phase 5B's approved static header CTA reads "Professional Services Inquiry" while the runtime header reads "Inquire About External Supervision"; both point to the same service-specific email inquiry. The owner accepts recording this difference for Phase 11. Audit static/no-JavaScript and runtime labels, destinations, audience-specific navigation, accessible names, visibility, and keyboard behavior across all pages and breakpoints. Preserve intentional distinctions between patient, professional, founder-referral and availability routes. Phase 5C uses "Request Clinical Consultation" with the existing consultation email in both static and runtime states; no broader header redesign is authorized. Preserve the previously approved Phase 5A and 5B pages unchanged. Phase 10 clinical availability reconciliation remains deferred and must not alter founder-first hierarchy. Phase 11 remains the highest design priority when separately authorized.
+Optimize presentation without sacrificing substance, functionality, professional safeguards, established pricing or SEO value. Preserve approved branding and logo assets. Preserve intentional audience-specific CTA distinctions: patient booking where appropriate, availability inquiry where availability is unconfirmed, founder referrals, professional inquiry, group inquiry and intentional contextual exclusions. Audit actual desktop/tablet/mobile behavior, static/no-JavaScript and runtime labels, destinations, accessible names, visibility and keyboard behavior. Do not equate harmonization with identical CTA text. Preserve the Phase 5B static header label "Professional Services Inquiry" versus runtime "Inquire About External Supervision" as a deferred consistency item; both use the same service-specific email. Phase 5C static/runtime "Request Clinical Consultation" and its email remain approved. No broader header redesign in Phase 6.
+
+## Phase 9 — clinical availability and scheduling reconciliation
+
+Preserve all previously established clinical availability reconciliation requirements from original Phase 10. Confirm actual clinician availability, appropriate services, referral and booking paths, and clinical fit before changing access pathways; never alter founder-first hierarchy based on availability. Requires separate owner authorization and acceptance.
+
+## Phase 6 release controls
+
+Phase 5 production baseline: 3eb7c6b7bd2fdc51b078b6b2cfe1f4c0352b13ee. PR #91 is a documented non-delivering prototype and must not be merged. Production candidate uses structured direct email only, with visible recipient and exact service-specific subjects, qualification instructions, established rates, confidentiality safeguards, and secure transfer after review. No website-side collection, automated submissions, new services, payment or scheduling changes. Preserve patient consultation, forensic services, TherapyPortal, existing professional scope and fee schedule. Do not initiate Phase 7 or Phase 8 until separately authorized.
