@@ -15,10 +15,17 @@ try {
     const page = await context.newPage();
     await page.goto(base + '/team.html',{waitUntil:'load'});
     await page.evaluate(() => document.fonts.ready);
-    const chair=page.locator('.clinician-spread .context-photo img');
-    await chair.scrollIntoViewIfNeeded();
-    await chair.evaluate(async img=>{await img.decode();});
-    assert.equal(await chair.evaluate(img=>img.naturalWidth>0 && img.getBoundingClientRect().height>0),true,'Existing chair photograph must load and remain visible');
+    // Phase 8C owner explicitly removed the decorative directory figure.
+    assert.equal(await page.locator('.clinician-spread .context-photo').count(),0,'No decorative third-column image in clinician directory');
+    const portrait=page.locator('.clinician-spread .jasmine-portrait img');
+    assert.equal(await portrait.count(),1);
+    await portrait.scrollIntoViewIfNeeded();
+    await portrait.evaluate(async img=>{await img.decode();});
+    assert.equal(await portrait.evaluate(img=>{
+      const r=img.getBoundingClientRect(),copy=document.querySelector('.clinician-spread .jasmine-copy').getBoundingClientRect();
+      return new URL(img.currentSrc).pathname==='/jasmine-wilson-headshot.png' && img.naturalWidth>0 && r.width>0 && r.height>0 && r.left>=-1 && r.right<=innerWidth+1 &&
+        (r.right<=copy.left+1 || r.bottom<=copy.top+1);
+    }),true,'Authentic portrait must load, remain in viewport width, and not overlap profile copy');
     const problems = await page.locator('main .inquiry-section').evaluate(section => {
       const bounds = section.getBoundingClientRect();
       const copy = section.querySelector('.wrap').getBoundingClientRect();
