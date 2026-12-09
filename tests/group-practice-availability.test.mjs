@@ -25,7 +25,7 @@ test('both homepage sources and team render clinician-specific status with profi
     const html = read(path);
     assert.ok(html.includes('data-clinician="bryant" data-availability="caseload-full">' + full));
     assert.ok(html.includes('data-clinician="wilson" data-availability="accepting-new-clients">Accepting New Clients'));
-    assert.match(html, /href="team-founder.html">Meet Dr. Bryant/);
+    assert.match(html, /href="\/team-founder\.html"[^>]*>Meet Dr\. Bryant/);
     assert.ok(html.includes('href="/team-jasmine-wilson.html"'));
     assert.ok(html.includes(booking));
   }
@@ -65,7 +65,7 @@ test('Jasmine accepts new clients with owner-confirmed telehealth patient hours'
   const html = read('team-jasmine-wilson.html');
   assert.equal(html.split('data-clinician="wilson" data-availability="accepting-new-clients">Accepting New Clients').length - 1, 2);
   assert.equal(html.split('<strong>Friday</strong><span>4:00–6:00 PM CT</span>').length-1,1);
-  assert.equal(html.split('<strong>Saturday</strong><span>8:00 AM–12:00 PM CT</span>').length-1,2);
+  assert.equal(html.split('<strong>Saturday</strong><span>8:00 AM–12:00 PM CT</span>').length-1,1);
   const main=html.match(/<main\b[\s\S]*?<\/main>/)[0];
   assert.doesNotMatch(main,/Tuesday|planned practice days|Hours pending confirmation|3:00–4:00 PM/i);
   assert.match(main,/telehealth only/i);

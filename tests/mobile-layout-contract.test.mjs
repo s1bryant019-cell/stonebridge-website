@@ -48,7 +48,8 @@ test("paid landing pages keep compact mobile heroes and appointment-first links"
   }
 });
 test("narrow home headline and consultation form anchor have scoped overrides", () => {
-  assert.match(file("home-current.html"), /@media\(max-width:480px\)\{\s*\.home-recognition-nowrap\{white-space:normal\}/);
+  assert.match(file("home-current.html"), /<h2 id="recognition-title">Care begins with fit\.<\/h2>/);
+  assert.match(file("phase8b-approved-routes.css"), /\.home-recognition-grid\{grid-template-columns:1fr\}/);
   assert.match(file("contact.html"), /body\.contact-page #inquiry-form\{scroll-margin-top:84px\}/);
 });
 

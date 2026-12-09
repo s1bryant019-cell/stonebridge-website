@@ -21,7 +21,7 @@ test("homepage restores the original composition with a concise appointment-firs
     assert.doesNotMatch(html,/<p class="home-hero-support">/);
     assert.equal((html.match(/24–48 hours/g)||[]).length,1);
     assert.match(html,/class="trust-band"/);assert.match(html,/Common reasons people seek therapy/);assert.match(html,/Care begins with fit/);
-    assert.match(html,/You do not need a diagnosis or perfect words before reaching out/);
+    assert.match(html,/[Yy]ou do not need a diagnosis or perfect words before reaching out/);
   }
 });
 

@@ -12,7 +12,7 @@ test('founder-first ordering is permanent on both homepage sources and team',()=
 });
 test('founder care section preserves closed caseload and separates patient and professional paths',()=>{
  const h=main('team-founder.html'), section=h.match(/<section class="study-practical" id="practical-details" aria-labelledby="founder-psychotherapy-availability-title">[\s\S]*?<\/section>/)[0];
- for(const s of ["Continuing care through Stonebridge.","he is not accepting routine new psychotherapy clients.","She provides services under Dr. Bryant's clinical supervision.","Jasmine provides individual psychotherapy for adolescents ages 12 and older and adults",'href="/team-jasmine-wilson.html">Meet Jasmine Wilson','href="/team.html#clinicians" class="text-link">Explore our clinicians','Explore Professional Services','Explore Forensic Services','href="/portal.html">Existing client portal'])assert.ok(section.includes(s),s);
+ for(const s of ["Continuing care through Stonebridge.","he is not accepting routine new psychotherapy clients.","She provides services under Dr. Bryant's clinical supervision.","Jasmine provides individual psychotherapy for adolescents ages 12 and older and adults",'href="/team-jasmine-wilson.html">Meet Jasmine Wilson','href="/team.html#clinicians">Explore our clinicians','Explore Professional Services','Explore Forensic Services','href="/portal.html">Existing client portal'])assert.ok(section.includes(s),s);
  assert.ok(!h.includes(booking));assert.equal(h.split('Psychotherapy Caseload Currently Full').length-1,1);
 });
 test('individual psychotherapy pages retain founder-first order and verified Jasmine scope',()=>{

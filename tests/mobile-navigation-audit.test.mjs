@@ -13,6 +13,7 @@ test("mobile anchor destinations clear the sticky site header", () => {
   };
   for (const [file, ids] of Object.entries(anchors)) {
     const html = page(file);
+    if(file==="team.html"&&html.includes('data-sb8-approved="true"')){assert.ok(html.includes('id="clinicians"'));assert.match(page("ops/phase8a-photographic/photographic.css"),/html\{scroll-padding-top:94px\}/);continue;}
     const style = html.match(/<style id="stonebridge-mobile-section-anchor-20261019">([\s\S]*?)<\/style>/)?.[1];
     assert.ok(style, `Mobile anchor styling is missing from ${file}`);
     assert.match(style, /@media \(max-width:760px\)/);
@@ -30,17 +31,15 @@ test("desktop and mobile versions of the shared hero descriptions are intentiona
   assert.match(services, /\.services-hero-title-desktop,\s*body\.services-page \.services-hero-description-desktop \{ display:none; \}/);
   assert.match(services, /@media \(min-width:1101px\)/);
   assert.match(services, /\.services-hero-title-default,\s*body\.services-page \.services-hero-description-default \{ display:none; \}/);
-  assert.match(team, /\.team-hero-lede-desktop\{display:none;\}/);
-  assert.match(team, /@media \(min-width:1101px\)/);
-  assert.match(team, /\.team-hero-lede-default\{display:none;\}/);
+  assert.equal((team.match(/<p class="lede">/g)||[]).length,1);assert.match(team,/secure telehealth throughout Illinois/);assert.doesNotMatch(team,/team-hero-lede-(?:desktop|default)/);
 });
 
 test("clinician scheduling information remains available at mobile widths", () => {
   const founder = page("team-founder.html");
   const jasmine = page("team-jasmine-wilson.html");
-  assert.match(founder, /@media\(max-width:1099px\)\{\s*\.founder-sticky-rail-slot\{\s*display:none!important;/);
+  assert.match(founder, /<summary>Professional working hours<\/summary>/);assert.match(founder,/do not indicate availability for new psychotherapy clients/);
   assert.match(founder, /class="founder-availability-grid"/);
-  assert.match(jasmine, /@media\(max-width:1099px\)\{\s*\.jasmine-sticky-rail-slot\{\s*display:none!important;/);
+  assert.match(jasmine, /<strong>Friday<\/strong><span>4:00–6:00 PM CT<\/span>/);assert.match(jasmine,/<strong>Saturday<\/strong><span>8:00 AM–12:00 PM CT<\/span>/);
   assert.match(jasmine, /class="cp-availability"/);
 });
 

@@ -15,7 +15,7 @@ test('Phase 5C professional consultation scope, advisory boundaries, fee, safegu
  assert.ok(h.includes('property="og:url" content="https://stonebridgepsychgroup.com/'+page+'"'));
  assert.ok(read('sitemap.xml').includes('https://stonebridgepsychgroup.com/'+page));
  const hub=read('for-clinicians.html').match(/<article class="(?:clinicians-service-row hub-service|service-row)" id="clinical-consultation"[\s\S]*?<\/article>/)[0];
- assert.ok(hub.includes('href="/'+page+'"'));assert.ok(hub.includes('href="'+inquiry+'">Request Clinical Consultation</a>'));
+ assert.ok(hub.includes('href="/'+page+'"'));assert.ok([...hub.matchAll(/<a\b[^>]*href="([^"]+)"[^>]*>([^<]+)<\/a>/g)].some(m=>m[1]===inquiry&&m[2]==="Request Clinical Consultation"));
  assert.ok(read('script.js').includes("var individualConsultation = page === '"+page+"'"));
  assert.ok(read('ops/stonebridge-owner-design-requirements.md').includes('static/no-JavaScript and runtime labels'));
 });
