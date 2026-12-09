@@ -1,0 +1,58 @@
+# Phase 8B implementation control
+
+Phase 8A is CLOSED: owner acceptance explicitly granted in the current conversation; all twelve workflows successfully completed on pinned approved commit 7f9db98b10f825909b1678afaf3cd8cfe7f4ebc6. PR #94 remains draft/unmerged as approved design reference. Production main remains e47fee84dceeeddb9212f4cc9d570be0e5a18309. Phase 8B is authorized for preview implementation, NOT production release. Phase 8C explicit owner acceptance and production authorization required before merging/promoting. Phase 9 clinical reconciliation, Phase 10 professional marketing and later monitoring remain separate assignments.
+
+## Verified Phase 8A runs
+- Sitewide regression 48377467374
+- Group availability 48377467108
+- Portrait 48377467180
+- Isolated design 48377467259
+- Coordinated profiles 48377467186
+- Refined editorial 48377467100
+- Full-site browser 48377469386
+- SEO 48377467013
+- Photography-led 48377467376
+- Careers 48377466999
+- Zoom 48377467271 (attempt 2)
+- Integrated acceptance 48377467147 (attempt 2)
+All success. No further owner approval needed to implement.
+
+## 33-file implementation inventory
+| File | Classification | Current status |
+|---|---|---|
+| about.html | practice | pending sitewide integration and verification |
+| academic-scholarly-review.html | professional | pending sitewide integration and verification |
+| adolescent-therapy-illinois.html | specialized | pending sitewide integration and verification |
+| adolescent-therapy.html | clinical | pending sitewide integration and verification |
+| adult-therapy.html | clinical | pending sitewide integration and verification |
+| assessment-report-support.html | professional | pending sitewide integration and verification |
+| assessment.html | nonindexed | pending sitewide integration and verification |
+| bcbs-therapy-illinois.html | specialized | pending sitewide integration and verification |
+| careers.html | practice | pending sitewide integration and verification |
+| contact.html | practice | pending sitewide integration and verification |
+| couples-therapy.html | clinical | pending sitewide integration and verification |
+| external-clinical-supervision.html | professional | pending sitewide integration and verification |
+| family-therapy.html | clinical | pending sitewide integration and verification |
+| fees-insurance.html | practice | pending sitewide integration and verification |
+| fit-safety-check.html | retired | preserve routing and security |
+| for-clinicians.html | approved | pending sitewide integration and verification |
+| forensic.html | nonindexed | pending sitewide integration and verification |
+| group-therapy.html | clinical | pending sitewide integration and verification |
+| home-current.html | approved | pending sitewide integration and verification |
+| index.html | alternate | pending sitewide integration and verification |
+| individual-clinical-consultation.html | professional | pending sitewide integration and verification |
+| individual-therapy.html | clinical | pending sitewide integration and verification |
+| new-clients.html | practice | pending sitewide integration and verification |
+| parent-support.html | clinical | pending sitewide integration and verification |
+| portal.html | utility | pending sitewide integration and verification |
+| privacy-information.html | practice | pending sitewide integration and verification |
+| professional-education-speaking.html | professional | pending sitewide integration and verification |
+| psychotherapy.html | redirect | preserve routing and security |
+| services.html | clinical | pending sitewide integration and verification |
+| team-founder.html | approved | pending sitewide integration and verification |
+| team-jasmine-wilson.html | approved | pending sitewide integration and verification |
+| team.html | approved | pending sitewide integration and verification |
+| trauma-therapy-illinois.html | specialized | pending sitewide integration and verification |
+
+## Checkpoint 1
+Preserved source baseline and approved proposal branch. Shared production-intended grouped navigation module, semantic header template and scoped CSS extracted from approved photographic design. Next integrate into root routes with contextual CTA and existing functionality preservation; promote approved compositions without changing metadata, reconcile production substantive details, all 33 files accounted for. Do not treat foundation as completed page implementation. Review at desktop/tablet/mobile and test actual behavior. Avoid editing historical proposal files. No production deployment.
