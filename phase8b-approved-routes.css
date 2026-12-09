@@ -26,11 +26,12 @@ body.hub[data-sb8-approved] .service-action .button{max-width:240px;min-width:0;
 body.hub[data-sb8-approved] .peer-section .phase6-email-subject{color:#e9e0d3}
 @media(max-width:700px){body.hub[data-sb8-approved] .service-row{grid-template-columns:minmax(0,1fr)!important}body.hub[data-sb8-approved] .service-row .price,body.hub[data-sb8-approved] .service-row .service-action{grid-column:1!important;grid-row:auto!important;justify-self:start}body.hub[data-sb8-approved] .service-action .button{max-width:100%}}
 
-/* Genuine Firefox 200% text-only reflow: preserve text size, allow tracks and words to wrap. */
+/* Reflow must shrink intrinsic tracks, not remove the approved editorial max-widths.
+   In particular .study-wrap retains its 1180px cap from founder-creative-study.css. */
 body[data-sb8-approved] main,body[data-sb8-approved] main :is(h1,h2,h3,h4,p,a,span,strong,summary,li){min-width:0;overflow-wrap:anywhere}
-body[data-sb8-approved] main :is(.section-heading,.split,.expertise-spread,.expertise-list,.care-gallery,.care-feature,.professional-composition,.study-wrap,.study-philosophy-copy,.study-education,.study-degree,.study-degree>div,.study-background-grid,.study-pathways,.study-practice-ledger,.study-clinical-bottom,.study-opening-grid,.study-philosophy-grid,.cp-approach-list,.cp-approach-row,.study-actions,.lined-list){min-width:0;max-width:100%}
+body[data-sb8-approved] main :is(.section-heading,.split,.expertise-spread,.expertise-list,.care-gallery,.care-feature,.professional-composition,.study-wrap,.study-philosophy-copy,.study-education,.study-degree,.study-degree>div,.study-background-grid,.study-pathways,.study-practice-ledger,.study-clinical-bottom,.study-opening-grid,.study-philosophy-grid,.cp-approach-list,.cp-approach-row,.study-actions,.lined-list){min-width:0}
 body[data-sb8-approved] main :is(.section-heading,.split,.care-feature,.professional-composition,.study-background-grid,.study-pathways,.study-practice-ledger,.study-clinical-bottom,.study-opening-grid,.study-philosophy-grid,.lined-list article)>*{min-width:0}
-body[data-sb8-approved] main .button{white-space:normal;overflow-wrap:anywhere;max-width:100%}
+body[data-sb8-approved] main .button{white-space:normal;overflow-wrap:anywhere;min-width:0}
 body.hub[data-sb8-approved] main a[href^="mailto:"][href*="subject="]{display:inline-flex;align-items:center;justify-content:center;min-height:45px;max-width:100%;white-space:normal;overflow-wrap:anywhere;box-sizing:border-box}
 body.hub[data-sb8-approved] .expertise-list .service-row .service-action .button{white-space:normal;overflow-wrap:anywhere;min-width:0;max-width:100%}
 @media(max-width:700px){
@@ -66,13 +67,8 @@ body.home[data-sb8-approved] .portrait-a .jasmine-copy,
 body.team[data-sb8-approved] .jasmine-copy{grid-column:2;grid-row:1;max-width:60ch;align-self:center}
 body.home[data-sb8-approved] .clinician-spread,
 body.team[data-sb8-approved] .clinician-spread{padding-block:clamp(34px,4.2vw,60px)}
-/* Profile: align the portrait and text to the interior editorial grid; keep bridge imagery at
-   a deliberate landscape proportion rather than allowing the photo to dominate the section. */
-body.jasmine-study[data-sb8-approved] .study-opening-grid{max-width:1120px;grid-template-columns:minmax(0,.85fr) minmax(0,1.15fr);gap:clamp(30px,5vw,72px)}
-body.jasmine-study[data-sb8-approved] .study-portrait{max-width:385px;justify-self:center}
-body.jasmine-study[data-sb8-approved] .study-philosophy-grid{max-width:1120px;gap:clamp(24px,4vw,58px)}
-body.jasmine-study[data-sb8-approved] .study-philosophy .profile-environment.landscape img{height:auto;aspect-ratio:16/10;object-fit:cover;object-position:center;max-height:none}
-body.jasmine-study[data-sb8-approved] .study-philosophy{padding-block:clamp(32px,4vw,58px)}
+/* Clinician profiles inherit the locked Phase 8A shared grid, portrait and image geometry.
+   Do not substitute viewport-wide caps or independent Jasmine grid overrides. */
 @media(max-width:700px){
  body.home[data-sb8-approved] .trust-band .wrap{gap:3px 14px;flex-wrap:wrap;min-height:0;text-align:center;justify-content:center}
  body.home[data-sb8-approved] .trust-band .wrap span:nth-child(2){display:inline}
@@ -80,6 +76,4 @@ body.jasmine-study[data-sb8-approved] .study-philosophy{padding-block:clamp(32px
  body.home[data-sb8-approved] .portrait-a .jasmine-spread,body.team[data-sb8-approved] .jasmine-spread{grid-template-columns:minmax(0,1fr);max-width:480px;gap:22px}
  body.home[data-sb8-approved] .portrait-a .jasmine-portrait,body.team[data-sb8-approved] .jasmine-portrait{grid-column:1;grid-row:1;width:min(100%,320px);justify-self:center}
  body.home[data-sb8-approved] .portrait-a .jasmine-copy,body.team[data-sb8-approved] .jasmine-copy{grid-column:1;grid-row:2;width:100%}
- body.jasmine-study[data-sb8-approved] .study-opening-grid{grid-template-columns:minmax(0,1fr);gap:24px}
- body.jasmine-study[data-sb8-approved] .study-portrait{max-width:300px}
 }
