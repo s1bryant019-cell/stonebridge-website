@@ -57,3 +57,17 @@ body[data-sb8-editorial] .access-template-intro{top:110px}
 body[data-sb8-editorial] .access-template-note--rail{font-size:.94rem!important;line-height:1.58!important}
 body[data-sb8-editorial] .access-template-section{background:var(--sb8-paper)}
 @media(max-width:700px){body[data-sb8-editorial] .hub-offerings .clinicians-shell:has(.sb8-professional-context){grid-template-columns:1fr;gap:0}body[data-sb8-editorial] .hub-offerings .clinicians-shell:has(.sb8-professional-context)>:is(.hub-section-heading,.sb8-professional-context,.clinicians-service-list){grid-column:1;grid-row:auto}body[data-sb8-editorial] .hub-offerings .sb8-professional-context{max-width:100%;margin-bottom:16px}}
+
+/* Campaigns keep their minimal, conversion-specific header, exact copy, attribution and CTAs. */
+body.paid-search-page[data-sb8-editorial] .paid-search-header{background:var(--sb8-paper)!important;border-bottom:1px solid var(--sb8-line)!important}
+body.paid-search-page[data-sb8-editorial] .paid-hero{display:grid!important;grid-template-columns:minmax(0,1fr) minmax(0,1fr);background:var(--sb8-cream)!important;min-height:0!important;overflow:visible!important}
+body.paid-search-page[data-sb8-editorial] .paid-hero::before{display:none!important;content:none!important}
+body.paid-search-page[data-sb8-editorial] .paid-hero-copy{grid-area:1/1;width:100%!important;max-width:none!important;min-height:0!important;padding:clamp(32px,4.5vw,64px) clamp(22px,3vw,44px) clamp(32px,4.5vw,64px) max(24px,calc((100vw - 1180px)/2))!important;margin:0!important;align-self:center;color:var(--sb8-navy)!important}
+body.paid-search-page[data-sb8-editorial] .paid-hero h1{color:var(--sb8-navy)!important;font-family:'EB Garamond',Georgia,serif!important;font-weight:500!important;text-shadow:none!important;font-size:clamp(2.55rem,4.2vw,4.1rem)!important;line-height:1.05!important}
+body.paid-search-page[data-sb8-editorial] .paid-hero-copy>p{color:#4d5a60!important;text-shadow:none!important}
+body.paid-search-page[data-sb8-editorial] .paid-hero-copy :is(.paid-kicker,.bcbs-hero-secondary){color:var(--sb8-navy)!important}
+body.paid-search-page[data-sb8-editorial] .paid-hero-rule{background:var(--sb8-accent)!important}
+body.paid-search-page[data-sb8-editorial] .paid-hero-media{position:relative!important;grid-area:1/2;inset:auto!important;width:100%!important;height:100%!important;margin:0!important;overflow:hidden}
+body.paid-search-page[data-sb8-editorial] .paid-hero-media img{position:absolute!important;inset:0!important;width:100%!important;height:100%!important;object-fit:cover!important}
+body.paid-search-page[data-sb8-editorial] .paid-hero-actions .btn-primary{background:var(--sb8-navy)!important;color:var(--sb8-paper)!important;border-color:var(--sb8-navy)!important;border-radius:2px!important;min-height:46px}
+@media(max-width:700px){body.paid-search-page[data-sb8-editorial] .paid-hero{grid-template-columns:minmax(0,1fr)}body.paid-search-page[data-sb8-editorial] .paid-hero-copy{padding:28px 18px 26px!important}body.paid-search-page[data-sb8-editorial] .paid-hero h1{font-size:clamp(2.35rem,9vw,3.1rem)!important}body.paid-search-page[data-sb8-editorial] .paid-hero-media{grid-area:2/1;height:clamp(150px,45vw,240px)!important}}

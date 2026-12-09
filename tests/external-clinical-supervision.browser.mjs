@@ -17,16 +17,15 @@ for(const [engineName,engine] of Object.entries({chromium,firefox,webkit})){
    const link=p.locator('main a[href="external-clinical-supervision.html"]');assert.equal(await link.count(),1);
    await link.scrollIntoViewIfNeeded();await link.focus();assert.ok(await link.evaluate(e=>document.activeElement===e));await p.keyboard.press('Enter');
    await p.waitForURL(base+path,{waitUntil:'load'});
-   await p.waitForFunction(()=>document.querySelector('header.sb-global-header')&&document.getElementById('stonebridge-script-core'));
+   await p.waitForFunction(()=>document.querySelector('header.sb-global-header, header.sb8-header')&&document.getElementById('stonebridge-script-core'));
    await p.evaluate(()=>document.fonts.ready);
    assert.equal(await p.locator('main h1').count(),1);
    assert.equal(await p.locator('a[href*="/appointments/availability"]').count(),0);
    assert.equal(await p.locator('.sb-mobile-consultation-cta').count(),0);
-   assert.equal(await p.locator('header .header-cta a').getAttribute('href'),inquiry);
-   assert.equal(await p.locator('header .header-cta a').textContent(),'Inquire About External Supervision');
+   if(await p.locator('header.sb8-header').count()){const links=p.locator('header.sb8-header .header-action a,header.sb8-header .compact nav > a.button');assert.equal(await links.count(),2);for(const link of await links.all()){assert.equal(await link.getAttribute('href'),inquiry);assert.equal(await link.textContent(),'Inquire About External Supervision');}}else{assert.equal(await p.locator('header .header-cta a').getAttribute('href'),inquiry);assert.equal(await p.locator('header .header-cta a').textContent(),'Inquire About External Supervision');}
    assert.ok((await p.locator('main').innerText()).includes('$200 per hour'));
    assert.ok((await p.locator('main').innerText()).includes('Eligibility and applicable requirements must be confirmed before supervision begins'));
-   assert.equal(await p.locator('header nav a[href="for-clinicians.html"]').getAttribute('aria-current'),'page');
+   if(await p.locator('header.sb8-header').count()){const links=p.locator('header.sb8-header nav a[href="/for-clinicians.html"]');assert.equal(await links.count(),2);for(const link of await links.all())assert.equal(await link.getAttribute('aria-current'),'location');}else assert.equal(await p.locator('header nav a[href="for-clinicians.html"]').getAttribute('aria-current'),'page');
    const links=p.locator('main a[href="'+inquiry+'"]');assert.equal(await links.count(),2);
    for(const a of await links.all()){
     assert.ok(await a.isVisible());await a.scrollIntoViewIfNeeded();await a.focus();assert.ok(await a.evaluate(e=>document.activeElement===e));const b=await a.boundingBox();assert.ok(b&&b.width>0&&b.height>=44&&b.x>=-1&&b.x+b.width<=width+1);await a.evaluate(e=>e.blur());
