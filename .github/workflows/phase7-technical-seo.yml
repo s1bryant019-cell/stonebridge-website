@@ -1,0 +1,40 @@
+name: Phase 7 technical SEO — source and lab acceptance
+on:
+  pull_request:
+    paths:
+      - '**.html'
+      - 'sitemap.xml'
+      - 'vercel.json'
+      - 'tests/phase7-technical-seo*'
+      - '.github/workflows/phase7-technical-seo.yml'
+permissions:
+  contents: read
+jobs:
+  review:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.event.pull_request.head.sha }}
+          fetch-depth: 0
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - run: npm test
+      - run: |
+          npm install --no-save --no-package-lock playwright@1.64.1
+          npx playwright install --with-deps chromium
+      - run: |
+          mkdir -p phase7-seo-proof
+          git rev-parse HEAD > phase7-seo-proof/tested-commit.txt
+          git worktree add --detach /tmp/stonebridge-seo-baseline 09236214800066cab43584fe27b69a11da51a776
+          python3 -m http.server 8001 --bind 127.0.0.1 >/tmp/phase7-candidate.log 2>&1 &
+          python3 -m http.server 8002 --bind 127.0.0.1 --directory /tmp/stonebridge-seo-baseline >/tmp/phase7-baseline.log 2>&1 &
+          for i in $(seq 1 30); do curl -fsS http://127.0.0.1:8001/home-current.html >/dev/null && curl -fsS http://127.0.0.1:8002/home-current.html >/dev/null && break; sleep 1; done
+          node tests/phase7-technical-seo.browser.mjs
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: phase7-technical-seo-proof
+          path: phase7-seo-proof/
+          if-no-files-found: error

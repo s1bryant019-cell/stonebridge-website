@@ -206,6 +206,11 @@
       "source": "/fit-safety-check",
       "destination": "/new-clients.html",
       "permanent": false
+    },
+    {
+      "source": "/psychotherapy.html",
+      "destination": "/services.html",
+      "permanent": true
     }
   ]
 }

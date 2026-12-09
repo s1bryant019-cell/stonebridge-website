@@ -55,20 +55,29 @@ test("obsolete preload Link headers removed without losing unrelated caching and
 
 test("sitemap updates only substantively modified page entries", () => {
   const xml = read("sitemap.xml");
-  for (const path of ["/about.html", "/team.html", "/contact.html", "/new-clients"]) {
+  for (const path of ["/about.html", "/contact.html", "/new-clients"]) {
     const location = "https://stonebridgepsychgroup.com" + path;
     const index = xml.indexOf("<loc>" + location + "</loc>");
     assert.ok(index >= 0, path);
     assert.ok(xml.slice(index, index + 130).includes("<lastmod>2026-10-28</lastmod>"), path);
   }
-  for (const path of ["/", "/services.html", "/individual-therapy.html", "/group-therapy.html", "/fees-insurance.html"]) {
+  for (const path of ["/services.html", "/individual-therapy.html", "/group-therapy.html", "/fees-insurance.html"]) {
     const index = xml.indexOf("<loc>https://stonebridgepsychgroup.com" + path + "</loc>");
     assert.ok(index >= 0, path);
     assert.ok(xml.slice(index, index + 150).includes("<lastmod>2026-11-09</lastmod>"), path);
   }
-  for (const path of ["/team-founder.html", "/team-jasmine-wilson.html", "/portal.html"]) {
+  for (const path of ["/team-founder.html", "/portal.html"]) {
     const index = xml.indexOf("<loc>https://stonebridgepsychgroup.com" + path + "</loc>");
     assert.ok(index >= 0);
     assert.ok(xml.slice(index, index + 150).includes("<lastmod>2026-10-14</lastmod>"), path);
   }
+});
+
+// The owner-approved December phases supersede earlier sitemap modification dates only on affected pages.
+test("December Phase 7 sitemap dates reflect earlier substantive December changes",()=>{
+ const xml=read("sitemap.xml");
+ for(const route of ["/","/team.html","/team-jasmine-wilson.html","/couples-therapy.html","/family-therapy.html","/parent-support.html","/for-clinicians.html"]){
+  const loc="<loc>https://stonebridgepsychgroup.com"+route+"</loc>";
+  const i=xml.indexOf(loc);assert.ok(i>=0,route);assert.match(xml.slice(i,i+loc.length+65),/<lastmod>2026-12-08<\/lastmod>/);
+ }
 });
