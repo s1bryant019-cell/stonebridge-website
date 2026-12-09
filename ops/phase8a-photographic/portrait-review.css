@@ -1,0 +1,32 @@
+/* Phase 8A owner-review alternatives only. The approved homepage is not modified. */
+.home .portrait-review{padding:clamp(36px,4.2vw,60px) 0;min-height:0}
+.home .portrait-review .jasmine-spread{display:grid;align-items:center;gap:clamp(24px,3vw,40px);min-height:0;grid-auto-rows:auto}
+.home .portrait-review .jasmine-portrait{margin:0;width:100%;max-width:none;aspect-ratio:4/5;height:auto;min-height:0;max-height:none;position:relative;overflow:hidden;align-self:center}
+.home .portrait-review .jasmine-portrait img{position:absolute;inset:0;display:block;width:100%;height:100%;min-height:0;max-height:none;aspect-ratio:auto;object-fit:cover;object-position:50% 42%;filter:none;transform:none}
+.home .portrait-review .jasmine-copy{min-width:0;align-self:center}
+.home .portrait-review .jasmine-copy h2{font-size:clamp(2.2rem,3.2vw,3.2rem);overflow-wrap:normal}
+.home .portrait-review .jasmine-copy .actions{margin-top:20px;gap:10px 16px}
+.home .portrait-review .context-photo{position:relative;width:100%;height:auto;min-height:0;margin:0;aspect-ratio:3/4;align-self:center;overflow:hidden}
+.home .portrait-review .context-photo img{position:absolute;inset:0;display:block;width:100%;height:100%;min-height:0;max-height:none;aspect-ratio:auto;object-fit:cover;object-position:50% 50%}
+.home .portrait-a .jasmine-spread{grid-template-columns:minmax(0,1.05fr) minmax(0,1.22fr) minmax(0,.8fr)}
+.home .portrait-a .jasmine-portrait{grid-column:1;grid-row:1}
+.home .portrait-a .jasmine-copy{grid-column:2;grid-row:1}
+.home .portrait-a .context-photo{grid-column:3;grid-row:1}
+.home .portrait-b .jasmine-spread{grid-template-columns:minmax(0,390px) minmax(0,1fr);max-width:1000px;margin:auto;gap:clamp(32px,6vw,90px)}
+.home .portrait-b .jasmine-copy{max-width:570px}
+.home .portrait-b .jasmine-portrait{max-width:390px}
+@media(max-width:1000px) and (min-width:701px){
+ .home .portrait-a .jasmine-spread{grid-template-columns:minmax(0,.92fr) minmax(0,1.08fr);gap:18px 28px}
+ .home .portrait-a .jasmine-portrait{grid-column:1;grid-row:1 / 3;align-self:center}
+ .home .portrait-a .jasmine-copy{grid-column:2;grid-row:1;align-self:end}
+ .home .portrait-a .context-photo{grid-column:2;grid-row:2;aspect-ratio:2.3/1;align-self:start}
+ .home .portrait-b .jasmine-spread{grid-template-columns:minmax(0,.88fr) minmax(0,1.12fr);gap:36px}
+}
+@media(max-width:700px){
+ .home .portrait-review{padding:34px 0}
+ .home .portrait-a .jasmine-spread,.home .portrait-b .jasmine-spread{grid-template-columns:minmax(0,1fr);gap:24px;max-width:440px;margin:auto}
+ .home .portrait-a .jasmine-portrait,.home .portrait-b .jasmine-portrait{grid-column:1;grid-row:1;max-width:340px;justify-self:start}
+ .home .portrait-a .jasmine-copy,.home .portrait-b .jasmine-copy{grid-column:1;grid-row:2}
+ .home .portrait-a .context-photo{grid-column:1;grid-row:3;aspect-ratio:2.25/1}
+ .home .portrait-review .jasmine-copy h2{font-size:clamp(2rem,7.5vw,2.5rem)}
+}
