@@ -511,7 +511,7 @@
       var visual = window.visualViewport;
       var top = visual ? Math.max(0, visual.offsetTop) : 0;
       var bottom = visual ? Math.min(window.innerHeight, visual.offsetTop + visual.height) : window.innerHeight;
-      var header = document.querySelector('.site-header');
+      var header = document.querySelector('.sb8-header, .site-header');
       if (header) {
         var headerStyle = window.getComputedStyle(header);
         var headerRect = header.getBoundingClientRect();

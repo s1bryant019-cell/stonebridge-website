@@ -56,3 +56,14 @@ All success. No further owner approval needed to implement.
 
 ## Checkpoint 1
 Preserved source baseline and approved proposal branch. Shared production-intended grouped navigation module, semantic header template and scoped CSS extracted from approved photographic design. Next integrate into root routes with contextual CTA and existing functionality preservation; promote approved compositions without changing metadata, reconcile production substantive details, all 33 files accounted for. Do not treat foundation as completed page implementation. Review at desktop/tablet/mobile and test actual behavior. Avoid editing historical proposal files. No production deployment.
+
+## Checkpoint 2 — first production-route integration
+- about.html: grouped header installed; original main and footer verified byte-for-byte, contextual CTA preserved; full editorial implementation and validation still pending.
+- contact.html: grouped header installed; original main and footer verified byte-for-byte, contextual CTA preserved; full editorial implementation and validation still pending.
+- careers.html: grouped header installed; original main and footer verified byte-for-byte, contextual CTA preserved; full editorial implementation and validation still pending.
+- portal.html: grouped header installed; original main and footer verified byte-for-byte, contextual CTA preserved; full editorial implementation and validation still pending.
+- new-clients.html: grouped header installed; original main and footer verified byte-for-byte, contextual CTA preserved; full editorial implementation and validation still pending.
+- couples-therapy.html: grouped header installed; original main and footer verified byte-for-byte, contextual CTA preserved; full editorial implementation and validation still pending.
+- group-therapy.html: grouped header installed; original main and footer verified byte-for-byte, contextual CTA preserved; full editorial implementation and validation still pending.
+- assessment-report-support.html: grouped header installed; original main and footer verified byte-for-byte, contextual CTA preserved; full editorial implementation and validation still pending.
+Dedicated browser evidence checks four viewport widths, all dropdowns, keyboard Escape/focus return, founder-first links, contextual CTAs and header accessibility. Legacy tests may need architecture-aware selector updates; do not relax content, safety, availability, SEO, or actual keyboard contracts. Existing clinical copy, APIs, consultation form and pricing remain unchanged. No production authorization.
