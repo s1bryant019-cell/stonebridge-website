@@ -70,3 +70,16 @@ Dedicated browser evidence checks four viewport widths, all dropdowns, keyboard 
 
 ## Checkpoint 3 — regression diagnosis and architecture-aware correction
 Initial e31dd120: 9/17 workflows passed; 8 failed. Six fail at shared 13-test source/VM regression (flat menu expectations, exact old script cache, inquiry CTA count now desktop+compact, VM mock selector). Integrated visual acceptance also reports npm failures; Careers browser timed out on obsolete flat menu selector. Added grouped navigation contract preserving all expected routes and founder-first order, both contextual CTAs, exact current cache, actual current-page indicator, cross-engine keyboard and geometry checks; legacy assertions retained for not-yet migrated pages. VM mock selector updated to match production sticky-header selector (behavior untouched). No content, price, or policy changes. New runs required; not yet certified.
+
+## Checkpoint 4 — editorial clinical and information pages
+- services.html: grouped navigation and editorial split photographic opening, responsive source preservation, full-page screenshot evidence required.
+- adult-therapy.html: grouped navigation and editorial split photographic opening, responsive source preservation, full-page screenshot evidence required.
+- adolescent-therapy.html: grouped navigation and editorial split photographic opening, responsive source preservation, full-page screenshot evidence required.
+- individual-therapy.html: grouped navigation and editorial split photographic opening, responsive source preservation, full-page screenshot evidence required.
+- family-therapy.html: grouped navigation and editorial split photographic opening, responsive source preservation, full-page screenshot evidence required.
+- parent-support.html: grouped navigation and editorial split photographic opening, responsive source preservation, full-page screenshot evidence required.
+- fees-insurance.html: grouped navigation and editorial split photographic opening, responsive source preservation, full-page screenshot evidence required.
+- privacy-information.html: grouped navigation and editorial split photographic opening, responsive source preservation, full-page screenshot evidence required.
+- assessment.html: grouped navigation and editorial split photographic opening, responsive source preservation, full-page screenshot evidence required.
+- forensic.html: grouped navigation and editorial split photographic opening, responsive source preservation, full-page screenshot evidence required.
+Clinical Services now has six approved homepage clinical photographs paired with corresponding service descriptions. Adult and adolescent pages use their respective approved context photographs; Individual Therapy links use the two matching photographs, Family Therapy uses its original family context image alongside focus text. All existing main markup preserved except additional decorative figures; exact original main text, clinical availability, pricing, metadata, canonical routes, footer content and safety statements unchanged. Shared editorial sheet opt-in, no impact on approved Phase 8A proposals. No claim of final visual acceptance until actual rendered QA. Current migration: 18 active routes have grouped navigation, 10 have editorial treatments; remaining representative promotions and other pages outstanding.
