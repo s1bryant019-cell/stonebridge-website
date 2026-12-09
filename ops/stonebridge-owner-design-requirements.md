@@ -13,3 +13,7 @@ Deferred until Phase 11 receives explicit owner authorization. Establish a consi
 Phase 4's targeted availability CTA corrections are not a header redesign. Do not change header layout, shared navigation structure, logo, spacing, dimensions, breakpoint or sticky behavior for this assignment.
 
 Phase 5, Phase 10 and Phase 11 have not been initiated. Each requires separate explicit authorization.
+
+## Phase 5C owner-authorized Phase 11 requirements clarification
+
+Recorded December 8, 2026. Phase 5B's approved static header CTA reads "Professional Services Inquiry" while the runtime header reads "Inquire About External Supervision"; both point to the same service-specific email inquiry. The owner accepts recording this difference for Phase 11. Audit static/no-JavaScript and runtime labels, destinations, audience-specific navigation, accessible names, visibility, and keyboard behavior across all pages and breakpoints. Preserve intentional distinctions between patient, professional, founder-referral and availability routes. Phase 5C uses "Request Clinical Consultation" with the existing consultation email in both static and runtime states; no broader header redesign is authorized. Preserve the previously approved Phase 5A and 5B pages unchanged. Phase 10 clinical availability reconciliation remains deferred and must not alter founder-first hierarchy. Phase 11 remains the highest design priority when separately authorized.

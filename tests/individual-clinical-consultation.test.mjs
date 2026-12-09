@@ -1,0 +1,21 @@
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import {readFileSync} from 'node:fs';
+const read=p=>readFileSync(new URL('../'+p,import.meta.url),'utf8');
+const page='individual-clinical-consultation.html',h=read(page),main=h.match(/<main\b[\s\S]*?<\/main>/)[0];
+const inquiry='mailto:info@stonebridgepsychgroup.com?subject=Individual%20Clinical%20Consultation%20Inquiry';
+test('Phase 5C professional consultation scope, advisory boundaries, fee, safeguards and SEO',()=>{
+ for(const phrase of ['Individual Clinical Consultation','$200 per hour','mental health professionals','applicable scope of practice','Dr. Stephen W. Bryant','complex clinical presentations','case formulation','diagnostic considerations','treatment planning','relational dynamics','clinical reasoning','therapeutic decision-making','clinical risk considerations','ethical and professional questions','does not establish a formal supervisory relationship, transfer responsibility for treatment, or constitute direct psychotherapy or an independent patient evaluation','The requesting clinician retains professional responsibility for clinical decisions, patient care','retains responsibility for documentation, applicable ethical obligations','Consultation is not emergency clinical coverage','professional role, general consultation needs, and anticipated scope','Please do not submit identifiable patient information or confidential records through ordinary email','Appropriate secure transfer arrangements must be established'])assert.ok(main.includes(phrase),phrase);
+ assert.equal((main.match(/<h1\b/g)||[]).length,1);
+ assert.deepEqual([...new Set(main.match(/\$\d+[\d,.]*/g))],['$200']);
+ assert.doesNotMatch(main,/subscription|discount|minimum commitment|package|therapyportal\.com|<form\b|Request an Appointment/i);
+ assert.equal(main.split('href="'+inquiry+'">Request Clinical Consultation</a>').length-1,2);
+ assert.ok(h.match(/<header\b[\s\S]*?<\/header>/)[0].includes('href="'+inquiry+'">Request Clinical Consultation</a>'));
+ assert.ok(h.includes('rel="canonical" href="https://stonebridgepsychgroup.com/'+page+'"'));
+ assert.ok(h.includes('property="og:url" content="https://stonebridgepsychgroup.com/'+page+'"'));
+ assert.ok(read('sitemap.xml').includes('https://stonebridgepsychgroup.com/'+page));
+ const hub=read('for-clinicians.html').match(/<article class="clinicians-service-row hub-service" id="clinical-consultation"[\s\S]*?<\/article>/)[0];
+ assert.ok(hub.includes('href="'+page+'"'));assert.ok(hub.includes('href="'+inquiry+'">Request Clinical Consultation</a>'));
+ assert.ok(read('script.js').includes("var individualConsultation = page === '"+page+"'"));
+ assert.ok(read('ops/stonebridge-owner-design-requirements.md').includes('static/no-JavaScript and runtime labels'));
+});

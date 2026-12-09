@@ -18,7 +18,7 @@
     if (page === 'fees-insurance.html') return 'fees';
     if (page === 'contact.html') return 'new-clients';
     if (page === 'forensic.html') return 'forensic';
-    if (page === 'for-clinicians.html' || page === 'assessment-report-support.html' || page === 'external-clinical-supervision.html') return 'professionals';
+    if (page === 'for-clinicians.html' || page === 'assessment-report-support.html' || page === 'external-clinical-supervision.html' || page === 'individual-clinical-consultation.html') return 'professionals';
     if (page === 'careers.html' || page === 'careers') return 'careers';
     if (page === 'portal.html') return 'portal';
     return '';
@@ -94,11 +94,12 @@
     var founder = page === 'team-founder.html';
     var reportSupport = page === 'assessment-report-support.html';
     var externalSupervision = page === 'external-clinical-supervision.html';
-    var professional = page === 'for-clinicians.html' || reportSupport || externalSupervision;
+    var individualConsultation = page === 'individual-clinical-consultation.html';
+    var professional = page === 'for-clinicians.html' || reportSupport || externalSupervision || individualConsultation;
     var availabilityInquiry = isAvailabilityInquiryPage(page);
     header.querySelectorAll('.header-cta a, .home-header-cta a').forEach(function (link) {
-      link.textContent = externalSupervision ? 'Inquire About External Supervision' : professional ? 'Professional Services Inquiry' : founder ? 'Explore Care at Stonebridge' : group ? 'Request a Group Consultation' : availabilityInquiry ? 'Inquire About Availability' : 'Request an Appointment';
-      link.href = externalSupervision ? 'mailto:info@stonebridgepsychgroup.com?subject=External%20Clinical%20Supervision%20Inquiry' : reportSupport ? 'mailto:info@stonebridgepsychgroup.com?subject=Assessment%20Report%20Support%20Inquiry' : professional ? 'mailto:info@stonebridgepsychgroup.com?subject=Professional%20Services%20Inquiry' : founder ? 'team.html#clinicians' : group ? 'contact.html?service=teen-group#inquiry-form' : availabilityInquiry ? 'contact.html#inquiry-form' : 'https://www.therapyportal.com/p/stonebridge60634/appointments/availability/';
+      link.textContent = individualConsultation ? 'Request Clinical Consultation' : externalSupervision ? 'Inquire About External Supervision' : professional ? 'Professional Services Inquiry' : founder ? 'Explore Care at Stonebridge' : group ? 'Request a Group Consultation' : availabilityInquiry ? 'Inquire About Availability' : 'Request an Appointment';
+      link.href = individualConsultation ? 'mailto:info@stonebridgepsychgroup.com?subject=Individual%20Clinical%20Consultation%20Inquiry' : externalSupervision ? 'mailto:info@stonebridgepsychgroup.com?subject=External%20Clinical%20Supervision%20Inquiry' : reportSupport ? 'mailto:info@stonebridgepsychgroup.com?subject=Assessment%20Report%20Support%20Inquiry' : professional ? 'mailto:info@stonebridgepsychgroup.com?subject=Professional%20Services%20Inquiry' : founder ? 'team.html#clinicians' : group ? 'contact.html?service=teen-group#inquiry-form' : availabilityInquiry ? 'contact.html#inquiry-form' : 'https://www.therapyportal.com/p/stonebridge60634/appointments/availability/';
       if (!group && !founder && !professional && !availabilityInquiry) link.setAttribute('rel', 'noreferrer');
       else link.removeAttribute('rel');
       link.removeAttribute('data-new-client-link');
