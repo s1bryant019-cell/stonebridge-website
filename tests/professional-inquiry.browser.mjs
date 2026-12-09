@@ -39,6 +39,7 @@ for(const [engineName,engine] of Object.entries({chromium,firefox,webkit})){
    assert.equal(await p.locator('header .header-cta a').getAttribute('href'),mail('Professional Services Inquiry'));
    assert.equal(await p.locator('a[href*="/appointments/availability"]').count(),0);assert.equal(await p.locator('.sb-mobile-consultation-cta').count(),0);
    assert.equal(await p.locator('input[type=file],form [name],form button[type=submit]').count(),0);
+   await p.waitForFunction(()=>document.getElementById('pi-service').value==='external-supervision'&&!document.getElementById('pi-supervision').hidden);
    assert.ok(await p.locator('#pi-supervision').isVisible());assert.ok(!(await p.locator('#pi-education').isVisible()));
    await p.locator('#pi-pathway').selectOption('Counselor licensure pathway');
    await p.locator('#pi-service').selectOption('organization');
