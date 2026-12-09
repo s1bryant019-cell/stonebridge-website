@@ -80,8 +80,7 @@ test("general patient pages link directly to available appointments, preserving 
   for (const page of [
     "index.html", "home-current.html", "about.html", "team.html",
     "team-jasmine-wilson.html", "services.html",
-    "individual-therapy.html", "couples-therapy.html", "family-therapy.html",
-    "parent-support.html", "new-clients.html",
+    "individual-therapy.html", "new-clients.html",
     "bcbs-therapy-illinois.html", "adolescent-therapy-illinois.html",
     "trauma-therapy-illinois.html"
   ]) {
@@ -156,4 +155,13 @@ test("complete forensic fees and engagement terms live on the forensic page, not
   assert.match(schedule, /Courtroom expert testimony/);
   assert.doesNotMatch(schedule, /therapyportal\.com/);
   assert.match(forensic, /Do not send confidential clinical records/);
+});
+
+test("unconfirmed modalities route exclusively through existing availability inquiry",()=>{
+ for(const page of ["couples-therapy.html","family-therapy.html","parent-support.html"]){
+  const html=read(page);
+  assert.ok(!html.includes(PORTAL+"appointments/availability/"),page);
+  assert.match(html,/href="contact\.html#inquiry-form">Inquire About Availability/);
+  assert.match(html,/Clinician availability and clinical fit must be confirmed before scheduling/);
+ }
 });

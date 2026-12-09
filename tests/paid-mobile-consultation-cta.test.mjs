@@ -50,7 +50,10 @@ function renderCTA({ path = "/bcbs-therapy-illinois", search = "", existing = fa
   };
   document.documentElement = { scrollTop: 0 };
   document.activeElement = null;
-  const code = source.slice(begin, end) + "\nensureMobileConsultationCTA();";
+  const helperStart=source.indexOf("  function isAvailabilityInquiryPage(page) {");
+  const helperEnd=source.indexOf("  function configureHeaderAccess(header) {",helperStart);
+  assert.ok(helperStart>=0&&helperEnd>helperStart);
+  const code = source.slice(helperStart,helperEnd)+source.slice(begin, end) + "\nensureMobileConsultationCTA();";
   runInNewContext(code, {
     window, document,
     pageName() { return path.split("/").pop().toLowerCase() || "index.html"; }
@@ -93,7 +96,6 @@ test("ordinary psychotherapy pages and both New Clients URL forms open appointme
   for (const path of [
     "/", "/index.html", "/about.html", "/team.html",
     "/team-jasmine-wilson.html", "/services.html", "/individual-therapy.html",
-    "/couples-therapy.html", "/family-therapy.html", "/parent-support.html",
     "/fees-insurance.html", "/new-clients.html", "/new-clients"
   ]) {
     expectPortalCTA(renderCTA({ path }));
@@ -123,4 +125,13 @@ test("existing sticky CTA is never duplicated", () => {
   const result = renderCTA({ path: "/index.html", existing: true });
   assert.equal(result.created.length, 0);
   assert.equal(result.classes.length, 0);
+});
+test("three unconfirmed modalities use availability inquiry rather than direct booking",()=>{
+ for(const path of ["/couples-therapy.html","/family-therapy.html","/parent-support.html"]){
+  const r=renderCTA({path,search:"?gclid=123"});
+  assert.equal(r.created.length,1);
+  assert.equal(r.created[0].href,"contact.html#inquiry-form");
+  assert.equal(r.created[0].textContent,"Inquire About Availability");
+  assert.equal(r.created[0]["aria-label"],"Inquire About Availability");
+ }
 });

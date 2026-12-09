@@ -11,19 +11,16 @@ test("every HTML page loads the current sticky-visibility script with targeted c
   assert.ok(paths.length >= 24);
   for (const path of paths) {
     const found = read(path).match(/src="script\.js\?v=([^"]+)"/g) ?? [];
-    const version = path === "for-clinicians.html" ? "20261208navphase2-hubphase3" : "20261208navphase2";
+    const version = path === "for-clinicians.html" ? "20261208navphase2-hubphase3" : ["couples-therapy.html","family-therapy.html","parent-support.html"].includes(path) ? "20261208navphase2-availabilityphase4" : "20261208navphase2";
     assert.deepEqual(found, ['src="script.js?v=' + version + '"'], path);
     assert.ok(read(path).includes('<main'), path + " main present");
   }
 });
 
-test("five service and about pages offer one quiet optional consultation text link beside final appointment CTA", () => {
+test("available individual therapy and about pages retain the optional consultation link beside booking", () => {
   for (const [path, section] of [
     ["about.html", "about-cta"],
-    ["individual-therapy.html", "individual-cta"],
-    ["couples-therapy.html", "couples-cta"],
-    ["family-therapy.html", "family-cta"],
-    ["parent-support.html", "parent-cta"]
+    ["individual-therapy.html", "individual-cta"]
   ]) {
     const html = read(path);
     const start = html.indexOf('<section class="' + section + '">');
@@ -72,4 +69,18 @@ test("BCBS coverage details include Medicare Advantage consistently", () => {
   }
   assert.match(page, /Medicare Advantage/);
   assert.doesNotMatch(page, /BCBS(?:IL| Illinois) commercial plans/i);
+});
+
+test("owner-approved three inquiry-only pages have exact availability copy and no booking bypass",()=>{
+  for(const [path,service] of [["couples-therapy.html","couples therapy"],["family-therapy.html","family therapy"],["parent-support.html","parent support"]]){
+    const h=read(path);
+    assert.doesNotMatch(h,/Accepting new clients|Request an Appointment/i);
+    assert.ok(!h.includes(portal),path);
+    assert.equal(h.split('href="contact.html#inquiry-form">Inquire About Availability</a>').length-1,3,path);
+    assert.ok(h.includes('<span class="sb-utility-strip__item">Inquire About Availability</span>'));
+    assert.ok(h.includes('Please inquire about '+service+' availability. Clinician availability and clinical fit must be confirmed before scheduling. An inquiry does not confirm an appointment.'));
+    assert.ok(h.includes('Request a free 10–15 minute consultation to discuss availability, clinical fit, and possible next steps.'));
+    assert.ok(h.includes('href="fees-insurance.html"'));
+    assert.doesNotMatch(h,/href="contact.html\?service=/);
+  }
 });

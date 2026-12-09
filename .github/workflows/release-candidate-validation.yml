@@ -6,6 +6,7 @@ on:
       - '**/*.css'
       - 'ops/capture-integrated-acceptance.mjs'
       - 'ops/release-candidate-crossbrowser.mjs'
+      - 'tests/practice-centered-acquisition.browser.mjs'
       - '.github/workflows/release-candidate-validation.yml'
   workflow_dispatch:
 permissions:
@@ -74,6 +75,9 @@ jobs:
           exit 1
       - name: Integrated 52-scan axe, all changed full-page screenshots and six-phone CTA visibility
         run: node ops/capture-integrated-acceptance.mjs
+      - name: Phase 4 responsive inquiry, clinician ordering, hours and accessibility acceptance
+        if: github.event.pull_request.number == 85
+        run: node tests/practice-centered-acquisition.browser.mjs
       - name: Chromium, Firefox and WebKit 234-check cross-browser matrix
         run: node ops/release-candidate-crossbrowser.mjs
       - name: Cross-browser keyboard, two-path focus, and no-submission form validation
@@ -97,6 +101,8 @@ jobs:
         uses: actions/upload-artifact@v4
         with:
           name: stonebridge-final-candidate-browsers-and-sha
-          path: release-candidate-proof/
+          path: |
+            release-candidate-proof/
+            phase4-proof/
           retention-days: 30
           if-no-files-found: warn

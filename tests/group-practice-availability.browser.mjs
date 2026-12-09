@@ -55,13 +55,13 @@ try {
     assert.equal(await href('.header-cta a'),'team.html#clinicians');
     assert.equal(await href('.sb-mobile-consultation-cta'),'team.html#clinicians');
     await shot('founder');
-    for (const label of ['Explore Care at Stonebridge','Explore Professional Services','Client Portal']) {
+    for (const label of ['Meet Jasmine Wilson','Explore Our Clinicians','Explore Professional Services','Explore Forensic Services','Client Portal']) {
       assert.equal(await page.locator('section[aria-labelledby="founder-psychotherapy-availability-title"]').getByRole('link',{name:label,exact:true}).isVisible(),true);
     }
     assert.equal(await page.locator('main').getByText('Psychotherapy Caseload Currently Full',{exact:true}).count(),2);
     assert.equal(await page.locator('body').evaluate(e=>e.scrollWidth <= innerWidth+1),true,'founder horizontal overflow');
     await shot('founder');
-    await page.locator('section[aria-labelledby="founder-psychotherapy-availability-title"]').getByRole('link',{name:'Explore Care at Stonebridge',exact:true}).click();
+    await page.locator('section[aria-labelledby="founder-psychotherapy-availability-title"]').getByRole('link',{name:'Explore Our Clinicians',exact:true}).click();
     await page.waitForURL('**/team.html#clinicians');
     assert.equal(await page.locator('[data-clinician="bryant"]').isVisible(),true);
     assert.equal(await page.locator('[data-clinician="wilson"]').isVisible(),true);

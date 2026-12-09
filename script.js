@@ -72,6 +72,12 @@
     });
   }
 
+  // Availability is confirmed through consultation for these three modalities.
+  // Keep this separate from header layout, navigation, and clinician ordering.
+  function isAvailabilityInquiryPage(page) {
+    return ['couples-therapy.html', 'family-therapy.html', 'parent-support.html'].indexOf(page) !== -1;
+  }
+
   function configureHeaderAccess(header) {
     if (!header) return;
     var page = pageName();
@@ -87,10 +93,11 @@
     var group = page === 'group-therapy.html';
     var founder = page === 'team-founder.html';
     var professional = page === 'for-clinicians.html';
+    var availabilityInquiry = isAvailabilityInquiryPage(page);
     header.querySelectorAll('.header-cta a, .home-header-cta a').forEach(function (link) {
-      link.textContent = professional ? 'Professional Services Inquiry' : founder ? 'Explore Care at Stonebridge' : group ? 'Request a Group Consultation' : 'Request an Appointment';
-      link.href = professional ? 'mailto:info@stonebridgepsychgroup.com?subject=Professional%20Services%20Inquiry' : founder ? 'team.html#clinicians' : group ? 'contact.html?service=teen-group#inquiry-form' : 'https://www.therapyportal.com/p/stonebridge60634/appointments/availability/';
-      if (!group && !founder && !professional) link.setAttribute('rel', 'noreferrer');
+      link.textContent = professional ? 'Professional Services Inquiry' : founder ? 'Explore Care at Stonebridge' : group ? 'Request a Group Consultation' : availabilityInquiry ? 'Inquire About Availability' : 'Request an Appointment';
+      link.href = professional ? 'mailto:info@stonebridgepsychgroup.com?subject=Professional%20Services%20Inquiry' : founder ? 'team.html#clinicians' : group ? 'contact.html?service=teen-group#inquiry-form' : availabilityInquiry ? 'contact.html#inquiry-form' : 'https://www.therapyportal.com/p/stonebridge60634/appointments/availability/';
+      if (!group && !founder && !professional && !availabilityInquiry) link.setAttribute('rel', 'noreferrer');
       else link.removeAttribute('rel');
       link.removeAttribute('data-new-client-link');
       link.removeAttribute('data-conversion-event');
@@ -599,8 +606,10 @@
     cta.className = 'sb-mobile-consultation-cta';
     cta.href = 'https://www.therapyportal.com/p/stonebridge60634/appointments/availability/';
     if (page === 'team-founder.html') cta.href = 'team.html#clinicians';
-    if (page !== 'team-founder.html') cta.rel = 'noreferrer';
-    cta.textContent = page === 'team-founder.html' ? 'Explore Care at Stonebridge' : 'Request an Appointment';
+    var availabilityInquiry = isAvailabilityInquiryPage(page);
+    if (availabilityInquiry) cta.href = 'contact.html#inquiry-form';
+    if (page !== 'team-founder.html' && !availabilityInquiry) cta.rel = 'noreferrer';
+    cta.textContent = page === 'team-founder.html' ? 'Explore Care at Stonebridge' : availabilityInquiry ? 'Inquire About Availability' : 'Request an Appointment';
     cta.setAttribute('aria-label', cta.textContent);
     // Never forward advertising identifiers or healthcare information to TherapyPortal.
     document.body.appendChild(cta);
