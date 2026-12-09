@@ -20,3 +20,6 @@ The photographic workflow captures full page and viewport comparisons against pr
 
 ## Approval boundary
 Alternative A and the discreet imagery language are approved. Other overall design acceptance remains pending. Earlier portrait studies and earlier design folders remain historical evidence only. No new alternatives, broad redesign, scheduling reconciliation or marketing. All Phase 8B/8C content, accessibility, SEO and production validation gates remain.
+
+## Historical portrait regression baseline correction
+The historical A/B comparison uses the byte-for-byte homepage fixture from commit 0dfac6aab636efdff2df74f816e85da8026de058 (Git blob b7c5a5a355b64da7435a1b795ab7fc59376da84e), served only through Playwright interception. Its unrelated markup, founder geometry, portrait ratio, original image dimensions, compact section height, overflow, image, browser error and axe assertions are unchanged. The controlling homepage must equal archived Alternative A with exactly the three owner-approved copy substitutions (hero introduction, removed inline note, footer clarification). No approved design files are modified by this correction. The separate photographic workflow remains the controlling five-page visual validation.
