@@ -32,3 +32,6 @@ Same profile architecture with four restrained disclosure groups; essential clin
 
 ## Structural consolidation review
 Six founder sections and five Jasmine sections, shared clinical/practical/background compositions, visible book presentation, original photography and compact closing. No independent clinical methods band or scope strip. The browser workflow includes the preceding candidate as exact fixtures, captures actual full-page comparisons at 1440/768/390, and writes structure-comparison.json with default/expanded heights, visible/expandable words, major sections, and viewport equivalents (900px test viewport). Final owner acceptance remains pending. PR #94 draft/unmerged.
+
+## Clinician editorial comparison
+Refined internal hierarchy without changing accepted structure, hero, book/closing layouts or other proposals. Evidence includes editorial-before and editorial-expanded captures, section-level expanded captures, and editorial-comparison.json; compare at 1440, 768, 390 and test 1280/320. Prior reference c38bf316a71ad902ba29c78cf22cb4ba6618a669. Owner review remains pending; PR #94 draft/unmerged.
