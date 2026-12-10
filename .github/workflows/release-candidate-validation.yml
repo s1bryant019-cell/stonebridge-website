@@ -5,6 +5,7 @@ on:
       - '**/*.html'
       - '**/*.css'
       - 'ops/capture-integrated-acceptance.mjs'
+      - 'ops/phase11-audit-acceptance.mjs'
       - 'ops/release-candidate-crossbrowser.mjs'
       - 'tests/practice-centered-acquisition.browser.mjs'
       - '.github/workflows/release-candidate-validation.yml'
