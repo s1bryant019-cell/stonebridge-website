@@ -1583,6 +1583,14 @@ body.fees-page .fees-policy-list + .fees-professional-note .btn {
 body.fees-page .fee-table td:last-child{font-variant-numeric:tabular-nums}
 @media(max-width:760px){body.fees-page .fee-table-wrap{overflow:visible!important}body.fees-page .fee-table{display:table!important;table-layout:fixed;width:100%!important;min-width:0!important;border-collapse:collapse!important}body.fees-page .fee-table thead{display:table-header-group!important;position:static!important;width:auto!important;height:auto!important;margin:0!important;overflow:visible!important;clip:auto!important;white-space:normal!important}body.fees-page .fee-table tbody{display:table-row-group!important}body.fees-page .fee-table tr{display:table-row!important;border:0!important;background:transparent!important}body.fees-page .fee-table th,body.fees-page .fee-table td{display:table-cell!important;padding:10px 6px!important;white-space:normal!important;border-bottom:1px solid var(--fees-line)!important;vertical-align:top!important;overflow-wrap:anywhere;font-size:.84rem!important;line-height:1.45!important}body.fees-page .fee-table th:first-child{width:50%}body.fees-page .fee-table th:nth-child(2){width:27%}body.fees-page .fee-table th:nth-child(3){width:23%}body.fees-page .fee-table td:first-child{padding-bottom:10px!important;margin:0!important}body.fees-page .fee-table td:nth-child(2){font-size:.8rem!important}body.fees-page .fee-table td:nth-child(3){font-size:1rem!important;text-align:right!important}body.fees-page .fee-table td::before{content:none!important;display:none!important}}
 </style>
+<style id="r02-fee-heading">
+body.fees-page .fee-table th:last-child{text-align:right!important}
+@media(max-width:760px){
+ body.fees-page .fee-table thead th{font-size:.84rem!important;line-height:1.35!important;letter-spacing:.01em!important;text-transform:none!important;overflow-wrap:normal!important;word-break:normal!important;hyphens:none!important}
+ body.fees-page .fee-table-wrap{overflow-x:auto!important}
+ body.fees-page .fee-table{min-width:19rem!important}
+}
+</style>
 </head>
 
 <body class="fees-page" data-static-hero-system="true" data-sb8-editorial="true">
@@ -1671,12 +1679,12 @@ body.fees-page .fee-table td:last-child{font-variant-numeric:tabular-nums}
 
           <div class="fee-table-wrap" role="region" aria-label="Standard fee schedule" tabindex="0">
             <table class="fee-table">
-            <caption class="visually-hidden">Standard fees for Stonebridge services</caption>
+            <caption class="visually-hidden">Standard fees and typical durations for Stonebridge services</caption>
             <thead>
               <tr>
                 <th scope="col">Service</th>
-                <th scope="col">Typical duration</th>
-                <th scope="col">Standard fee</th>
+                <th scope="col">Duration</th>
+                <th scope="col">Fee</th>
               </tr>
             </thead>
             <tbody>
