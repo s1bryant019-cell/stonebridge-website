@@ -14,7 +14,7 @@ permissions:
 jobs:
   verify:
     runs-on: ubuntu-latest
-    timeout-minutes: 25
+    timeout-minutes: 45
     steps:
       - name: Check out exact PR head commit and base history
         uses: actions/checkout@v4
@@ -73,6 +73,8 @@ jobs:
             sleep 1
           done
           exit 1
+      - name: External audit breakpoint, responsive image and comparative performance evidence
+        run: node ops/phase11-audit-acceptance.mjs
       - name: Integrated 52-scan axe, all changed full-page screenshots and six-phone CTA visibility
         run: node ops/capture-integrated-acceptance.mjs
       - name: Phase 4 responsive inquiry, clinician ordering, hours and accessibility acceptance

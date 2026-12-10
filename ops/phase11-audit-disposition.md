@@ -1,0 +1,27 @@
+# Final external-audit implementation disposition
+
+Controlling baseline: 726aebe9911b4db23960baeb967d8b2a9f8c0c89 (Vercel production dpl_CaYF1i4XAMdTvgEeusbBVSbLYhBq, READY). Audit source was older d1f95ae. Phase 9 remains closed; no clinical policy changes authorized. Phase 10 account reconciliation is documented separately.
+
+The following are source-level implementation dispositions, not a declaration of browser or production acceptance. Exact-head evidence is retained by the release-candidate workflows. Do not merge unless mandatory checks and actual rendered acceptance are satisfied.
+
+| ID | Source disposition |
+|---|---|
+| SB-01 | services.html and group-therapy.html: preserve inline padding ownership, reconcile width. |
+| SB-02 | contact.html: retain accepted 84px mobile offset; tablet and desktop offsets 93/103px; larger disclosure target. |
+| SB-03 | phase8b-approved-routes.css: viewport-aware centered hero rail; decouple sizing from navigation breakpoint. |
+| SB-04 | team.html: founder-first concise availability overview at #clinicians, retain full profiles. |
+| SB-05 | team-jasmine-wilson.html: correct punctuation spacing. |
+| SB-06 | home mirrors and approved-routes CSS: narrow supporting media rows, preserve lead stories. |
+| SB-07 | Original authentic photographs preserved; responsive encoded derivatives and lazy below-fold portraits. See phase11-image-encoding-evidence.csv. |
+| SB-08 | Adult and adolescent therapy use existing approved service-specific landscape images, individual therapy retains the approved sofa image. |
+| SB-09 | Both profiles: name, availability, appropriate action, portrait, introduction on mobile; preserve desktop canvas. |
+| SB-10 | Six service teasers, six semantic links, whole teaser pointer targets. |
+| SB-11 | fees-insurance.html: semantic compact mobile table; fees unchanged. |
+| SB-12 | Both home mirrors: factual trust-strip information; appointment primary, optional consultation retained. |
+| SB-13 | new-clients.html: concise opening and prioritized choices before imagery on narrow screens. |
+| SB-14 | Interior and campaign footers: consistent Care / Practice / Connect groups, existing destinations and notices retained. |
+| SB-15 | Owner-directed retention of homepage quotation and existing Fees/About bridge imagery. No removal or transfer. |
+| SB-16 | Responsive split-hero hints; original asset fallbacks retained. |
+| Group layout stability | script.js: recognize existing static utility strip and avoid moving Lobby section above it; measured CLS acceptance remains required. |
+
+The one-time image job generated 24 derivatives from five source photographs; its workflow was removed in the generation commit. No runtime dependency introduced. The new targeted acceptance script produces local baseline/candidate evidence, breakpoint sweep, overflow checks and comparable mobile performance samples. External clinical destinations are never activated; external requests other than fonts are blocked in this targeted diagnostic. Lab metrics are not field CWV. Candidate is not yet deployed.
