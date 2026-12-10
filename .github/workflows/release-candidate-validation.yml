@@ -7,6 +7,8 @@ on:
       - 'ops/capture-integrated-acceptance.mjs'
       - 'ops/phase11-audit-acceptance.mjs'
       - 'ops/updated-audit-acceptance.mjs'
+      - 'ops/sitewide-maintenance-acceptance.mjs'
+      - 'phase8b-navigation.js'
       - 'ops/release-candidate-crossbrowser.mjs'
       - 'tests/practice-centered-acquisition.browser.mjs'
       - '.github/workflows/release-candidate-validation.yml'
@@ -75,6 +77,8 @@ jobs:
             sleep 1
           done
           exit 1
+      - name: W-01–W-07 shared-component rendered acceptance
+        run: node ops/sitewide-maintenance-acceptance.mjs
       - name: Seven updated audit findings — targeted rendered acceptance
         run: node ops/updated-audit-acceptance.mjs
       - name: Integrated 52-scan axe, all changed full-page screenshots and six-phone CTA visibility
