@@ -1,0 +1,35 @@
+name: Phase 11 one-time approved image encoding (isolated branch only)
+on:
+  push:
+    branches: [ops/phase11-performance-correction]
+    paths: [ops/phase11-encode-audit-images.py, .github/workflows/phase11-one-time-image-encoding.yml]
+permissions:
+  contents: write
+concurrency:
+  group: phase11-isolated-encoding
+  cancel-in-progress: false
+jobs:
+  encode:
+    if: github.repository == 's1bryant019-cell/stonebridge-website' && github.ref == 'refs/heads/ops/phase11-performance-correction'
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          ref: ${{ github.sha }}
+          persist-credentials: true
+      - name: Prepare one-time encoding utility
+        run: python3 -m pip install --disable-pip-version-check 'Pillow==11.3.0'
+      - name: Encode exact approved assets and check output
+        run: python3 ops/phase11-encode-audit-images.py
+      - name: Commit only generated derivatives, responsive markup and evidence to isolated branch
+        shell: bash
+        run: |
+          set -euo pipefail
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git add -- founder-environmental-*.webp jasmine-wilson-headshot-*.webp bcbs-acquisition-hero-*.webp adolescent-acquisition-hero-*.webp trauma-acquisition-hero-*.webp ops/phase11-image-encoding-evidence.csv index.html home-current.html team.html team-founder.html team-jasmine-wilson.html bcbs-therapy-illinois.html adolescent-therapy-illinois.html trauma-therapy-illinois.html adult-therapy.html adolescent-therapy.html
+          git rm -- .github/workflows/phase11-one-time-image-encoding.yml
+          git diff --cached --stat
+          git commit -m 'Phase 11: encode original approved photographs and install responsive sources; remove one-time job'
+          git push origin HEAD:refs/heads/ops/phase11-performance-correction
