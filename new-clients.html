@@ -47,7 +47,25 @@
   <link rel="stylesheet" href="/phase8b-navigation.css?v=20261209b1">
   <link rel="stylesheet" href="/phase8b-editorial.css?v=20261209b2">
 <style id="sb13-compact-new-clients">
-@media(max-width:700px){html body.new-client-access-page[data-sb8-editorial] main{display:flex;flex-direction:column}html body.new-client-access-page[data-sb8-editorial] main .access-hero.sb-standard-hero{display:contents!important}html body.new-client-access-page[data-sb8-editorial] main .access-hero-copy.sb-standard-hero-copy{order:0;min-height:0!important;padding:24px 20px 16px!important;background:var(--sb8-cream)}html body.new-client-access-page[data-sb8-editorial] main .access-template-section{order:1;padding-block:18px!important}html body.new-client-access-page[data-sb8-editorial] main .access-hero-media.sb-standard-hero-media{order:2;height:150px!important;margin:0!important}html body.new-client-access-page[data-sb8-editorial] main>.sb-utility-strip{order:3}body.new-client-access-page .access-path-row{padding-block:12px}body.new-client-access-page .access-path-row .btn{min-height:44px}}
+/* Keep the original desktop photographic treatment. On mobile only, the
+   display:contents hero has no positioning box; its legacy overlay must
+   not escape into the decision pathways. */
+@media(max-width:700px){
+ html body.new-client-access-page[data-sb8-editorial] main{display:flex;flex-direction:column}
+ html body.new-client-access-page[data-sb8-editorial] main .access-hero.sb-standard-hero{display:contents!important}
+ html body.new-client-access-page[data-sb8-editorial] main .access-hero.sb-standard-hero::before,
+ html body.new-client-access-page[data-sb8-editorial] main .access-hero.sb-standard-hero::after{display:none!important;content:none!important}
+ html body.new-client-access-page[data-sb8-editorial] main .access-hero-copy.sb-standard-hero-copy{order:0;box-sizing:border-box;width:100%!important;min-height:0!important;padding:24px 20px 16px!important;margin:0!important;background:#f4ede3;color:#102e46!important;position:relative;z-index:auto}
+ html body.new-client-access-page[data-sb8-editorial] main .access-hero-copy h1{color:#102e46!important;text-shadow:none!important}
+ html body.new-client-access-page[data-sb8-editorial] main .access-hero-copy .access-kicker{color:#785b35!important}
+ html body.new-client-access-page[data-sb8-editorial] main .access-hero-copy>p{color:#4d5a60!important}
+ html body.new-client-access-page[data-sb8-editorial] main .access-hero-copy>p a{color:#102e46!important;text-decoration:underline}
+ html body.new-client-access-page[data-sb8-editorial] main .access-template-section{order:1;padding-block:18px!important}
+ html body.new-client-access-page[data-sb8-editorial] main .access-hero-media.sb-standard-hero-media{order:2;position:relative!important;inset:auto!important;width:100%!important;height:150px!important;min-height:150px!important;flex:0 0 150px;margin:0!important;z-index:auto;overflow:hidden}
+ html body.new-client-access-page[data-sb8-editorial] main>.sb-utility-strip{order:3}
+ body.new-client-access-page .access-path-row{padding-block:12px}
+ body.new-client-access-page .access-path-row .btn{min-height:44px}
+}
 </style>
 </head>
 <body class="new-client-access-page" data-sb8-editorial="true">
