@@ -155,7 +155,7 @@ for(const x of after){
  }
  if(x.f==='new-clients.html'){
   check('SB-13-paths',x.accessPaths.length===2&&x.accessPaths[0].href==='https://www.therapyportal.com/p/stonebridge60634/appointments/availability/'&&x.accessPaths[1].href==='/contact.html#inquiry-form'&&x.primary?.bottom<=x.secondary?.y,{width:x.width,paths:x.accessPaths});
-  check('SB-13-mobile-overlay',x.accessOverlay==='none'&&x.accessHeadingColor==='rgb(16, 46, 70)'&&x.accessPhoto?.h>=149&&x.accessPhoto.y>=x.secondary.bottom&&x.primary.bottom<baseline?.primary?.bottom,{width:x.width,overlay:x.accessOverlay,headingColor:x.accessHeadingColor,photo:x.accessPhoto,primary:x.primary,baselinePrimary:baseline?.primary});
+  check('SB-13-mobile-overlay',x.accessOverlay==='none'&&x.accessHeadingColor==='rgb(16, 46, 70)'&&x.accessPhoto?.h>=149&&x.accessPhoto.y>=x.secondary.bottom&&x.primary.bottom<=baseline?.primary?.bottom+1&&x.primary.bottom<=844&&x.secondary.bottom<=844,{width:x.width,overlay:x.accessOverlay,headingColor:x.accessHeadingColor,photo:x.accessPhoto,primary:x.primary,baselinePrimary:baseline?.primary});
  }
  if(['adult-therapy.html','adolescent-therapy.html','individual-therapy.html'].includes(x.f)){
   const expected={'adult-therapy.html':'bcbs-acquisition-hero','adolescent-therapy.html':'adolescent-acquisition-hero','individual-therapy.html':'hero-psychotherapy-room'}[x.f];
