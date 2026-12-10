@@ -13,10 +13,15 @@ on:
       - 'tests/practice-centered-acquisition.browser.mjs'
       - '.github/workflows/release-candidate-validation.yml'
   workflow_dispatch:
+  push:
+    branches: [main]
+    paths:
+      - 'ops/sitewide-maintenance-acceptance.mjs'
 permissions:
   contents: read
 jobs:
   verify:
+    if: github.event_name != 'push'
     runs-on: ubuntu-latest
     timeout-minutes: 45
     steps:
@@ -114,5 +119,55 @@ jobs:
           path: |
             release-candidate-proof/
             phase4-proof/
+          retention-days: 30
+          if-no-files-found: warn
+
+  public-maintenance:
+    if: github.event_name == 'push'
+    runs-on: ubuntu-latest
+    timeout-minutes: 35
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Verify published production source corresponds to merged revision
+        shell: bash
+        run: |
+          set -euo pipefail
+          mkdir -p release-candidate-proof/sitewide-maintenance
+          for i in $(seq 1 30); do
+            if curl -fsSL --max-time 20 https://stonebridgepsychgroup.com/services.html -o /tmp/sb-live-services.html && cmp -s /tmp/sb-live-services.html services.html; then break; fi
+            sleep 10
+          done
+          cmp /tmp/sb-live-services.html services.html
+          for f in contact.html group-therapy.html fees-insurance.html for-clinicians.html assessment-report-support.html academic-scholarly-review.html phase8b-navigation.js phase8b-navigation.css phase8b-editorial.css; do
+            curl -fsSL --max-time 30 "https://stonebridgepsychgroup.com/$f" -o /tmp/sb-live-file
+            cmp /tmp/sb-live-file "$f"
+            printf '%s exact source match\n' "$f" | tee -a release-candidate-proof/sitewide-maintenance/public-source-parity.txt
+          done
+      - name: Install existing temporary browser audit tools
+        run: |
+          npm install --no-save --no-package-lock --no-audit --no-fund playwright@1.64.1
+          npx --no-install playwright install --with-deps chromium firefox webkit
+      - name: Serve known-good comparison source locally
+        run: |
+          mkdir -p "$RUNNER_TEMP/sb-sitewide-baseline"
+          git archive 460564cbd2f00c6766bf34cfc05f1f49a7876866 | tar -x -C "$RUNNER_TEMP/sb-sitewide-baseline"
+          nohup python3 -m http.server 8882 --bind 127.0.0.1 --directory "$RUNNER_TEMP/sb-sitewide-baseline" >/tmp/sb-live-baseline.log 2>&1 &
+          for i in $(seq 1 20); do curl -sf http://127.0.0.1:8882/services.html >/dev/null && exit 0; sleep 1; done
+          exit 1
+      - name: Repeat targeted W-series verification against actual public production (GET only)
+        env:
+          TEST_URL: https://stonebridgepsychgroup.com
+        run: node ops/sitewide-maintenance-acceptance.mjs
+      - name: Preserve live browser results
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: stonebridge-public-maintenance-verification
+          path: release-candidate-proof/sitewide-maintenance/
           retention-days: 30
           if-no-files-found: warn
