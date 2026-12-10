@@ -1578,6 +1578,11 @@ body.fees-page .fees-policy-list + .fees-professional-note .btn {
   <meta name="twitter:image" content="https://stonebridgepsychgroup.com/about-bridge-hero.png">
   <link rel="stylesheet" href="/phase8b-navigation.css?v=20261209b1">
   <link rel="stylesheet" href="/phase8b-editorial.css?v=20261209b1">
+<style id="sb11-mobile-fee-table">
+/* SB-11: retain real table and column associations; remove repeated labels on mobile. */
+body.fees-page .fee-table td:last-child{font-variant-numeric:tabular-nums}
+@media(max-width:760px){body.fees-page .fee-table-wrap{overflow:visible!important}body.fees-page .fee-table{display:table!important;table-layout:fixed;width:100%!important;min-width:0!important;border-collapse:collapse!important}body.fees-page .fee-table thead{display:table-header-group!important;position:static!important;width:auto!important;height:auto!important;margin:0!important;overflow:visible!important;clip:auto!important;white-space:normal!important}body.fees-page .fee-table tbody{display:table-row-group!important}body.fees-page .fee-table tr{display:table-row!important;border:0!important;background:transparent!important}body.fees-page .fee-table th,body.fees-page .fee-table td{display:table-cell!important;padding:10px 6px!important;white-space:normal!important;border-bottom:1px solid var(--fees-line)!important;vertical-align:top!important;overflow-wrap:anywhere;font-size:.84rem!important;line-height:1.45!important}body.fees-page .fee-table th:first-child{width:50%}body.fees-page .fee-table th:nth-child(2){width:27%}body.fees-page .fee-table th:nth-child(3){width:23%}body.fees-page .fee-table td:first-child{padding-bottom:10px!important;margin:0!important}body.fees-page .fee-table td:nth-child(2){font-size:.8rem!important}body.fees-page .fee-table td:nth-child(3){font-size:1rem!important;text-align:right!important}body.fees-page .fee-table td::before{content:none!important;display:none!important}}
+</style>
 </head>
 
 <body class="fees-page" data-static-hero-system="true" data-sb8-editorial="true">
@@ -1599,7 +1604,7 @@ body.fees-page .fees-policy-list + .fees-professional-note .btn {
       </div>
 
       <figure class="fees-hero-media sb-standard-hero-media">
-        <picture class="sb-responsive-image" style="display:contents"><source type="image/webp" srcset="fees-hero-960.webp 960w, fees-hero-1600.webp 1600w, fees-hero-2048.webp 2048w" sizes="100vw"><img alt="Stone bridge reflected in calm water" decoding="async" fetchpriority="high" height="1152" src="about-bridge-hero.png" width="2048"/></picture>
+        <picture class="sb-responsive-image" style="display:contents"><source type="image/webp" srcset="fees-hero-960.webp 960w, fees-hero-1600.webp 1600w, fees-hero-2048.webp 2048w" sizes="(max-width:700px) 100vw, 51vw"><img alt="Stone bridge reflected in calm water" decoding="async" fetchpriority="high" height="1152" src="about-bridge-hero.png" width="2048"/></picture>
       </figure>
     </section>
 

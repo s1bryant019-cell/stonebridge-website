@@ -255,10 +255,10 @@
     var hero = document.querySelector('.group-hero');
     var lobby = document.getElementById('groups-forming');
     if (hero && lobby) {
-      var anchor = hero.nextElementSibling && hero.nextElementSibling.classList.contains('hero-utility-strip')
-        ? hero.nextElementSibling
-        : hero;
-      anchor.insertAdjacentElement('afterend', lobby);
+      var next = hero.nextElementSibling;
+      var anchor = next && (next.classList.contains('hero-utility-strip') || next.classList.contains('sb-utility-strip')) ? next : hero;
+      // The static Group Therapy template already places the feature after its utility strip.
+      if (anchor.nextElementSibling !== lobby) anchor.insertAdjacentElement('afterend', lobby);
     }
   }
 
