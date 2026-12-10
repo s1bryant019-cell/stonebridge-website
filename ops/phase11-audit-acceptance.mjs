@@ -72,13 +72,27 @@ async function metrics(p){return p.evaluate(()=>{
  const paths=[...document.querySelectorAll('.access-path-row .btn')].map(e=>({href:e.getAttribute('href'),label:e.textContent.trim(),box:box(e)}));
  const feeRows=[...document.querySelectorAll('.fee-table tbody tr')].map(tr=>[...tr.cells].map(c=>c.textContent.trim().replace(/\s+/g,' ')));
  const heroImage=q('.sb-standard-hero-media img,.paid-hero-media img,.home-hero .hero-photo img');
+ // Width descriptors express actual encoded pixels; naturalWidth alone may be density corrected.
+ const responsive=i=>{
+  const source=i.closest('picture')?.querySelector('source[type="image/webp"]');
+  const selected=new URL(i.currentSrc||i.src).pathname;
+  const candidates=(source?.srcset||'').split(',').map(v=>v.trim().match(/^(\S+)\s+(\d+)w$/)).filter(Boolean).map(v=>({path:new URL(v[1],location.href).pathname,width:Number(v[2])})).sort((a,b)=>a.width-b.width);
+  // Parse only the simple px/vw descriptors used by the Contact full-bleed grid.
+  // Use actual media-query evaluation, not a hard-coded desktop sizes substring.
+  let declaredWidth=null;
+  for(const part of (source?.sizes||'').split(',')){
+   const m=part.trim().match(/^(?:(\(.*\))\s+)?([\d.]+)(vw|px)$/);
+   if(m&&(!m[1]||matchMedia(m[1]).matches)){declaredWidth=Number(m[2])*(m[3]==='vw'?innerWidth/100:1);break;}
+  }
+  return {fallback:new URL(i.src).pathname,selected,sizes:source?.sizes,decoded:i.naturalWidth>0,box:box(i),dpr:devicePixelRatio,declaredWidth,selectedWidth:candidates.find(c=>c.path===selected)?.width||null,candidates,originalDimensions:[Number(i.getAttribute('width')),Number(i.getAttribute('height'))],loading:i.loading};
+ };
  const quote=text('.sb8-perspective blockquote');
  const footerGroups=[...document.querySelectorAll('footer .footer-grid>div')].map(e=>({heading:e.querySelector('h2,.footer-title')?.textContent.trim(),links:[...e.querySelectorAll('a[href]')].map(a=>a.getAttribute('href'))})).filter(e=>e.heading);
  const cardLinks=[...document.querySelectorAll('.care-gallery .care-feature')].map(e=>({hrefs:[...e.querySelectorAll('a')].map(a=>a.getAttribute('href')),linkName:e.querySelector('a')?.textContent.trim(),box:box(e),photo:box(e.querySelector('.care-photo'))}));
- const portraitImages=[...document.querySelectorAll('main img[src*="founder-environmental"],main img[src*="jasmine-wilson-headshot"]')].map(i=>({fallback:new URL(i.src).pathname,selected:new URL(i.currentSrc||i.src).pathname,decoded:i.naturalWidth>0,box:box(i),sizes:i.closest('picture')?.querySelector('source')?.sizes}));
+ const portraitImages=[...document.querySelectorAll('main img[src*="founder-environmental"],main img[src*="jasmine-wilson-headshot"]')].map(responsive);
  const accessOverlay=q('.access-hero')?getComputedStyle(q('.access-hero'),'::before').content:null;
  const accessHeading=q('.access-hero-copy h1');
- return {quote,footerGroups,cardLinks,portraitImages,accessOverlay,accessHeadingColor:accessHeading?getComputedStyle(accessHeading).color:null,accessCopyBackground:css('.access-hero-copy','backgroundColor'),accessPhoto:b('.access-hero-media'),accessPaths:paths,feeRows,feeDisplay:css('.fee-table','display'),feeHeaderDisplay:css('.fee-table thead','display'),feeHeaderScopes:[...document.querySelectorAll('.fee-table th')].map(e=>e.scope),heroImage:heroImage?{fallback:new URL(heroImage.src).pathname,selected:new URL(heroImage.currentSrc||heroImage.src).pathname,sizes:heroImage.closest('picture')?.querySelector('source')?.sizes,decoded:heroImage.naturalWidth>0,box:box(heroImage)}:null,philosophyTitle:text('#study-philosophy-title'),trustText:text('.trust-band'),availabilityText:text('.sb8-availability-index'),width:innerWidth,scrollWidth:document.documentElement.scrollWidth,header:b('header'),hero:b('.home-hero,.sb-standard-hero,.study-opening'),h1:b('main h1'),lineHeight:parseFloat(getComputedStyle(q('main h1')||document.body).lineHeight),trust:b('.trust-band'),gallery:b('.care-gallery'),galleryLinks:document.querySelectorAll('.care-gallery a').length,availability:b('.sb8-availability-index'),availabilityLinks:[...document.querySelectorAll('.sb8-availability-index a')].map(box),status:b('.study-open-status'),profileActions:b('.study-actions'),portrait:b('.study-portrait'),profileGrid:b('.study-opening-grid'),inquiry:b('#inquiry-form'),inquiryHeading:b('#inquiry-form h2'),firstInput:b('#inquiry-form input:not([type=hidden])'),feeTable:b('.fee-table'),primary:b('.access-path-row .btn-primary'),secondary:b('.access-path-row:nth-child(2) .btn'),footer:b('footer'),images:[...document.images].filter(i=>i.currentSrc&&/acquisition-hero|founder-environmental|jasmine-wilson-headshot|hero/i.test(i.currentSrc)).map(i=>({src:new URL(i.currentSrc).pathname,css:box(i),naturalWidth:i.naturalWidth,loading:i.loading}))};
+ return {quote,footerGroups,cardLinks,portraitImages,accessOverlay,accessHeadingColor:accessHeading?getComputedStyle(accessHeading).color:null,accessCopyBackground:css('.access-hero-copy','backgroundColor'),accessPhoto:b('.access-hero-media'),accessPaths:paths,feeRows,feeDisplay:css('.fee-table','display'),feeHeaderDisplay:css('.fee-table thead','display'),feeHeaderScopes:[...document.querySelectorAll('.fee-table th')].map(e=>e.scope),heroImage:heroImage?responsive(heroImage):null,philosophyTitle:text('#study-philosophy-title'),trustText:text('.trust-band'),availabilityText:text('.sb8-availability-index'),width:innerWidth,scrollWidth:document.documentElement.scrollWidth,header:b('header'),hero:b('.home-hero,.sb-standard-hero,.study-opening'),h1:b('main h1'),lineHeight:parseFloat(getComputedStyle(q('main h1')||document.body).lineHeight),trust:b('.trust-band'),gallery:b('.care-gallery'),galleryLinks:document.querySelectorAll('.care-gallery a').length,availability:b('.sb8-availability-index'),availabilityLinks:[...document.querySelectorAll('.sb8-availability-index a')].map(box),status:b('.study-open-status'),profileActions:b('.study-actions'),portrait:b('.study-portrait'),profileGrid:b('.study-opening-grid'),inquiry:b('#inquiry-form'),inquiryHeading:b('#inquiry-form h2'),firstInput:b('#inquiry-form input:not([type=hidden])'),feeTable:b('.fee-table'),primary:b('.access-path-row .btn-primary'),secondary:b('.access-path-row:nth-child(2) .btn'),footer:b('footer'),images:[...document.images].filter(i=>i.currentSrc&&/acquisition-hero|founder-environmental|jasmine-wilson-headshot|hero/i.test(i.currentSrc)).map(i=>({src:new URL(i.currentSrc).pathname,css:box(i),naturalWidth:i.naturalWidth,loading:i.loading}))};
  })}
 const targeted={'about.html':[390,1440],'home-current.html':[375,380,381,390,430,700,701,1100,1101,1200,1201,1440,1920,2560],'services.html':[1100,1101,1280,1440,1920],'group-therapy.html':[1100,1101,1280,1440,1920],'contact.html#inquiry-form':[390,768,1024,1440],'team.html#clinicians':[375,390,430],'team-founder.html':[390,1440,1920,2560],'team-jasmine-wilson.html':[390,1440,1920,2560],'new-clients.html':[375,390,430],'fees-insurance.html':[375,390,768,1440],'adult-therapy.html':[390,1440],'adolescent-therapy.html':[390,1440],'individual-therapy.html':[390,1440]};
 for(const [v,origin] of Object.entries(origins)){
@@ -111,6 +125,14 @@ for(const f of files)for(const width of widths){
 }
 await c.close();
 const after=report.geometry.filter(x=>x.v==='after');
+function contactImageSuitable(im){
+ if(!im?.decoded||im.fallback!=='/hero-contact-desk.jpg'||!im.box?.w||!im.box.h||!im.selectedWidth||!im.declaredWidth)return false;
+ const required=im.box.w*im.dpr,maximum=im.candidates.at(-1)?.width;
+ const ideal=im.candidates.find(c=>c.width>=required-1)?.width||maximum;
+ // Hint must describe the actual track within 2% (min 2px). Allow original
+ // candidate granularity and small pixel rounding, not arbitrary overfetch.
+ return Math.abs(im.declaredWidth-im.box.w)<=Math.max(2,im.box.w*.02)&&im.selectedWidth>=Math.min(required*.95,maximum)&&im.selectedWidth<=ideal&&im.originalDimensions[0]===2000&&im.originalDimensions[1]===1116;
+}
 for(const x of after){
  if(['services.html','group-therapy.html'].includes(x.f)){check('SB-01',x.h1&&x.h1.x>=28&&(x.width!==1440||Math.abs(x.h1.x-130)<=12),x)}
  if(x.f==='contact.html#inquiry-form'){check('SB-02',x.inquiry&&x.header&&x.inquiry.y-x.header.bottom>=7.5&&x.inquiryHeading.y>=x.header.bottom&&x.firstInput.bottom<=844,x)}
@@ -139,15 +161,17 @@ for(const x of after){
   const expected={'adult-therapy.html':'bcbs-acquisition-hero','adolescent-therapy.html':'adolescent-acquisition-hero','individual-therapy.html':'hero-psychotherapy-room'}[x.f];
   check('SB-08',x.heroImage?.decoded&&x.heroImage.selected.includes(expected),{f:x.f,width:x.width,image:x.heroImage});
  }
- if(x.heroImage?.sizes&&x.f!=='home-current.html'&&x.f!=='new-clients.html')check('SB-16',x.heroImage.decoded&&x.heroImage.box?.w>0&&x.heroImage.sizes.includes('51vw'),{f:x.f,width:x.width,image:x.heroImage});
+ if(x.heroImage?.sizes&&x.f!=='home-current.html'&&x.f!=='new-clients.html')check('SB-16',x.f==='contact.html#inquiry-form'?contactImageSuitable(x.heroImage):x.heroImage.decoded&&x.heroImage.box?.w>0&&x.heroImage.sizes.includes('51vw'),{f:x.f,width:x.width,image:x.heroImage});
  if(x.f==='about.html'||x.f==='fees-insurance.html')check('SB-15-preserved-hero',!!x.heroImage&&x.heroImage.fallback===baseline?.heroImage?.fallback,{f:x.f,width:x.width,before:baseline?.heroImage,after:x.heroImage});
  if(x.footerGroups.length>=3)check('SB-14-footer-groups',JSON.stringify(x.footerGroups.map(g=>g.heading))===JSON.stringify(['Care','Practice','Connect']),{f:x.f,width:x.width,groups:x.footerGroups.map(g=>g.heading)});
 }
 const a=report.sweep.find(x=>x.v==='after'&&x.width===1200),b=report.sweep.find(x=>x.v==='after'&&x.width===1201);
 check('SB-03',a?.hero&&b?.hero&&a.h1&&b.h1&&Math.abs(a.hero.h-b.hero.h)<a.lineHeight&&Math.abs(a.h1.x-b.h1.x)<=4,{a,b});save();
 for(const width of [390,1440])for(const dpr of [1,2]){
- const c=await context(width,844,dpr),p=await c.newPage();
  for(const f of ['bcbs-therapy-illinois.html','adolescent-therapy-illinois.html','trauma-therapy-illinois.html','team-jasmine-wilson.html','home-current.html']){
+  // A fresh page context per route prevents a prior route's cached portrait
+  // from masking actual resource transfers or candidate selection.
+  const c=await context(width,844,dpr),p=await c.newPage();
   await observe(p,{stage:'source-selection',v:'source-selection',f,width,dpr},async()=>{
    await load(p,'after',f);
    // Force below-fold portraits into the viewport for actual currentSrc and decoded-image evidence.
@@ -157,10 +181,30 @@ for(const width of [390,1440])for(const dpr of [1,2]){
    const m=await metrics(p);report.geometry.push({v:'source-selection',f,width,dpr,...m});
    for(const im of m.portraitImages){const isJasmine=im.fallback==='/jasmine-wilson-headshot.png';const expected=isJasmine?/^\/jasmine-wilson-headshot-(320|480|720|960|1122)\.webp$/:/^\/founder-environmental-(480|720|960|1440)\.webp$/;check('SB-07-responsive-portrait',im.decoded&&expected.test(im.selected)&&im.box.w>0&&im.box.h>0&&im.box.x>=-1&&im.box.right<=width+1,{f,width,dpr,image:im});}
    if(f.endsWith('-illinois.html'))check('SB-07-campaign-hero',m.heroImage?.decoded&&/-acquisition-hero-(480|768|960|1280|1664)\.webp$/.test(m.heroImage.selected)&&m.heroImage.box.w>0,{f,width,dpr,image:m.heroImage});
+   if(f.endsWith('-illinois.html')){
+    const im=m.portraitImages.find(i=>i.fallback==='/jasmine-wilson-headshot.png');
+    const requests=await p.evaluate(()=>performance.getEntriesByType('resource').filter(e=>/jasmine-wilson-headshot/.test(e.name)).map(e=>({path:new URL(e.name).pathname,transferSize:e.transferSize,encodedBodySize:e.encodedBodySize})));
+    const selected=requests.find(r=>r.path===im?.selected);
+    check('SB-07-campaign-portrait-transfer',im?.originalDimensions[0]===1122&&im.originalDimensions[1]===1402&&im.loading==='lazy'&&im.selectedWidth===320&&im.selectedWidth>=im.box.w*dpr&&Math.abs(im.declaredWidth-im.box.w)<=2&&requests.length===1&&selected?.encodedBodySize>0&&selected.encodedBodySize<=15000&&selected.transferSize>0,{f,width,dpr,image:im,requests,originalEncodedBytes:2821059,savedEncodedBytes:selected?2821059-selected.encodedBodySize:null});
+   }
    return m;
   });
- }await c.close();
+  await c.close();
+ }
 }
+// Verify the Contact track and actual selected derivative on fresh DPR 1/2
+// contexts at the anchor acceptance widths and the required wide desktop.
+for(const width of [390,768,1024,1440,1920])for(const dpr of [1,2]){
+ const c=await context(width,844,dpr),p=await c.newPage(),f='contact.html#inquiry-form';
+ await observe(p,{stage:'contact-source-selection',v:'after',f,width,dpr},async()=>{
+  await load(p,'after',f);
+  const m=await metrics(p);report.geometry.push({v:'contact-source-selection',f,width,dpr,...m});
+  check('SB-16-contact-responsive-density',contactImageSuitable(m.heroImage),{width,dpr,image:m.heroImage});
+  check('SB-02-contact-anchor-preserved',m.inquiry&&m.header&&m.inquiry.y-m.header.bottom>=7.5&&m.inquiryHeading.y>=m.header.bottom&&m.firstInput.bottom<=844,{width,dpr,header:m.header,inquiry:m.inquiry,heading:m.inquiryHeading,firstInput:m.firstInput});
+  return m;
+ });await c.close();
+}
+check('contact-source-selection-observation-count',report.geometry.filter(x=>x.v==='contact-source-selection').length===10,{actual:report.geometry.filter(x=>x.v==='contact-source-selection').length});
 const perf=['home-current.html','bcbs-therapy-illinois.html','adolescent-therapy-illinois.html','trauma-therapy-illinois.html','team-jasmine-wilson.html','group-therapy.html','for-clinicians.html','individual-clinical-consultation.html','assessment-report-support.html'];
 for(const f of perf)for(let iteration=1;iteration<=2;iteration++)for(const v of ['before','after']){
  const c=await context(390,844,2),p=await c.newPage(),session=await c.newCDPSession(p);
