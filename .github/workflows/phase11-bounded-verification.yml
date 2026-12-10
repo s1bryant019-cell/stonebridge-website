@@ -1,0 +1,81 @@
+name: Phase 9 production smoke and Phase 11 bounded performance diagnosis
+on:
+  push:
+    branches: [ops/phase11-bounded-verification]
+    paths: ['.github/workflows/phase11-bounded-verification.yml']
+permissions:
+  contents: read
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    timeout-minutes: 18
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Install temporary browser tools only
+        run: |
+          npm install --no-save --no-package-lock playwright@1.64.1
+          npx playwright install --with-deps chromium
+      - name: Live read-only browser verification and bounded local reproduction
+        run: |
+          mkdir -p phase11-proof
+          python3 -m http.server 8001 --bind 127.0.0.1 >/tmp/phase11-local.log 2>&1 &
+          for i in $(seq 1 20); do curl -fsS http://127.0.0.1:8001/home-current.html >/dev/null && break; sleep 1; done
+          cat > phase11-check.cjs <<'NODE'
+          const {chromium}=require('playwright');
+          const fs=require('node:fs'),assert=require('node:assert/strict');
+          const live='https://stonebridgepsychgroup.com', local='http://127.0.0.1:8001';
+          const paths=['/','/about.html','/adolescent-therapy-illinois','/bcbs-therapy-illinois','/couples-therapy.html','/family-therapy.html','/fees-insurance.html','/group-therapy.html','/individual-therapy.html','/parent-support.html','/services.html','/team-jasmine-wilson.html','/trauma-therapy-illinois','/team.html','/new-clients','/for-clinicians.html','/assessment-report-support.html','/individual-clinical-consultation.html','/forensic.html','/contact.html','/portal.html'];
+          const target='/appointments/availability/';
+          const result={productionCommit:'726aebe9911b4db23960baeb967d8b2a9f8c0c89',live:[],lab:[]};
+          const write=()=>fs.writeFileSync('phase11-proof/results.json',JSON.stringify(result,null,2));
+          const localFile=p=>p==='/'?'/home-current.html':p.endsWith('.html')?p:p+'.html';
+          async function context(browser,origin,width,throttle){
+            const ctx=await browser.newContext({viewport:{width,height:900},reducedMotion:'reduce'});
+            await ctx.route('**/*',r=>{const u=new URL(r.request().url());return u.origin===origin&&['GET','HEAD'].includes(r.request().method())&&!u.pathname.startsWith('/api/')?r.continue():r.abort()});
+            await ctx.addInitScript(()=>{window.__lab={lcp:null,shift:0,shifts:[]};try{new PerformanceObserver(list=>{for(const e of list.getEntries())window.__lab.lcp=e.startTime}).observe({type:'largest-contentful-paint',buffered:true});new PerformanceObserver(list=>{for(const e of list.getEntries())if(!e.hadRecentInput){window.__lab.shift+=e.value;window.__lab.shifts.push({value:e.value,time:e.startTime,sources:e.sources.map(s=>({node:s.node?.nodeName,id:s.node?.id,cls:typeof s.node?.className==='string'?s.node.className:'',previous:s.previousRect,current:s.currentRect}))})}}).observe({type:'layout-shift',buffered:true})}catch{}});
+            const p=await ctx.newPage();if(throttle){const cd=await ctx.newCDPSession(p);await cd.send('Network.enable');await cd.send('Network.emulateNetworkConditions',{offline:false,latency:150,downloadThroughput:200000,uploadThroughput:100000,connectionType:'cellular3g'});await cd.send('Emulation.setCPUThrottlingRate',{rate:4})}return {ctx,p};
+          }
+          (async()=>{const browser=await chromium.launch({headless:true});try{
+            for(const width of [390,1440])for(const path of paths){
+              const {ctx,p}=await context(browser,live,width,false);const errors=[];p.on('pageerror',e=>errors.push(e.message));
+              const response=await p.goto(live+path,{waitUntil:'load',timeout:45000});
+              assert.equal(response.status(),200,path);await p.evaluate(()=>document.fonts.ready);
+              const h=await response.text(),body=await p.locator('body').innerText();
+              assert.equal(await p.locator('main h1').count(),1,path);
+              assert.equal(await p.evaluate(()=>document.documentElement.scrollWidth>innerWidth+1),false,path);
+              assert.deepEqual(errors,[],path);
+              if(['/couples-therapy.html','/family-therapy.html','/parent-support.html'].includes(path)){
+                const service=path.slice(1,-5).replaceAll('-',' ');
+                assert.ok(body.includes('Please inquire about '+service+' availability. Clinician availability and clinical fit must be confirmed before scheduling. An inquiry does not confirm an appointment.'),path);
+                assert.ok(body.includes('Dr. Bryant’s routine psychotherapy caseload is closed.'),path);
+                assert.ok(!h.includes(target),path+' no booking bypass');
+                assert.ok(await p.locator('a[href="contact.html#inquiry-form"]').count()>0,path);
+              }
+              if(path==='/team-jasmine-wilson.html'){assert.ok(h.includes('practice-wide scheduling portal'),path);assert.ok(h.includes('current insurance focus is BCBS Illinois'),path)}
+              if(path==='/fees-insurance.html')assert.ok(h.includes('Other listed practice networks are not a statement of Jasmine’s confirmed participation.'),path);
+              if(path==='/bcbs-therapy-illinois')assert.ok(h.includes('not confirmation that Jasmine participates in each plan.'),path);
+              if(path==='/forensic.html')assert.match(await p.locator('meta[name=robots]').getAttribute('content'),/noindex/);
+              if(['/for-clinicians.html','/assessment-report-support.html','/individual-clinical-consultation.html','/forensic.html'].includes(path))assert.ok(await p.locator('main a[href^="mailto:info@stonebridgepsychgroup.com"]').count()>0,path);
+              result.live.push({path,width,status:response.status(),h1:await p.locator('main h1').innerText(),pass:true});write();await ctx.close();
+            }
+            for(const width of [390,1440])for(const path of ['/','/bcbs-therapy-illinois','/adolescent-therapy-illinois','/trauma-therapy-illinois','/group-therapy.html','/for-clinicians.html','/assessment-report-support.html','/individual-clinical-consultation.html'])for(let trial=1;trial<=2;trial++){
+              const {ctx,p}=await context(browser,local,width,width===390);
+              const response=await p.goto(local+localFile(path),{waitUntil:'load',timeout:90000});assert.equal(response.status(),200);
+              await p.evaluate(()=>document.fonts.ready);await p.waitForTimeout(750);
+              const metrics=await p.evaluate(()=>({lcp:window.__lab.lcp,shift:window.__lab.shift,shifts:window.__lab.shifts,resources:performance.getEntriesByType('resource').map(x=>({name:new URL(x.name).pathname,transfer:x.transferSize,decoded:x.decodedBodySize})),load:performance.getEntriesByType('navigation')[0]?.loadEventEnd}));
+              result.lab.push({path,width,trial,throttle:width===390?'150ms latency, 1.6Mbps download, 4x CPU':'unthrottled',...metrics});write();await ctx.close();
+            }
+          }finally{await browser.close()}console.log(JSON.stringify({liveCases:result.live.length,labCases:result.lab.length,livePass:result.live.every(r=>r.pass)}))})().catch(e=>{console.error(e);write();process.exit(1)});
+          NODE
+          node phase11-check.cjs
+      - name: Preserve read-only verification evidence
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: phase11-bounded-verification
+          path: phase11-proof/
