@@ -21,8 +21,31 @@ for(const [version,origin] of [['before',base],['after',candidate]]){
   if(width===390||width===1440)await p.screenshot({path:out+'/new-clients-'+version+'-'+width+'.jpg',type:'jpeg',quality:82});
  },version)}
  for(const width of [390,1440])await run(origin,'contact.html#inquiry-form',width,844,async p=>{
-  const color=await p.evaluate(()=>{const fields=[...document.querySelectorAll('#consultation-name,#consultation-email')];const rgb=s=>s.match(/[\d.]+/g).map(Number);const composite=(fg,bg)=>fg.slice(0,3).map((v,i)=>v*(fg[3]??1)+bg[i]*(1-(fg[3]??1)));const luminance=c=>c.map(v=>v/255).map(v=>v<=.04045?v/12.92:((v+.055)/1.055)**2.4).reduce((s,v,i)=>s+v*[.2126,.7152,.0722][i],0);return fields.map(e=>{const s=getComputedStyle(e),bg=rgb(getComputedStyle(e.closest('form')).backgroundColor);const surface=bg.length&&bg[3]!==0?bg:[255,253,249];const boundary=composite(rgb(s.borderTopColor),surface);const contrast=(Math.max(luminance(surface),luminance(boundary))+.05)/(Math.min(luminance(surface),luminance(boundary))+.05);return {id:e.id,boundary,surface,contrast,height:e.getBoundingClientRect().height}})});
-  measurements.push({id:'R-01',version,width,color});if(version==='after')check('R-01-boundaries',color.length===2&&color.every(x=>x.contrast>=3&&x.height>=44),color);
+  const color=[];
+  for(const id of ['consultation-name','consultation-email']){
+   const field=p.locator('#'+id);await field.scrollIntoViewIfNeeded();
+   const rect=await field.evaluate(e=>{const r=e.getBoundingClientRect(),s=getComputedStyle(e);return {x:r.x,y:r.y,w:r.width,h:r.height,border:s.borderLeftColor,borderWidth:parseFloat(s.borderLeftWidth),background:s.backgroundColor,formBackground:getComputedStyle(e.closest('form')).backgroundColor}});
+   // Sample the actual painted field and adjacent surface. The desktop form
+   // is translucent over photography; screenshots include all alpha layers.
+   const png=await p.screenshot({scale:'css',animations:'disabled',caret:'hide'});
+   const result=await p.evaluate(async({rect,png,id})=>{
+    const image=new Image();image.src='data:image/png;base64,'+png;await image.decode();
+    const canvas=document.createElement('canvas');canvas.width=image.width;canvas.height=image.height;const ctx=canvas.getContext('2d',{willReadFrequently:true});ctx.drawImage(image,0,0);
+    const pixel=(x,y)=>[...ctx.getImageData(x,y,1,1).data].slice(0,3);
+    const rgb=s=>(s.match(/[\d.]+/g)||[]).map(Number).slice(0,3);
+    const lum=c=>c.map(v=>v/255).map(v=>v<=.04045?v/12.92:((v+.055)/1.055)**2.4).reduce((s,v,i)=>s+v*[.2126,.7152,.0722][i],0);
+    const ratio=(a,b)=>(Math.max(lum(a),lum(b))+.05)/(Math.min(lum(a),lum(b))+.05);
+    const expected=rgb(rect.border),samples=[];
+    for(const f of [.35,.5,.65]){
+     const x=Math.floor(rect.x),y=Math.round(rect.y+rect.h*f);
+     const outer=pixel(x-3,y),inner=pixel(Math.ceil(rect.x+rect.borderWidth)+3,y);
+     const candidates=[pixel(x,y),pixel(x+1,y)].sort((a,b)=>a.reduce((n,v,i)=>n+(v-expected[i])**2,0)-b.reduce((n,v,i)=>n+(v-expected[i])**2,0));
+     const boundary=candidates[0];samples.push({boundary,outer,inner,contrast:Math.min(ratio(boundary,outer),ratio(boundary,inner))});
+    }
+    return {id,height:rect.h,computedBorder:rect.border,computedFormBackground:rect.formBackground,samples,contrast:Math.min(...samples.map(x=>x.contrast))};
+   },{rect,png:png.toString('base64'),id});color.push(result);
+  }
+  measurements.push({id:'R-01',version,width,color});if(version==='after')check('R-01-boundaries',color.length===2&&color.every(x=>Number.isFinite(x.contrast)&&x.contrast>=3&&x.height>=44),color);
   await p.screenshot({path:out+'/contact-rest-'+version+'-'+width+'.jpg',type:'jpeg',quality:80});
   if(version==='after'){await p.locator('#consultation-name').focus();const focus=await p.locator('#consultation-name').evaluate(e=>({border:getComputedStyle(e).borderColor,shadow:getComputedStyle(e).boxShadow}));await p.screenshot({path:out+'/contact-focus-'+width+'.jpg',type:'jpeg',quality:80});await p.locator('#consultation-submit-button').click();const invalid=await p.locator('#consultation-name').evaluate(e=>({invalid:e.getAttribute('aria-invalid'),focus:document.activeElement===e,border:getComputedStyle(e).borderColor}));check('R-01-invalid-focus',invalid.invalid==='true'&&invalid.focus&&focus.shadow!=='none',{focus,invalid});await p.screenshot({path:out+'/contact-invalid-'+width+'.jpg',type:'jpeg',quality:80})}
  },version);
@@ -40,7 +63,20 @@ for(const [version,origin] of [['before',base],['after',candidate]]){
  },version);
 }
 for(const width of [390,768,1440])for(const route of ['services.html','new-clients.html'])await run(candidate,route,width,844,async p=>{
- const a=p.locator('main a').filter({hasText:/^Request a Free Consultation$/});await a.click();await p.waitForURL('**/contact.html#inquiry-form');await p.evaluate(()=>document.fonts.ready);await p.waitForTimeout(200);const m=await p.evaluate(()=>({hash:location.hash,header:document.querySelector('header').getBoundingClientRect().bottom,form:document.querySelector('#inquiry-form').getBoundingClientRect().top,heading:document.querySelector('#inquiry-form h2').getBoundingClientRect().top,input:document.querySelector('#consultation-name').getBoundingClientRect().bottom}));check('R-04-direct-link',m.hash==='#inquiry-form'&&m.form>=m.header+7.5&&m.heading>=m.header&&m.input<=844,{route,width,...m});
+ const a=p.getByRole('main').getByRole('link',{name:'Request a Free Consultation',exact:true});
+ check('R-04-visible-action',await a.count()===1&&await a.isVisible()&&await a.getAttribute('href')==='/contact.html#inquiry-form',{route,width});
+ await a.click();await p.waitForURL('**/contact.html#inquiry-form');await p.evaluate(()=>document.fonts.ready);
+ // Allow font/image layout to settle without scrolling or overriding native anchor behavior.
+ await p.evaluate(async()=>{let prev='',stable=0;for(let i=0;i<180;i++){await new Promise(requestAnimationFrame);const r=document.querySelector('.contact-form-head').getBoundingClientRect(),key=[scrollY,r.top,r.height].join(',');stable=key===prev?stable+1:0;prev=key;if(stable>=12)return;}throw Error('Form landing did not stabilize')});
+ const m=await p.evaluate(()=>{
+  const b=s=>{const e=document.querySelector(s),r=e.getBoundingClientRect();return {top:r.top,bottom:r.bottom,left:r.left,right:r.right,hit:e.contains(document.elementFromPoint(r.left+r.width/2,r.top+r.height/2))}};
+  return {hash:location.hash,header:document.querySelector('header').getBoundingClientRect().bottom,form:document.querySelector('#inquiry-form').getBoundingClientRect().top,eyebrow:b('.contact-form-head .form-eyebrow'),heading:b('#consultation-request-title'),intro:b('.contact-form-head p'),label:b('label[for="consultation-name"]'),input:b('#consultation-name'),viewport:innerHeight,scrollMargin:getComputedStyle(document.querySelector('#inquiry-form')).scrollMarginTop}
+ });
+ // The section has decorative top padding; the meaningful introduction, label
+ // and first field, rather than that outer edge, must clear the sticky header.
+ check('R-04-direct-link',m.hash==='#inquiry-form'&&[m.eyebrow,m.heading,m.intro,m.label,m.input].every(x=>x.top>=m.header+7.5&&x.bottom<=m.viewport&&x.hit)&&m.heading.bottom<=m.intro.top+1&&m.intro.bottom<=m.label.top&&m.label.bottom<=m.input.top+1,{route,width,...m});
+ await p.screenshot({path:out+'/direct-'+route.replace('.html','')+'-'+width+'.jpg',type:'jpeg',quality:80});
+ await p.goBack({waitUntil:'domcontentloaded'});check('R-04-browser-history',new URL(p.url()).pathname==='/'+route,{route,width,back:p.url()});
 },'after');
 for(const route of ['home-current.html','index.html','team.html','team-founder.html','team-jasmine-wilson.html','for-clinicians.html'])await run(candidate,route,390,844,async p=>{const m=await p.locator('footer').innerText();check('R-05-footer',m.includes('Care begins with fit.')&&!m.includes('Consultation First. Fit Matters.'),{route})},'after');
 for(const route of ['new-clients.html','fees-insurance.html'])for(const width of [375,390,1440])await run(candidate,route,width,844,async p=>{const m=await p.evaluate(()=>({w:innerWidth,scroll:document.documentElement.scrollWidth,paths:[...document.querySelectorAll('.access-path-row a')].map(e=>({h:e.getBoundingClientRect().height,w:e.getBoundingClientRect().width})),cells:document.querySelectorAll('.fee-table tbody td').length}));check('enlarged-text',m.scroll<=m.w+1&&(route==='fees-insurance.html'?m.cells===30:m.paths.length===2&&m.paths.every(x=>x.h>=44&&x.w>0)),{route,width,...m})},'after',2);

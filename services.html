@@ -1186,6 +1186,14 @@ body.services-page .services-hero-description-desktop { display:none; }
   <meta name="twitter:image" content="https://stonebridgepsychgroup.com/about-bridge-hero.png">
   <link rel="stylesheet" href="/phase8b-navigation.css?v=20261209b1">
   <link rel="stylesheet" href="/phase8b-editorial.css?v=20261209b1">
+<style id="r04-visible-services-consultation">
+/* The closing decision is not redundant: the mobile shortcut only books.
+   Retain both existing choices and their clinical qualification on Services. */
+@media(max-width:760px){
+ body.services-page[data-sb8-editorial] main .services-cta{display:block!important}
+ body.services-page[data-sb8-editorial] main .services-cta .btn{min-height:44px}
+}
+</style>
 </head>
 <body class="services-page" data-static-hero-system="true" data-sb8-editorial="true">
 <a class="skip-link" href="#main-content">Skip to main content</a>
