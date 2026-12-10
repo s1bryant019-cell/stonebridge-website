@@ -4,3 +4,22 @@
 
 // Represent parent-section location on detail pages, not an inaccurate current-page link.
 (()=>{const path=location.pathname.replace(/\.html$/,'');const professional=['/assessment-report-support','/external-clinical-supervision','/individual-clinical-consultation','/academic-scholarly-review','/professional-education-speaking'];const care=['/adult-therapy','/adolescent-therapy','/individual-therapy','/couples-therapy','/family-therapy','/parent-support','/group-therapy','/assessment'];const href=professional.includes(path)?'/for-clinicians.html':care.includes(path)?'/services.html':null;if(href)for(const a of document.querySelectorAll('.sb8-header a[href="'+href+'"]'))if(!a.hasAttribute('aria-current'))a.setAttribute('aria-current','location')})();
+
+// W-01 / W-03: one shared clearance and native disclosure focus departure.
+(()=>{
+ const header=document.querySelector('.sb8-header');
+ if(!header)return;
+ const updateClearance=()=>document.documentElement.style.setProperty('--sb-anchor-clearance',Math.ceil(header.getBoundingClientRect().height)+13+'px');
+ updateClearance();
+ if('ResizeObserver' in window)new ResizeObserver(updateClearance).observe(header);
+ else window.addEventListener('resize',updateClearance,{passive:true});
+ let pending=0;
+ header.addEventListener('focusout',()=>{
+  cancelAnimationFrame(pending);
+  pending=requestAnimationFrame(()=>{
+   const active=document.activeElement;
+   for(const disclosure of [...header.querySelectorAll('details[open]')].reverse())
+    if(!disclosure.contains(active))disclosure.open=false;
+  });
+ });
+})();
