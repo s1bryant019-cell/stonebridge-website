@@ -1564,10 +1564,11 @@ body.contact-page .contact-optional-grid .contact-field-availability{
 
 
 <style id="stonebridge-contact-mobile-anchor-20261013">
-/* Keep the form heading visible after consultation links jump to #inquiry-form. */
-@media(max-width:760px){
-  body.contact-page #inquiry-form{scroll-margin-top:84px}
-}
+/* The grouped sticky header has 90/80/70px inner height plus its border.
+   This route uses a single element offset, including clearance. */
+body.contact-page #inquiry-form{scroll-margin-block-start:103px}
+@media(max-width:1200px){body.contact-page #inquiry-form{scroll-margin-block-start:93px}}
+@media(max-width:700px){body.contact-page #inquiry-form{scroll-margin-block-start:83px}}
 </style>
   <link href="stonebridge-beige-refinement.css?v=20261028quietband1" rel="stylesheet">
   <meta property="og:title" content="Request a Consultation | Stonebridge Psychological Group">
