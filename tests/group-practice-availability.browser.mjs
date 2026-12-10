@@ -23,7 +23,7 @@ try {
     await portrait.evaluate(async img=>{await img.decode();});
     assert.equal(await portrait.evaluate(img=>{
       const r=img.getBoundingClientRect(),copy=document.querySelector('.clinician-spread .jasmine-copy').getBoundingClientRect();
-      return new URL(img.currentSrc).pathname==='/jasmine-wilson-headshot.png' && img.naturalWidth>0 && r.width>0 && r.height>0 && r.left>=-1 && r.right<=innerWidth+1 &&
+      return new URL(img.src).pathname==='/jasmine-wilson-headshot.png' && /^\/jasmine-wilson-headshot(?:\.png|-(?:320|480|720|960|1122)\.webp)$/.test(new URL(img.currentSrc).pathname) && img.naturalWidth>0 && r.width>0 && r.height>0 && r.left>=-1 && r.right<=innerWidth+1 &&
         (r.right<=copy.left+1 || r.bottom<=copy.top+1);
     }),true,'Authentic portrait must load, remain in viewport width, and not overlap profile copy');
     const problems = await page.locator('main .inquiry-section').evaluate(section => {

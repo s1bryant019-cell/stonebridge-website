@@ -73,8 +73,6 @@ jobs:
             sleep 1
           done
           exit 1
-      - name: External audit breakpoint, responsive image and comparative performance evidence
-        run: node ops/phase11-audit-acceptance.mjs
       - name: Integrated 52-scan axe, all changed full-page screenshots and six-phone CTA visibility
         run: node ops/capture-integrated-acceptance.mjs
       - name: Phase 4 responsive inquiry, clinician ordering, hours and accessibility acceptance
@@ -84,6 +82,8 @@ jobs:
         run: node ops/release-candidate-crossbrowser.mjs
       - name: Cross-browser keyboard, two-path focus, and no-submission form validation
         run: node ops/keyboard-pathways-crossbrowser.mjs
+      - name: External audit breakpoint, responsive image and comparative performance evidence
+        run: node ops/phase11-audit-acceptance.mjs
       - name: Save tested PR head SHA and unchanged source-file hashes
         if: always()
         run: |
