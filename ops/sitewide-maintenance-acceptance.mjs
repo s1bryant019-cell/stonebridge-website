@@ -13,14 +13,36 @@ async function context(engine,width,height=900,dpr=1,reducedMotion='reduce'){
  await c.route('**/*',r=>{const u=new URL(r.request().url());if(!['GET','HEAD'].includes(r.request().method()))return r.abort();if(u.hostname==='127.0.0.1'||u.hostname===new URL(origins.after).hostname||['fonts.googleapis.com','fonts.gstatic.com'].includes(u.hostname))return r.continue();return r.abort()});
  return c;
 }
-async function ready(p){await p.evaluate(()=>document.fonts.ready);await p.waitForLoadState('load');await p.evaluate(async()=>{let prev='',same=0;for(let i=0;i<240;i++){await new Promise(requestAnimationFrame);const key=[scrollY,document.documentElement.scrollHeight,document.querySelector('header')?.getBoundingClientRect().height].join(',');same=key===prev?same+1:0;prev=key;if(same>=15)return;}throw Error('Document did not settle')});}
+async function ready(p){await p.evaluate(()=>document.fonts.ready);await p.waitForLoadState('load');await p.evaluate(async()=>{let prev='',same=0;for(let i=0;i<240;i++){await new Promise(requestAnimationFrame);const key=[scrollY,document.documentElement.scrollHeight,document.querySelector('header.sb8-header')?.getBoundingClientRect().top,document.querySelector('header.sb8-header')?.getBoundingClientRect().bottom].join(',');same=key===prev?same+1:0;prev=key;if(same>=15)return;}throw Error('Document did not settle')});}
 async function run(engine,width,fn,height=900,dpr=1,reducedMotion='reduce'){const c=await context(engine,width,height,dpr,reducedMotion),p=await c.newPage();try{await fn(p)}catch(e){check('observation-completed',false,{width,height,dpr,error:String(e),url:p.url()})}finally{await c.close();save()}}
 async function goto(p,version,path){await p.goto('about:blank');const r=await p.goto(origins[version]+'/'+path,{waitUntil:'load',timeout:45000});if(!r||r.status()>=400)throw Error('HTTP '+r?.status()+' '+path);await ready(p);}
 async function anchor(p,id){
+ if(id==='groups-forming')await p.locator('#groups-forming .lobby-showcase-brand img').evaluate(i=>i.decode());
  await ready(p);
- return p.evaluate(id=>{const t=document.getElementById(id);if(!t)throw Error('Missing target '+id);const h=t.matches('h1,h2,h3,h4')?t:(t.getAttribute('aria-labelledby')&&document.getElementById(t.getAttribute('aria-labelledby')))||t.querySelector('h1,h2,h3,h4')||t;const r=h.getBoundingClientRect(),tr=t.getBoundingClientRect(),header=document.querySelector('header').getBoundingClientRect();return {id,heading:h.textContent.trim().slice(0,150),headingTag:h.tagName,top:r.top,bottom:r.bottom,targetTop:tr.top,header:header.bottom,clearance:r.top-header.bottom,rootPadding:parseFloat(getComputedStyle(document.documentElement).scrollPaddingTop),targetMargin:parseFloat(getComputedStyle(t).scrollMarginTop),viewport:innerHeight,scrollY,hash:location.hash,hit:h.contains(document.elementFromPoint(r.left+r.width/2,Math.min(r.bottom-1,r.top+Math.max(1,Math.min(10,r.height/2))))),overflow:document.documentElement.scrollWidth>innerWidth+1}},id)
+ return p.evaluate(id=>{
+  const t=document.getElementById(id);if(!t)throw Error('Missing target '+id);
+  const h=t.matches('h1,h2,h3,h4')?t:(t.getAttribute('aria-labelledby')&&document.getElementById(t.getAttribute('aria-labelledby')))||t.querySelector('h1,h2,h3,h4')||t;
+  const header=document.querySelector('header.sb8-header');if(!header)throw Error('Missing shared navigation');
+  const hb=header.getBoundingClientRect(),hs=getComputedStyle(header),tr=t.getBoundingClientRect();
+  const obstruction=hs.display!=='none'&&hs.visibility==='visible'&&hb.right>0&&hb.left<innerWidth&&hb.bottom>0&&hb.top<innerHeight?Math.min(innerHeight,hb.bottom):0;
+  // The Lobby's semantic H2 is deliberately clipped for screen readers; its
+  // approved wordmark and visible editorial title are both required in view.
+  let visible=[h];
+  if(id==='groups-forming'&&h.matches('h2.visually-hidden')&&h.textContent.trim()==='The Lobby'){
+   visible=[t.querySelector('.lobby-showcase-brand img'),t.querySelector('.lobby-showcase-title')];
+   if(visible.some(e=>!e)||!visible[0].complete||!visible[0].naturalWidth)throw Error('Missing visible Lobby heading presentation');
+  }
+  const boxes=visible.map(e=>{
+   const r=e.getBoundingClientRect(),cs=getComputedStyle(e),range=document.createRange();range.selectNodeContents(e);
+   const samples=e.matches('img')?[r]:[...range.getClientRects()].filter(x=>x.width>0&&x.height>0);
+   const hit=samples.length>0&&samples.every(b=>{const x=b.left+b.width/2,y=b.top+b.height/2;const el=document.elementFromPoint(x,y);return !!el&&(e===el||e.contains(el))});
+   return {tag:e.tagName,label:e.textContent.trim()||'The Lobby wordmark',left:r.left,right:r.right,top:r.top,bottom:r.bottom,width:r.width,height:r.height,visible:cs.display!=='none'&&cs.visibility==='visible'&&Number(cs.opacity)>0,hit};
+  });
+  const top=Math.min(...boxes.map(b=>b.top)),bottom=Math.max(...boxes.map(b=>b.bottom));
+  return {id,heading:h.textContent.trim().slice(0,150),headingTag:h.tagName,boxes,top,bottom,targetTop:tr.top,header:hb.bottom,headerTop:hb.top,headerHeight:hb.height,obstruction,clearance:top-obstruction,rootPadding:parseFloat(getComputedStyle(document.documentElement).scrollPaddingTop),targetMargin:parseFloat(getComputedStyle(t).scrollMarginTop),viewport:innerHeight,viewportWidth:innerWidth,scrollY,hash:location.hash,hit:boxes.every(b=>b.hit),overflow:document.documentElement.scrollWidth>innerWidth+1};
+ },id)
 }
-function readable(m){return m.hash==='#'+m.id&&m.clearance>=11.5&&m.bottom<=m.viewport+1&&m.hit&&!m.overflow&&Math.abs(m.rootPadding-m.header-13)<=1.5&&Math.abs(m.targetMargin)<=.5}
+function readable(m){return m.hash==='#'+m.id&&m.heading.length>0&&m.clearance>=11.5&&m.bottom<=m.viewport+1&&m.top>=0&&m.boxes.every(b=>b.visible&&b.width>1&&b.height>1&&b.left>=-1&&b.right<=m.viewportWidth+1)&&m.hit&&!m.overflow&&Math.abs(m.rootPadding-m.headerHeight-13)<=1.5&&Math.abs(m.targetMargin)<=.5}
 const reference=[['group-therapy.html','before-joining'],['fees-insurance.html','fee-schedule'],['assessment-report-support.html','report-inquiry'],['academic-scholarly-review.html','review-inquiry']];
 for(const width of [390,768,1440])for(const [route,id] of reference)await run(browser,width,async p=>{
  await goto(p,'before',route);await p.locator('main a[href="#'+id+'"]').first().click();const m=await anchor(p,id);report.anchors.push({version:'before',route,width,method:'pointer',...m});await p.screenshot({path:out+'/'+route.replace('.html','')+'-'+id+'-'+width+'-before.jpg',type:'jpeg',quality:80});
@@ -42,7 +64,7 @@ for(const width of [390,768,1440])for(const route of routes)await run(browser,wi
 });
 for(const width of [390,768,1440])for(const [route,id] of [['contact.html','inquiry-form'],['team.html','clinicians']])await run(browser,width,async p=>{
  await goto(p,'after',route+'#'+id);const m=await anchor(p,id);check('W-01-protected-direct',readable(m),{route,width,...m});
- if(route==='contact.html'){const extra=await p.evaluate(()=>{const r=s=>document.querySelector(s).getBoundingClientRect(),h=r('header').bottom;return {intro:r('.contact-form-head p').top,first:r('#consultation-name').bottom,header:h,height:innerHeight}});check('W-01-contact-intro',extra.intro>extra.header&&extra.first<=extra.height,extra);}
+ if(route==='contact.html'){const extra=await p.evaluate(()=>{const r=s=>document.querySelector(s).getBoundingClientRect(),b=r('header.sb8-header'),h=b.bottom>0&&b.top<innerHeight?Math.min(innerHeight,b.bottom):0;return {intro:r('.contact-form-head p').top,first:r('#consultation-name').bottom,header:h,height:innerHeight}});check('W-01-contact-intro',extra.intro>extra.header&&extra.first<=extra.height,extra);}
 });
 // Crop geometry and density: original assets, measured effective slot (browser
 // parses sizes through a CSS measurement element), actual decoded dimensions,
@@ -81,7 +103,7 @@ for(const width of [375,390,768,1024,1440])for(const version of ['before','after
 // Before/after actual approved source comparison, without fetching any original PNG
 // into the public page or changing deployed assets. Screenshots above are the crops.
 for(const width of [390,1440])await run(browser,width,async p=>{
- await goto(p,'after','services.html');const a=p.getByRole('link',{name:'Explore Group Therapy',exact:true});check('W-06-group-destination',await a.count()===1&&await a.getAttribute('href')==='/group-therapy.html',{width});await a.click();await ready(p);check('W-06-overview',new URL(p.url()).pathname==='/group-therapy.html'&&!new URL(p.url()).hash&&await p.locator('h1').isVisible()&&await p.locator('main').innerText().then(x=>/gathering interest/i.test(x)),{width,url:p.url()});
+ await goto(p,'after','services.html');const card=p.locator('article#group-therapy');const a=card.getByRole('link',{name:'Explore Group Therapy',exact:true});const candidate=card.locator('a.services-primary-link');const info={width,accessibleTree:await card.ariaSnapshot(),visibleLabel:await candidate.innerText(),href:await candidate.getAttribute('href')};report.links.push(info);check('W-06-group-destination',await a.count()===1&&await a.isVisible()&&info.visibleLabel.trim()==='Explore Group Therapy'&&info.href==='/group-therapy.html',info);await a.click();await ready(p);check('W-06-overview',new URL(p.url()).pathname==='/group-therapy.html'&&!new URL(p.url()).hash&&await p.locator('h1').isVisible()&&await p.locator('main').innerText().then(x=>/gathering interest/i.test(x)),{width,url:p.url()});
 });
 for(const width of [390,1440])for(const route of pro)await run(browser,width,async p=>{
  const gather=()=>p.evaluate(()=>[...document.querySelectorAll('main a[href^="mailto:"],header a[href^="mailto:"]')].map(a=>({href:a.getAttribute('href'),label:a.textContent.trim(),accessible:a.getAttribute('aria-label')||a.textContent.trim(),visible:!!a.getClientRects().length,h:a.getBoundingClientRect().height,w:a.getBoundingClientRect().width,subject:new URL(a.href).searchParams.get('subject')})));
@@ -106,7 +128,7 @@ for(const [name,engine] of Object.entries({chromium,firefox,webkit})){
    const d=nav.locator('.nav-group').nth(i),summary=d.locator(':scope > summary');
    await summary.focus();await p.keyboard.press(i%2?'Space':'Enter');await pause();check('W-03-native-open',await opened(d)&&(!compact||await opened(parent)),{name,width,i});
    const links=d.locator('a');await p.keyboard.press('Tab');await pause();check('W-03-inside',await opened(d)&&(!compact||await opened(parent))&&await d.evaluate(e=>e.contains(document.activeElement)),{name,width,i});
-   await links.last().focus();await p.keyboard.press('Tab');await pause();check('W-03-forward-exit',!await opened(d)&&!await d.evaluate(e=>e.contains(document.activeElement)),{name,width,i});
+   await links.last().focus();const beforeFocus=await p.evaluate(()=>({tag:document.activeElement?.tagName,text:document.activeElement?.textContent?.trim(),hasFocus:document.hasFocus()}));await p.keyboard.press('Tab');await pause();const departure=await d.evaluate(e=>({open:e.open,inside:e.contains(document.activeElement),tag:document.activeElement?.tagName,text:document.activeElement?.textContent?.trim().slice(0,120),hasFocus:document.hasFocus(),parentOpen:e.closest('.compact')?.open}));check('W-03-forward-exit',!departure.open&&!departure.inside,{name,width,i,beforeFocus,departure});
    if(compact&&!await opened(parent)){await parent.locator(':scope > summary').focus();await p.keyboard.press('Enter');await pause();}
    await summary.focus();await p.keyboard.press('Enter');await pause();await p.keyboard.press('Shift+Tab');await pause();check('W-03-reverse-exit',!await opened(d)&&!await d.evaluate(e=>e.contains(document.activeElement)),{name,width,i});
    if(compact&&!await opened(parent)){await parent.locator(':scope > summary').focus();await p.keyboard.press('Enter');await pause();}

@@ -13,13 +13,21 @@
  updateClearance();
  if('ResizeObserver' in window)new ResizeObserver(updateClearance).observe(header);
  else window.addEventListener('resize',updateClearance,{passive:true});
+ // Reconcile after native focus traversal, including nested WebKit details.
+ // Never intercept Tab or move focus; Escape retains its existing restoration.
  let pending=0;
- header.addEventListener('focusout',()=>{
-  cancelAnimationFrame(pending);
-  pending=requestAnimationFrame(()=>{
-   const active=document.activeElement;
-   for(const disclosure of [...header.querySelectorAll('details[open]')].reverse())
-    if(!disclosure.contains(active))disclosure.open=false;
-  });
+ const reconcileFocus=()=>{
+  const active=document.activeElement;
+  for(const disclosure of [...header.querySelectorAll('details[open]')].reverse())
+   if(!disclosure.contains(active))disclosure.open=false;
+ };
+ const scheduleFocusCheck=()=>{
+  clearTimeout(pending);
+  pending=setTimeout(reconcileFocus,0);
+ };
+ header.addEventListener('focusout',scheduleFocusCheck);
+ document.addEventListener('focusin',scheduleFocusCheck,true);
+ document.addEventListener('keyup',event=>{
+  if(event.key==='Tab'&&header.querySelector('details[open]'))scheduleFocusCheck();
  });
 })();
