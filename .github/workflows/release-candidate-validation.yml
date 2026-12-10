@@ -6,6 +6,7 @@ on:
       - '**/*.css'
       - 'ops/capture-integrated-acceptance.mjs'
       - 'ops/phase11-audit-acceptance.mjs'
+      - 'ops/updated-audit-acceptance.mjs'
       - 'ops/release-candidate-crossbrowser.mjs'
       - 'tests/practice-centered-acquisition.browser.mjs'
       - '.github/workflows/release-candidate-validation.yml'
@@ -74,6 +75,8 @@ jobs:
             sleep 1
           done
           exit 1
+      - name: Seven updated audit findings — targeted rendered acceptance
+        run: node ops/updated-audit-acceptance.mjs
       - name: Integrated 52-scan axe, all changed full-page screenshots and six-phone CTA visibility
         run: node ops/capture-integrated-acceptance.mjs
       - name: Phase 4 responsive inquiry, clinician ordering, hours and accessibility acceptance

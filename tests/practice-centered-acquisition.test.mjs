@@ -22,5 +22,5 @@ test('individual psychotherapy pages retain founder-first order and verified Jas
   assert.ok(s.includes('Accepting New Clients'));assert.ok(s.includes('individual psychotherapy for '+(p==='adult-therapy.html'?'adults':'adolescents ages 12 and older')));
   assert.ok(s.includes('subject to clinical fit and confirmed availability'));assert.ok(s.includes('Psychotherapy Caseload Currently Full'));
  }
- const n=main('new-clients.html');assert.ok(n.includes('Stonebridge welcomes new psychotherapy inquiries.'));assert.ok(n.includes("Dr. Bryant's personal psychotherapy caseload is currently full."));assert.ok(n.indexOf('href="team.html#clinicians"')<n.indexOf(booking));assert.ok(n.includes('without your knowledge and consent'));
+ const n=main('new-clients.html');assert.ok(n.includes('Stonebridge welcomes new psychotherapy inquiries.'));assert.ok(n.includes("Dr. Bryant's personal psychotherapy caseload is currently full."));assert.ok(n.indexOf(booking)<n.indexOf('href="team.html#clinicians"'));assert.ok(n.includes('Appointments are subject to clinical fit, availability and confirmation.'));assert.ok(n.includes('href="/contact.html#inquiry-form"'));assert.ok(n.includes('without your knowledge and consent'));
 });
