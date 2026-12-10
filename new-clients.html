@@ -46,6 +46,27 @@
   <meta name="twitter:image" content="https://stonebridgepsychgroup.com/about-bridge-hero.png">
   <link rel="stylesheet" href="/phase8b-navigation.css?v=20261209b1">
   <link rel="stylesheet" href="/phase8b-editorial.css?v=20261209b2">
+<style id="sb13-compact-new-clients">
+/* Keep the original desktop photographic treatment. On mobile only, the
+   display:contents hero has no positioning box; its legacy overlay must
+   not escape into the decision pathways. */
+@media(max-width:700px){
+ html body.new-client-access-page[data-sb8-editorial] main{display:flex;flex-direction:column}
+ html body.new-client-access-page[data-sb8-editorial] main .access-hero.sb-standard-hero{display:contents!important}
+ html body.new-client-access-page[data-sb8-editorial] main .access-hero.sb-standard-hero::before,
+ html body.new-client-access-page[data-sb8-editorial] main .access-hero.sb-standard-hero::after{display:none!important;content:none!important}
+ html body.new-client-access-page[data-sb8-editorial] main .access-hero-copy.sb-standard-hero-copy{order:0;box-sizing:border-box;width:100%!important;min-height:0!important;padding:24px 20px 16px!important;margin:0!important;background:#f4ede3;color:#102e46!important;position:relative;z-index:auto}
+ html body.new-client-access-page[data-sb8-editorial] main .access-hero-copy h1{color:#102e46!important;text-shadow:none!important}
+ html body.new-client-access-page[data-sb8-editorial] main .access-hero-copy .access-kicker{color:#785b35!important}
+ html body.new-client-access-page[data-sb8-editorial] main .access-hero-copy>p{color:#4d5a60!important}
+ html body.new-client-access-page[data-sb8-editorial] main .access-hero-copy>p a{color:#102e46!important;text-decoration:underline}
+ html body.new-client-access-page[data-sb8-editorial] main .access-template-section{order:1;padding-block:18px!important}
+ html body.new-client-access-page[data-sb8-editorial] main .access-hero-media.sb-standard-hero-media{order:2;position:relative!important;inset:auto!important;width:100%!important;height:150px!important;min-height:150px!important;flex:0 0 150px;margin:0!important;z-index:auto;overflow:hidden}
+ html body.new-client-access-page[data-sb8-editorial] main>.sb-utility-strip{order:3}
+ body.new-client-access-page .access-path-row{padding-block:12px}
+ body.new-client-access-page .access-path-row .btn{min-height:44px}
+}
+</style>
 </head>
 <body class="new-client-access-page" data-sb8-editorial="true">
   <a class="skip-link" href="#main-content">Skip to main content</a>
@@ -56,12 +77,12 @@
       <div class="access-hero-copy sb-standard-hero-copy">
         <div class="access-hero-rule"></div>
         <div class="access-kicker">New clients</div>
-        <h1>Ready to begin?</h1>
-        <p>Stonebridge welcomes new psychotherapy inquiries. Dr. Bryant's personal psychotherapy caseload is currently full. <a href="team.html#clinicians">Explore our clinicians</a> to learn about available care before requesting an appointment through Stonebridge’s client portal. Requests remain pending until Stonebridge confirms clinical fit and availability.</p>
+        <h1>Starting care.</h1>
+        <p>Stonebridge welcomes new psychotherapy inquiries. Dr. Bryant's personal psychotherapy caseload is currently full. <a href="team.html#clinicians">Explore our clinicians</a> before choosing your next step. Requests remain pending until Stonebridge confirms clinical fit and availability.</p>
       </div>
       <figure class="access-hero-media sb-standard-hero-media">
         <picture>
-          <source type="image/webp" srcset="hero-about-interior-960.webp 960w, hero-about-interior-1600.webp 1600w, hero-about-interior-2000.webp 2000w" sizes="100vw">
+          <source type="image/webp" srcset="hero-about-interior-960.webp 960w, hero-about-interior-1600.webp 1600w, hero-about-interior-2000.webp 2000w" sizes="(max-width:700px) 100vw, 51vw">
           <img src="hero-about-interior.jpg" alt="Quiet, warmly lit psychotherapy office" width="2000" height="1116" fetchpriority="high" decoding="async">
         </picture>
       </figure>
@@ -115,32 +136,34 @@
       </div>
 
       <div>
-        <div class="footer-title">Care</div>
+        <div class="footer-title" role="heading" aria-level="2">Care</div>
         <div class="footer-links">
-          <a href="services.html">Services</a>
-          <a href="fees-insurance.html">Fees &amp; Insurance</a>
-          <a href="new-clients.html">New Clients</a>
-        </div>
-      </div>
-
-      <div>
-        <div class="footer-title">Practice</div>
-        <div class="footer-links">
-          <a href="about.html">About</a>
-            <a href="team-founder.html">Founder</a>
-          <a href="for-clinicians.html">Professional Services</a>
-          <a href="forensic.html">Forensic Services</a>
-          <a href="careers.html">Careers</a>
+          <a href="services.html">Clinical services</a>
+          <a href="new-clients.html">New clients</a>
+          <a href="fees-insurance.html">Fees &amp; insurance</a>
           <a href="portal.html">Client Portal</a>
         </div>
       </div>
 
       <div>
-        <div class="footer-title">Contact</div>
+        <div class="footer-title" role="heading" aria-level="2">Practice</div>
+        <div class="footer-links">
+          <a href="about.html">About</a>
+          <a href="team.html">Clinicians</a>
+          <a href="team-founder.html">Founder</a>
+          <a href="for-clinicians.html">Professional Services</a>
+          <a href="forensic.html">Forensic Services</a>
+          <a href="careers.html">Careers</a>
+        </div>
+      </div>
+
+      <div>
+        <div class="footer-title" role="heading" aria-level="2">Connect</div>
         <div class="footer-links">
           <span>Serving Illinois via telehealth</span>
           <a href="mailto:info@stonebridgepsychgroup.com">info@stonebridgepsychgroup.com</a>
           <a href="tel:+17734171688">(773) 417-1688</a>
+          <a href="privacy-information.html">Privacy &amp; information use</a>
           <a href="https://www.linkedin.com/company/stonebridge-psychological-group/" target="_blank" rel="noopener noreferrer" aria-label="Stonebridge Psychological Group on LinkedIn">LinkedIn</a>
           <a href="https://www.facebook.com/profile.php?id=61590354182651" target="_blank" rel="noopener noreferrer" aria-label="Stonebridge Psychological Group on Facebook">Facebook</a>
         </div>
@@ -159,7 +182,7 @@
 
     <div class="container footer-bottom">
       <div class="footer-small">© 2026 Stonebridge Psychological Group. All rights reserved.</div>
-      <div class="footer-small"><a href="mailto:info@stonebridgepsychgroup.com">info@stonebridgepsychgroup.com</a> · <a href="tel:+17734171688">(773) 417-1688</a></div>
+      
     </div>
   </footer>
   <script src="script.js?v=20261209phase8b1"></script>
