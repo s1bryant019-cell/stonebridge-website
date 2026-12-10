@@ -6,11 +6,11 @@ const h=read('for-clinicians.html');
 const main=h.match(/<main\b[\s\S]*?<\/main>/)[0];
 const rows=[...main.matchAll(/<article class="(?:clinicians-service-row hub-service|service-row)" id="([^"]+)"[\s\S]*?<\/article>/g)];
 const expected=[
- ['writing-review','Psychological Assessment Report Drafting &amp; Review','$300 per hour','Inquire About Assessment Report Support','Assessment Report Support Inquiry'],
- ['consultation-supervision','External Clinical Supervision','$200 per hour','Inquire About External Supervision','External Clinical Supervision Inquiry'],
- ['clinical-consultation','Individual Clinical Consultation','$200 per hour','Request Clinical Consultation','Individual Clinical Consultation Inquiry'],
- ['scholarly-review','Academic &amp; Scholarly Review','$200 per hour','Request Scholarly Review','Academic and Scholarly Review Inquiry'],
- ['professional-education','Professional Education &amp; Speaking','$450 per event','Request a Presentation or Workshop','Professional Education and Speaking Inquiry']
+ ['writing-review','Psychological Assessment Report Drafting &amp; Review','$300 per hour','Email about Report Support','Assessment Report Support Inquiry'],
+ ['consultation-supervision','External Clinical Supervision','$200 per hour','Email about External Supervision','External Clinical Supervision Inquiry'],
+ ['clinical-consultation','Individual Clinical Consultation','$200 per hour','Email about Clinical Consultation','Individual Clinical Consultation Inquiry'],
+ ['scholarly-review','Academic &amp; Scholarly Review','$200 per hour','Email about Scholarly Review','Academic and Scholarly Review Inquiry'],
+ ['professional-education','Professional Education &amp; Speaking','$450 per event','Email about Education &amp; Speaking','Professional Education and Speaking Inquiry']
 ];
 test('Phase 3 service order, exact fees and service-specific inquiry paths',()=>{
  assert.equal(rows.length,5);

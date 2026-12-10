@@ -86,7 +86,7 @@ try {
     assert.equal(await page.locator('main a[href="'+booking+'"]').count()>0,true);
     assert.equal(await page.locator('main a[href="team.html#clinicians"]').count()>0,true);
     await visit('for-clinicians.html');
-    await page.waitForFunction(() => document.querySelector('.sb8-header .header-action a')?.textContent === 'Professional Services Inquiry');
+    await page.waitForFunction(() => document.querySelector('.sb8-header .header-action a')?.textContent === 'Email a Professional Inquiry');
     assert.equal(await href('.sb8-header .header-action a'),professional);
     assert.equal(await page.locator('main a[href^="mailto:"]').count()>0,true);
     assert.equal(await page.locator('main a[href^="https://www.therapyportal.com/"]').count(),0);

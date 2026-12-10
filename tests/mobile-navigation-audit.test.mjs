@@ -11,17 +11,16 @@ test("mobile anchor destinations clear the sticky site header", () => {
     "services.html": ["services-offered"],
     "team.html": ["clinicians"]
   };
-  for (const [file, ids] of Object.entries(anchors)) {
-    const html = page(file);
-    if(file==="team.html"&&html.includes('data-sb8-approved="true"')){assert.ok(html.includes('id="clinicians"'));assert.match(page("ops/phase8a-photographic/photographic.css"),/html\{scroll-padding-top:94px\}/);continue;}
-    const style = html.match(/<style id="stonebridge-mobile-section-anchor-20261019">([\s\S]*?)<\/style>/)?.[1];
-    assert.ok(style, `Mobile anchor styling is missing from ${file}`);
-    assert.match(style, /@media \(max-width:760px\)/);
-    assert.match(style, /scroll-margin-top:88px/);
-    for (const id of ids) {
-      assert.ok(html.includes(`id="${id}"`), `Missing actual anchor ${id} in ${file}`);
-      assert.ok(style.includes("#" + id), `Missing scroll offset for ${id} in ${file}`);
-    }
+  const css=page("phase8b-navigation.css"), js=page("phase8b-navigation.js");
+  assert.match(css,/scroll-padding-block-start:var\(--sb-anchor-clearance,var\(--sb-anchor-fallback\)\)/);
+  assert.match(css,/scroll-margin-top:0!important;scroll-margin-block-start:0!important/);
+  assert.match(js,/getBoundingClientRect\(\)\.height\)\+13/);
+  assert.match(js,/ResizeObserver/);
+  for(const [file,ids] of Object.entries(anchors)){
+    const html=page(file);
+    assert.match(html,/phase8b-navigation\.css\?v=20261210w1/);
+    assert.match(html,/phase8b-navigation\.js\?v=20261210w1/);
+    for(const id of ids)assert.ok(html.includes('id="'+id+'"'),file+' '+id);
   }
 });
 
