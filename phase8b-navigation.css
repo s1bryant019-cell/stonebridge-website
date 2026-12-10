@@ -40,3 +40,8 @@ html:has(.sb8-header){--sb-anchor-fallback:104px;scroll-padding-top:var(--sb-anc
 @media(max-width:700px){html:has(.sb8-header){--sb-anchor-fallback:84px}}
 html:has(.sb8-header) body :is(main[id],main [id]){scroll-margin-top:0!important;scroll-margin-block-start:0!important}
 @media(prefers-reduced-motion:reduce){html:has(.sb8-header){scroll-behavior:auto!important}}
+
+/* W-07: shorter labels must not shrink actual pointer/keyboard targets.
+   Maintain a one-pixel rounding allowance in all browser engines. */
+body[data-professional-hub] main a[href^="mailto:info@stonebridgepsychgroup.com?subject="]{min-height:45px!important;box-sizing:border-box}
+body[data-professional-hub] main a.text-link[href^="mailto:info@stonebridgepsychgroup.com?subject="]{display:inline-flex;align-items:center;max-width:100%;white-space:normal;overflow-wrap:anywhere}
