@@ -91,3 +91,6 @@ body.home[data-sb8-approved] .care-feature{position:relative}body.home[data-sb8-
 @media(min-width:701px){body[data-sb8-approved] .study-opening-grid{row-gap:12px;grid-template-rows:auto auto;align-content:center}body[data-sb8-approved] .study-opening-grid>.study-opening-copy{grid-column:2;grid-row:1;align-self:end}body[data-sb8-approved] .study-opening-grid>.study-portrait{grid-column:1;grid-row:1/3;align-self:center}body[data-sb8-approved] .study-opening-grid>.study-opening-introduction{grid-column:2;grid-row:2;align-self:start}}
 body[data-sb8-approved] .study-opening-introduction>p{font-size:17px;max-width:52ch}body[data-sb8-approved] .study-opening-introduction>p:last-child{margin-bottom:0}
 @media(max-width:700px){body[data-sb8-approved] .study-opening-grid>.study-opening-copy,body[data-sb8-approved] .study-opening-grid>.study-portrait,body[data-sb8-approved] .study-opening-grid>.study-opening-introduction{grid-column:1;grid-row:auto}body[data-sb8-approved] .study-opening .study-open-status{margin-top:12px}body[data-sb8-approved] .study-opening .study-actions{margin-top:12px}}
+
+/* R-06: smooth the approved homepage padding independently of header switch. */
+@media(min-width:1201px){body[data-sb8-approved] .home-hero .hero-copy{padding-block:clamp(42px,calc(9.583333vw - 73px),65px)}}

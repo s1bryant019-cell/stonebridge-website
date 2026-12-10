@@ -154,7 +154,7 @@ for(const x of after){
   if(x.width<=760)check('SB-11-mobile-table',x.feeDisplay==='table'&&x.feeHeaderDisplay==='table-header-group'&&x.feeHeaderScopes.every(v=>v==='col')&&x.feeTable?.right<=x.width+1,{width:x.width,table:x.feeTable,display:x.feeDisplay,thead:x.feeHeaderDisplay});
  }
  if(x.f==='new-clients.html'){
-  check('SB-13-paths',x.accessPaths.length===2&&x.accessPaths[0].href==='https://www.therapyportal.com/p/stonebridge60634/appointments/availability/'&&x.accessPaths[1].href==='contact.html'&&x.primary?.bottom<=x.secondary?.y,{width:x.width,paths:x.accessPaths});
+  check('SB-13-paths',x.accessPaths.length===2&&x.accessPaths[0].href==='https://www.therapyportal.com/p/stonebridge60634/appointments/availability/'&&x.accessPaths[1].href==='/contact.html#inquiry-form'&&x.primary?.bottom<=x.secondary?.y,{width:x.width,paths:x.accessPaths});
   check('SB-13-mobile-overlay',x.accessOverlay==='none'&&x.accessHeadingColor==='rgb(16, 46, 70)'&&x.accessPhoto?.h>=149&&x.accessPhoto.y>=x.secondary.bottom&&x.primary.bottom<baseline?.primary?.bottom,{width:x.width,overlay:x.accessOverlay,headingColor:x.accessHeadingColor,photo:x.accessPhoto,primary:x.primary,baselinePrimary:baseline?.primary});
  }
  if(['adult-therapy.html','adolescent-therapy.html','individual-therapy.html'].includes(x.f)){
