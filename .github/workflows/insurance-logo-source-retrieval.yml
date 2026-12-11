@@ -12,7 +12,7 @@ jobs:
     steps:
       - uses: actions/checkout@v4
         with:
-          ref: 600c487a549b2732e06b95a4d65c79aa83fde2b8
+          ref: da11e5b2ae07b92ecbc20f5c42d98866f2f5ca97
           fetch-depth: 0
           persist-credentials: false
       - uses: actions/setup-node@v4
@@ -58,7 +58,12 @@ jobs:
                   check(await page.locator('#therapy-style .therapy-method-row').count()===7,label+' three experiential and four approach rows');
                   if(width===390)check(m.statusBox.bottom<=844&&m.actions.bottom<=844,label+' status and pathways first screen');
                 }
-                if(path==='team-jasmine-wilson.html'){check(m.status.includes('Accepting New Clients')&&m.body.includes('Postgraduate Clinical Associate')&&m.body.includes('clinical supervision of Dr. Stephen W. Bryant')&&m.body.includes('Gestalt-informed')&&m.body.includes('ADHD-related concerns')&&m.body.includes('4:00–6:00 PM CT')&&m.body.includes('8:00 AM–12:00 PM CT')&&!/Tuesday|\bERP\b|\bI-CBT\b|autism-informed psychotherapy/.test(m.body)&&m.links.some(a=>a.href.includes('appointments/availability')),label+' Jasmine independent scope and schedule')}
+                if(path==='team-jasmine-wilson.html'){
+                  const hours=await page.locator('.cp-availability article').evaluateAll(es=>es.map(e=>[e.querySelector('strong').textContent.trim(),e.querySelector('span').textContent.trim()]));
+                  const role=await page.locator('.study-opening-copy .study-kicker').textContent();
+                  const checks={status:/Accepting New Clients/i.test(m.status),role:role.trim()==='Postgraduate Clinical Associate',supervision:m.full.includes('clinical supervision of Dr. Stephen W. Bryant'),approach:m.body.includes('Gestalt-informed'),adhd:m.body.includes('ADHD-related concerns'),hours:JSON.stringify(hours)===JSON.stringify([['Friday','4:00–6:00 PM CT'],['Saturday','8:00 AM–12:00 PM CT']]),noMisattribution:!/Tuesday|\bERP\b|\bI-CBT\b|autism-informed psychotherapy/.test(m.full),booking:m.links.some(a=>a.href.includes('appointments/availability'))};
+                  check(Object.values(checks).every(Boolean),label+' Jasmine scope and schedule '+JSON.stringify(checks));
+                }
                 if(path==='services.html'){check(await page.locator('.services-clinical-focus-grid>article').count()===6,label+' six practice focus entries');check(await page.locator('main').evaluate(m=>{const group=m.querySelector('#group-therapy'),focus=m.querySelector('.services-clinical-focus'),pro=m.querySelector('#professional-services-section');return !!(group.compareDocumentPosition(focus)&Node.DOCUMENT_POSITION_FOLLOWING)&&!!(focus.compareDocumentPosition(pro)&Node.DOCUMENT_POSITION_FOLLOWING)}),label+' services before focus and professional transition');await page.getByRole('link',{name:'View Service Options',exact:true}).click();check(new URL(page.url()).hash==='#services-offered',label+' service anchor')}
                 if(path==='adult-therapy.html')check(await page.locator('.individual-focus').count()===6&&m.body.includes('Our clinicians bring different clinical strengths'),label+' adult six focus entries and fit');
                 if(path==='adolescent-therapy.html'){check(m.body.includes('Developmentally responsive and play-based approaches')&&m.body.includes('adolescent psychiatric hospitalization')&&m.body.includes('outpatient')&&m.links.some(a=>a.href==='/team-founder.html#therapy-style'),label+' adolescent approach and continuity')}
