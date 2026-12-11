@@ -130,7 +130,7 @@ test("complete forensic fees and engagement terms live on the forensic page, not
   const fees = read("fees-insurance.html");
   const forensic = read("forensic.html");
   assert.doesNotMatch(fees, /id="forensic-professional-fees"/);
-  assert.match(fees, /href="forensic\.html#forensic-fees"/);
+  assert.match(fees, /href="\/?forensic\.html#forensic-fees"/);
   const start = forensic.indexOf('id="forensic-fees"');
   const end = forensic.indexOf('<section class="forensic-cta"', start);
   assert.ok(start > 0 && end > start, "forensic fee table precedes professional inquiry section");
