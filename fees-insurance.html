@@ -1592,89 +1592,90 @@ body.fees-page .fee-table th:last-child{text-align:right!important}
 }
 </style>
   <style id="insurance-first-directory">
-/* Use the established Phase 8B split hero, paper palette, editorial typography,
-   full-width photograph and aligned content rail. Only compact the opening enough
-   to make the directory immediately discoverable on a phone. */
+/* Page-specific use of the shared Stonebridge editorial hero and paper palette. */
 html body.fees-page[data-static-hero-system][data-sb8-editorial] main .insurance-opening.sb-standard-hero .fees-hero-copy.sb-standard-hero-copy{min-height:0!important;padding:clamp(38px,5vw,74px) clamp(25px,3vw,48px) clamp(38px,5vw,74px) max(32px,calc((100vw - 1180px)/2))!important}
 html body.fees-page[data-static-hero-system][data-sb8-editorial] main .insurance-opening.sb-standard-hero .fees-hero-copy.sb-standard-hero-copy>h1{font:500 clamp(2.8rem,4.6vw,4.65rem)/1.04 'EB Garamond',Georgia,serif!important;letter-spacing:-.025em!important;margin:10px 0 12px!important}
 html body.fees-page[data-static-hero-system][data-sb8-editorial] main .insurance-opening.sb-standard-hero .fees-hero-copy.sb-standard-hero-copy>p{margin:10px 0 0!important;font-size:1.0625rem!important;line-height:1.6!important}
 body.fees-page .insurance-opening .fees-hero-actions{margin-top:24px!important;gap:12px!important}
+body.fees-page .insurance-opening .fees-hero-actions>a{min-height:48px!important;border-radius:2px!important;line-height:1.35;padding:10px 16px!important}
 body.fees-page .insurance-opening .fees-hero-actions>a[href="#payment-options"]{background:var(--sb8-navy)!important;color:var(--sb8-paper)!important;border:1px solid var(--sb8-navy)!important}
 body.fees-page .insurance-opening .fees-hero-actions>a[href="#fee-schedule"]{background:transparent!important;color:var(--sb8-navy)!important;border:1px solid var(--sb8-navy)!important}
 body.fees-page .insurance-opening .fees-hero-actions>a:hover{outline:2px solid var(--sb8-accent);outline-offset:2px}
 body.fees-page .insurance-directory{padding:clamp(32px,4.2vw,62px) 0;background:var(--sb8-paper);border-bottom:1px solid var(--sb8-line);scroll-margin-top:100px}
 body.fees-page #fee-schedule{scroll-margin-top:100px}
+body.fees-page #pending-insurance-networks{scroll-margin-top:104px}
 body.fees-page .insurance-directory .insurance-heading{margin:0 0 24px}
-body.fees-page .insurance-directory .insurance-heading .fees-label{color:var(--sb8-accent)}
-body.fees-page .insurance-directory h2{margin:10px 0 0;color:var(--sb8-navy);font:500 clamp(2rem,3.1vw,3.15rem)/1.12 'EB Garamond',Georgia,serif;letter-spacing:-.02em}
-body.fees-page .insurance-plans{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));column-gap:clamp(24px,4vw,56px);row-gap:0;list-style:none;margin:0;padding:0}
-body.fees-page .insurance-plans li{min-width:0;display:grid;grid-template-columns:minmax(0,158px) minmax(0,1fr);gap:20px;align-items:start;padding:20px 0;border:0;border-top:1px solid var(--sb8-line);border-radius:0;box-shadow:none;background:transparent}
-body.fees-page .insurance-mark{min-width:0;min-height:76px;display:flex;align-items:center;justify-content:center;background:#fff;padding:10px 12px;box-sizing:border-box}
-body.fees-page .insurance-mark img{display:block;width:100%;height:56px;max-width:100%;object-fit:contain;object-position:center}
-body.fees-page [data-insurer="optum"] .insurance-mark img{height:56px}
-body.fees-page .insurance-plan-copy{min-width:0;overflow-wrap:normal;word-break:normal;hyphens:none;padding:4px 0}
+body.fees-page .insurance-directory h2{margin:0;color:var(--sb8-navy);font:500 clamp(2rem,3.1vw,3.15rem)/1.12 'EB Garamond',Georgia,serif;letter-spacing:-.02em}
+/* Column-major source order: six list items, no shared grid-row heights. */
+body.fees-page .insurance-plans{display:block;list-style:none;margin:0;padding:0;column-count:2;column-gap:clamp(28px,4vw,56px);column-fill:balance}
+body.fees-page .insurance-plans li{min-width:0;display:grid;grid-template-columns:minmax(0,210px) minmax(0,1fr);gap:20px;align-items:start;padding:18px 0 20px;border:0;border-top:1px solid var(--sb8-line);background:transparent;break-inside:avoid;page-break-inside:avoid}
+body.fees-page .insurance-plans li:nth-child(4){break-before:column}
+body.fees-page .insurance-mark{min-width:0;min-height:62px;display:flex;align-items:center;justify-content:flex-start;background:transparent;padding:5px 0;box-sizing:border-box}
+body.fees-page .insurance-mark img{display:block;width:100%;max-width:var(--insurance-mark-width,170px);height:52px;object-fit:contain;object-position:left center}
+body.fees-page [data-insurer="aetna"]{--insurance-mark-width:164px}
+body.fees-page [data-insurer="bcbsil"]{--insurance-mark-width:210px}
+body.fees-page [data-insurer="unitedhealthcare"]{--insurance-mark-width:180px}
+body.fees-page [data-insurer="optum"]{--insurance-mark-width:150px}
+body.fees-page [data-insurer="illinois-medicaid"]{--insurance-mark-width:205px}
+body.fees-page [data-insurer="guidehealth"]{--insurance-mark-width:190px}
+body.fees-page [data-insurer="illinois-medicaid"] .insurance-mark img{height:60px}
+body.fees-page .insurance-plan-copy{min-width:0;overflow-wrap:normal;word-break:normal;hyphens:none;padding:3px 0}
 body.fees-page .insurance-plan-copy strong{display:block;color:var(--sb8-navy);font:500 clamp(1.45rem,1.8vw,1.85rem)/1.12 'EB Garamond',Georgia,serif;letter-spacing:-.015em}
 body.fees-page .insurance-plan-copy span{display:block;margin-top:7px;font-size:.94rem;line-height:1.58;color:#435262}
-body.fees-page .insurance-exclusion{font-weight:600}
-body.fees-page .insurance-coverage-note{border-top:1px solid var(--sb8-line);max-width:none;padding-top:20px;margin:0 0 16px;font-size:.94rem;line-height:1.65;color:#435262}
-body.fees-page .insurance-actions{display:flex;align-items:center;flex-wrap:wrap;gap:12px}
-body.fees-page .insurance-actions .btn{min-height:48px;border-radius:2px;background:var(--sb8-navy);border:1px solid var(--sb8-navy);color:var(--sb8-paper);box-shadow:none}
-body.fees-page .insurance-actions .btn:hover{outline:2px solid var(--sb8-accent);outline-offset:2px}
-@media(max-width:1000px){
-html body.fees-page[data-static-hero-system][data-sb8-editorial] main .insurance-opening.sb-standard-hero .fees-hero-copy.sb-standard-hero-copy{padding:36px 28px!important}
-html body.fees-page[data-static-hero-system][data-sb8-editorial] main .insurance-opening.sb-standard-hero .fees-hero-copy.sb-standard-hero-copy>h1{font-size:clamp(2.5rem,5.3vw,3.6rem)!important}
-body.fees-page .insurance-plans li{grid-template-columns:minmax(0,120px) minmax(0,1fr);gap:16px}
-}
-@media(max-width:760px){
-body.fees-page .insurance-plans{grid-template-columns:minmax(0,1fr)}
-body.fees-page .insurance-plans li{grid-template-columns:minmax(0,122px) minmax(0,1fr);gap:16px;padding:15px 0}
-body.fees-page .insurance-plan-copy strong{font-size:1.45rem}
-}
-@media(max-width:700px){
-html body.fees-page[data-static-hero-system][data-sb8-editorial] main .insurance-opening.sb-standard-hero .fees-hero-copy.sb-standard-hero-copy{padding:24px 20px 22px!important}
-html body.fees-page[data-static-hero-system][data-sb8-editorial] main .insurance-opening.sb-standard-hero .fees-hero-copy.sb-standard-hero-copy>h1{font-size:clamp(2.65rem,10vw,3.5rem)!important;margin:8px 0 8px!important}
-html body.fees-page[data-static-hero-system][data-sb8-editorial] main .insurance-opening.sb-standard-hero .fees-hero-copy.sb-standard-hero-copy>p{font-size:1rem!important;margin:6px 0 0!important}
-html body.fees-page[data-static-hero-system][data-sb8-editorial] main .insurance-opening.sb-standard-hero .fees-hero-media.sb-standard-hero-media{height:clamp(140px,40vw,230px)!important}
-body.fees-page .insurance-opening .fees-hero-rule{margin-bottom:12px!important}
-body.fees-page .insurance-opening .fees-hero-actions{margin-top:16px!important;flex-direction:row!important;align-items:stretch;gap:8px!important}
-body.fees-page .insurance-opening .fees-hero-actions>a{flex:1 1 140px!important;width:auto!important;min-height:48px!important;padding:8px 10px!important;white-space:normal!important;text-align:center}
-body.fees-page .insurance-directory{padding:24px 0 32px}
-body.fees-page .insurance-directory .insurance-heading{margin-bottom:16px}
-body.fees-page .insurance-directory .fees-shell{width:calc(100% - 40px)!important}
-body.fees-page .insurance-mark{padding:8px;min-height:68px}
-body.fees-page .insurance-mark img{height:52px}
-body.fees-page [data-insurer="optum"] .insurance-mark img{height:52px}
-}
-@media(max-width:350px){body.fees-page .insurance-plans li{grid-template-columns:minmax(0,92px) minmax(0,1fr);gap:12px}body.fees-page .insurance-opening .fees-hero-actions>a{flex-basis:120px!important}}
-
-/* Live feedback: visible plan qualifiers and legible original wordmarks. */
-body.fees-page #pending-insurance-networks{scroll-margin-top:104px}
-body.fees-page .insurance-directory h2{margin-top:0}
 body.fees-page .insurance-plan-detail b{font-weight:700;color:var(--sb8-navy)}
 body.fees-page .insurance-exclusion{font-weight:400}
 body.fees-page .insurance-plan-copy .insurance-network-name{font-size:1.05rem;font-weight:600;color:var(--sb8-navy);margin-top:3px}
-body.fees-page .insurance-pending-link{margin:0;padding:16px 0;font-size:.94rem;line-height:1.55}
+body.fees-page .insurance-pending-link{margin:0;padding:12px 0 20px;font-size:.94rem;line-height:1.55}
 body.fees-page .insurance-pending-link a,body.fees-page .insurance-consultation{color:var(--sb8-navy);font-weight:600;text-decoration:underline;text-underline-offset:3px;overflow-wrap:break-word}
-body.fees-page .insurance-actions{gap:14px 22px}
+body.fees-page .insurance-contact{border-top:1px solid var(--sb8-line);padding-top:20px;display:grid;grid-template-columns:minmax(0,1fr) auto;gap:20px 30px;align-items:center}
+body.fees-page .insurance-coverage-note{max-width:64ch;margin:0;font-size:.94rem;line-height:1.65;color:#435262}
+body.fees-page .insurance-actions{display:flex;align-items:center;flex-wrap:wrap;gap:12px 20px}
+body.fees-page .insurance-actions .btn{min-height:48px;border-radius:2px;background:var(--sb8-navy);border:1px solid var(--sb8-navy);color:var(--sb8-paper);box-shadow:none}
+body.fees-page .insurance-actions .btn:hover{outline:2px solid var(--sb8-accent);outline-offset:2px}
 body.fees-page .insurance-actions .insurance-call{display:inline-flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;line-height:1.3;padding:10px 20px}
 body.fees-page .insurance-call-number{font-size:.9rem;font-weight:500;white-space:nowrap;font-variant-numeric:tabular-nums}
 body.fees-page .insurance-consultation{display:inline-flex;align-items:center;min-height:44px}
+body.fees-page .fees-cost-explainer .fees-cost-status{font-size:.83rem;color:var(--sb8-accent);margin:0 0 10px;font-weight:600}
 body.fees-page #fee-schedule .fees-rate-context p+p{margin-top:7px}
-@media(min-width:1001px){body.fees-page .insurance-plans li{grid-template-columns:minmax(0,180px) minmax(0,1fr);gap:20px}}
-@media(max-width:1000px){body.fees-page .insurance-plans{grid-template-columns:minmax(0,1fr)}body.fees-page .insurance-plans li{grid-template-columns:minmax(0,190px) minmax(0,1fr);gap:20px;padding:16px 0;align-items:center}}
-@media(max-width:480px){
- body.fees-page .insurance-plans li{grid-template-columns:minmax(0,116px) minmax(0,1fr);gap:14px}
- body.fees-page .insurance-plans li:is([data-insurer="bcbsil"],[data-insurer="guidehealth"]){grid-template-columns:minmax(0,1fr);gap:6px}
- body.fees-page .insurance-plans li[data-insurer="bcbsil"] .insurance-mark{width:min(100%,238px);min-height:54px;padding:8px}
- body.fees-page .insurance-plans li[data-insurer="guidehealth"] .insurance-mark{width:min(100%,180px);min-height:54px;padding:8px}
- body.fees-page .insurance-plans li:is([data-insurer="bcbsil"],[data-insurer="guidehealth"]) .insurance-mark img{height:38px}
- body.fees-page .insurance-plan-copy strong{font-size:1.4rem}
- body.fees-page [data-insurer="unitedhealthcare"] .insurance-plan-copy strong{font-size:clamp(1.13rem,5vw,1.4rem)}
- body.fees-page .insurance-actions{align-items:flex-start;flex-direction:column;gap:6px}
- body.fees-page .insurance-actions .insurance-call{width:100%}
-}
 body.fees-page #fee-schedule .fee-table thead th{text-transform:none!important;letter-spacing:.02em!important}
-@media(max-width:760px){body.fees-page .fee-table thead th:last-child{white-space:normal!important}}
+@media(max-width:1100px){
+ body.fees-page .insurance-plans{column-count:1}
+ body.fees-page .insurance-plans li,body.fees-page .insurance-plans li:nth-child(4){break-before:auto;grid-template-columns:minmax(0,210px) minmax(0,1fr);gap:20px;padding:16px 0}
+ body.fees-page .insurance-contact{grid-template-columns:minmax(0,1fr);gap:12px}
+}
+@media(max-width:1000px){
+ html body.fees-page[data-static-hero-system][data-sb8-editorial] main .insurance-opening.sb-standard-hero .fees-hero-copy.sb-standard-hero-copy{padding:36px 28px!important}
+ html body.fees-page[data-static-hero-system][data-sb8-editorial] main .insurance-opening.sb-standard-hero .fees-hero-copy.sb-standard-hero-copy>h1{font-size:clamp(2.5rem,5.3vw,3.6rem)!important}
+}
+@media(max-width:760px){
+ body.fees-page .insurance-plans li,body.fees-page .insurance-plans li:nth-child(4){grid-template-columns:minmax(0,170px) minmax(0,1fr);gap:16px;padding:15px 0}
+ body.fees-page .insurance-plan-copy strong{font-size:1.45rem}
+ body.fees-page .fee-table thead th:last-child{white-space:normal!important}
+}
+@media(max-width:700px){
+ html body.fees-page[data-static-hero-system][data-sb8-editorial] main .insurance-opening.sb-standard-hero .fees-hero-copy.sb-standard-hero-copy{padding:24px 20px 22px!important}
+ html body.fees-page[data-static-hero-system][data-sb8-editorial] main .insurance-opening.sb-standard-hero .fees-hero-copy.sb-standard-hero-copy>h1{font-size:clamp(2.65rem,10vw,3.5rem)!important;margin:8px 0 8px!important}
+ html body.fees-page[data-static-hero-system][data-sb8-editorial] main .insurance-opening.sb-standard-hero .fees-hero-copy.sb-standard-hero-copy>p{font-size:1rem!important;margin:6px 0 0!important}
+ html body.fees-page[data-static-hero-system][data-sb8-editorial] main .insurance-opening.sb-standard-hero .fees-hero-media.sb-standard-hero-media{height:150px!important;min-height:150px!important}
+ body.fees-page .insurance-opening .fees-hero-rule{margin-bottom:12px!important}
+ body.fees-page .insurance-opening .fees-hero-actions{width:100%;margin-top:12px!important;flex-direction:column!important;align-items:stretch;gap:12px!important}
+ body.fees-page .insurance-opening .fees-hero-actions>a{flex:none!important;width:100%!important;max-width:100%;min-height:48px!important;padding:10px 16px!important;white-space:normal!important;text-align:center;line-height:1.35;margin:0!important}
+ body.fees-page .insurance-directory{padding:20px 0 32px}
+ body.fees-page .insurance-directory .insurance-heading{margin-bottom:12px}
+ body.fees-page .insurance-directory .fees-shell{width:calc(100% - 40px)!important}
+ body.fees-page .insurance-actions{align-items:stretch;flex-direction:column;gap:6px}
+ body.fees-page .insurance-actions .insurance-call{width:100%}
+ body.fees-page .insurance-consultation{justify-content:center}
+}
+@media(max-width:480px){
+ /* All six use exactly the same stacked composition on narrow phones. */
+ body.fees-page .insurance-plans li,body.fees-page .insurance-plans li:nth-child(4){grid-template-columns:minmax(0,1fr);gap:6px;padding:12px 0 15px}
+ body.fees-page .insurance-mark{min-height:0;padding:0;justify-content:flex-start}
+ body.fees-page .insurance-mark img{height:42px;max-width:min(100%,var(--insurance-mark-width,170px))}
+ body.fees-page [data-insurer="bcbsil"]{--insurance-mark-width:238px}
+ body.fees-page [data-insurer="illinois-medicaid"] .insurance-mark img{height:56px}
+ body.fees-page .insurance-plan-copy strong{font-size:1.45rem}
+}
 </style>
 </head>
 
@@ -1714,22 +1715,17 @@ body.fees-page #fee-schedule .fee-table thead th{text-transform:none!important;l
           <li data-insurer="illinois-medicaid"><div class="insurance-mark"><img src="/assets/insurance/illinois-medicaid.png" alt="" width="281" height="75" loading="eager" decoding="async"></div><div class="insurance-plan-copy"><strong>Illinois Medicaid</strong><span>Fee-for-service (FFS)</span></div></li>
           <li data-insurer="guidehealth"><div class="insurance-mark"><img src="/assets/insurance/guidehealth.png" alt="" width="585" height="120" loading="eager" decoding="async"></div><div class="insurance-plan-copy"><strong>Guidehealth</strong><span class="insurance-network-name">Behavioral Health Network</span><span>Advocate Medical Group West (Site 099)</span></div></li>
         </ul>
-        <p class="insurance-pending-link"><a href="#pending-insurance-networks">Don’t see your insurer? View networks pending participation.</a></p>
-        <p class="insurance-coverage-note">Coverage depends on your specific plan and the service you receive. Stonebridge verifies eligibility before billing. Verification does not guarantee payment.</p>
-        <div class="insurance-actions"><a class="btn btn-primary insurance-call" href="tel:+17734171688"><span>Call about my plan</span><span class="insurance-call-number">(773) 417-1688</span></a><a class="insurance-consultation" href="/contact.html#inquiry-form">Request a consultation</a></div>
-      </div>
-    </section>
-
-    <section class="sb-utility-strip sb-utility-strip--beige" aria-label="Page information">
-      <div class="sb-utility-strip__inner">
-        <span class="sb-utility-strip__item">Accepting new clients</span>
-        
-        <span class="sb-utility-strip__item">Private pay + out-of-network options</span>
+        <p class="insurance-pending-link"><a href="#pending-insurance-networks">View pending networks</a></p>
+        <div class="insurance-contact">
+          <p class="insurance-coverage-note">Coverage depends on your specific plan and the service you receive. Stonebridge verifies eligibility before billing. Verification does not guarantee payment.</p>
+          <div class="insurance-actions"><a class="btn btn-primary insurance-call" href="tel:+17734171688"><span>Call about my plan</span><span class="insurance-call-number">(773) 417-1688</span></a><a class="insurance-consultation" href="/contact.html#inquiry-form">Request a consultation</a></div>
+        </div>
       </div>
     </section>
 
     <section class="fees-cost-explainer" aria-labelledby="fees-cost-explainer-title">
       <div class="fees-shell">
+        <p class="fees-cost-status">Accepting new clients · Private pay + out-of-network options</p>
         <h2 id="fees-cost-explainer-title">What Will Therapy Cost?</h2>
         <p>Your out-of-pocket cost may depend on your plan’s deductible, copay, coinsurance, and covered services.</p>
         <h3>Private pay and out-of-network benefits</h3>
