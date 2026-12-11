@@ -777,6 +777,8 @@
 
 
   function initPsychologyTodayFooterSeal() {
+    // Fees & Insurance is intentionally practice-only, including the runtime footer.
+    if (document.body && document.body.classList.contains('fees-page')) return;
     var footer = document.querySelector('footer.home-footer, footer.site-footer');
     if (!footer || footer.querySelector('.sx-verified-seal, .sb-psychology-today-footer-seal')) return;
 
