@@ -12,7 +12,7 @@ jobs:
     steps:
       - uses: actions/checkout@v4
         with:
-          ref: 969953a17c0102d2de8f4e426bf3772d8ddc79b2
+          ref: 95c23094a6c288677e7d8e6d24de8676ede9d453
       - uses: actions/setup-node@v4
         with:
           node-version: 22
@@ -37,7 +37,7 @@ jobs:
           const browser=await chromium.launch();
           const url='http://127.0.0.1:4173/fees-insurance.html';
           for(const width of [320,390,768,1440]){
-            const page=await browser.newPage({viewport:{width,height:844},reducedMotion:'reduce'});
+            const context=await browser.newContext({viewport:{width,height:844},reducedMotion:'reduce'});const page=await context.newPage();
             await page.route('**/*',r=>new URL(r.request().url()).origin==='http://127.0.0.1:4173'?r.continue():r.abort());
             await page.goto(url,{waitUntil:'networkidle'});await page.evaluate(()=>document.fonts.ready);
             await page.locator('.insurance-mark img').evaluateAll(async es=>{await Promise.allSettled(es.map(e=>e.decode()))});
@@ -71,7 +71,7 @@ jobs:
             }
             check(await page.getByRole('link',{name:'Ask about my plan',exact:true}).getAttribute('href')==='/contact.html#inquiry-form',width+' inquiry route');
             const axe=await new AxeBuilder({page}).withTags(['wcag2a','wcag2aa','wcag21a','wcag21aa']).analyze();check(!axe.violations.length,width+' axe '+JSON.stringify(axe.violations.map(v=>v.id)));
-            await page.route('**/assets/insurance/**',r=>r.abort());await page.reload({waitUntil:'networkidle'});check(await page.locator('.insurance-plan-copy strong').count()===6,width+' readable names without images');await page.close();
+            await page.route('**/assets/insurance/**',r=>r.abort());await page.reload({waitUntil:'networkidle'});check(await page.locator('.insurance-plan-copy strong').count()===6,width+' readable names without images');await context.close();
           }
           await browser.close();fs.writeFileSync('fees-insurance-proof/results.json',JSON.stringify({results,errors},null,2));console.log(JSON.stringify({results,errors},null,2));if(errors.length)process.exitCode=1;
           JS
