@@ -63,7 +63,7 @@ jobs:
                 }
                 if(path==='team-jasmine-wilson.html'){
                   const hours=await page.locator('.cp-availability article').evaluateAll(es=>es.map(e=>[e.querySelector('strong').textContent.trim(),e.querySelector('span').textContent.trim()]));
-                  const role=await page.locator('.study-opening-copy .study-kicker').textContent();
+                  const role=await page.locator('.study-opening-copy > .study-kicker').textContent();
                   const checks={status:/Accepting New Clients/i.test(m.status),role:role.trim()==='Postgraduate Clinical Associate',supervision:m.full.includes('clinical supervision of Dr. Stephen W. Bryant'),approach:m.body.includes('Gestalt-informed'),hoursInOpening:await page.locator('#overview .cp-availability article').count()===2,noRecap:await page.locator('.cp-approach-row').count()===0,adhd:m.body.includes('ADHD and everyday coping'),hours:JSON.stringify(hours)===JSON.stringify([['Friday','4:00–6:00 PM CT'],['Saturday','8:00 AM–12:00 PM CT']]),noMisattribution:!/Tuesday|\bERP\b|\bI-CBT\b|autism-informed psychotherapy/.test(m.full),booking:m.links.some(a=>a.href.includes('appointments/availability'))};
                   check(Object.values(checks).every(Boolean),label+' Jasmine scope and schedule '+JSON.stringify(checks));
                 }
