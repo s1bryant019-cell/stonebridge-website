@@ -1,4 +1,4 @@
-name: Insurance logo source retrieval (read only)
+name: Fees insurance exact-candidate verification (no deployment)
 on:
   push:
     branches: [ops/insurance-logo-source-retrieval]
@@ -6,46 +6,79 @@ on:
 permissions:
   contents: read
 jobs:
-  retrieve:
+  verify:
     runs-on: ubuntu-latest
-    timeout-minutes: 5
+    timeout-minutes: 12
     steps:
-      - name: Retrieve verified public artwork bytes
-        shell: bash
+      - uses: actions/checkout@v4
+        with:
+          ref: 969953a17c0102d2de8f4e426bf3772d8ddc79b2
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: Install browser
         run: |
-          python - <<'PY'
-          import urllib.request, io, zipfile, base64, hashlib, json, struct, re
-          import xml.etree.ElementTree as ET
-          urls={
-            'aetna':'https://assets.aetna.com/content/dam/aetna/zip/aetna_logo_png.zip',
-            'bcbsil':'https://www.bcbsil.com/content/experience-fragments/bcbs-v2/public_sites/bcbsil/en/header/mega-nav/_jcr_content/root/header_mega_nav/logo.coreimg.svg/1792422443433/bcbsil-logo.svg',
-            'unitedhealthcare':'https://www.unitedhealthgroup.com/content/dam/UHG/icons/WordMarks/uhc-wordmark-stacked-blue-wshield.svg',
-            'optum':'https://www.optum.com/content/dam/optum-dam/images/corporate/newsroom/logos/optum-orange-wordmark-on-white-background.png',
-            'illinois-medicaid':'https://hfs.illinois.gov/content/dam/soi/en/web/hfs/info/branding/documents/hfs-logo-horizontal-color.png',
-            'guidehealth':'https://secure.guidehealth.com/images/guidehealth.892wbo5st0.png'
+          npm install --no-save --no-package-lock --no-audit --no-fund playwright@1.64.1 @axe-core/playwright
+          npx playwright install --with-deps chromium
+      - name: Verify six official assets and responsive page
+        run: |
+          mkdir -p fees-insurance-proof
+          python -m http.server 4173 > /tmp/fees-server.log 2>&1 &
+          cat > fees-insurance-exact-proof.mjs <<'JS'
+          import {chromium} from 'playwright';
+          import AxeBuilder from '@axe-core/playwright';
+          import fs from 'node:fs';
+          import crypto from 'node:crypto';
+          const ids=['aetna','bcbsil','unitedhealthcare','optum','illinois-medicaid','guidehealth'];
+          const hashes=['94b0d18406cb0832100d259c1126cd8df62c42e978cb3f6081736452a857224f','5b61f17c3e9e098dc70dfbf9861855758b9b4eb98ac4d1498ce0aa0648a3f033','075b8dccf351857e469df5edac4e72e074f768dd1853ec9bc7a78b035afd1f13','ee79d9b7decdc2c8d35ee4c71d30436b1f42293559e032aec3a4512f35ebcef8','57879e12c9a42c3a943536367ca4e274a71793fbdc567584f0b2ebd29ea5a1e0','6c6e07c5953acde0096802e143c517a54621280d49bd71c8a1dd3cc69b879022'];
+          const errors=[],results=[];
+          const check=(pass,label)=>{if(!pass)errors.push(label)};
+          for(let i=0;i<ids.length;i++){const ext=[1,2].includes(i)?'svg':'png';const digest=crypto.createHash('sha256').update(fs.readFileSync('assets/insurance/'+ids[i]+'.'+ext)).digest('hex');check(digest===hashes[i],ids[i]+' original-byte checksum')}
+          const browser=await chromium.launch();
+          const url='http://127.0.0.1:4173/fees-insurance.html';
+          for(const width of [320,390,768,1440]){
+            const page=await browser.newPage({viewport:{width,height:844},reducedMotion:'reduce'});
+            await page.route('**/*',r=>new URL(r.request().url()).origin==='http://127.0.0.1:4173'?r.continue():r.abort());
+            await page.goto(url,{waitUntil:'networkidle'});await page.evaluate(()=>document.fonts.ready);
+            await page.locator('.insurance-mark img').evaluateAll(async es=>{await Promise.allSettled(es.map(e=>e.decode()))});
+            const m=await page.evaluate(()=>{const box=e=>{const r=e.getBoundingClientRect();return {x:r.x,y:r.y,w:r.width,h:r.height,bottom:r.bottom,right:r.right}};return {width:innerWidth,scrollWidth:document.documentElement.scrollWidth,header:box(document.querySelector('header')),directory:box(document.querySelector('.insurance-directory')),cards:[...document.querySelectorAll('[data-insurer]')].map(e=>({id:e.dataset.insurer,text:e.innerText,box:box(e),img:box(e.querySelector('img')),naturalWidth:e.querySelector('img').naturalWidth,naturalHeight:e.querySelector('img').naturalHeight,alt:e.querySelector('img').getAttribute('alt'),overflow:e.scrollWidth>e.clientWidth+1})),feeAmounts:[...document.querySelectorAll('.fee-table tbody tr td:last-child')].map(e=>e.innerText),individualLinks:[...document.querySelectorAll('a')].filter(a=>/team-founder|team-jasmine-wilson|1052502/i.test(a.href)).map(a=>a.href),individualText:/Jasmine Wilson|Stephen W\. Bryant/i.test(document.body.textContent),coverage:document.querySelector('.insurance-coverage-note').innerText}});
+            results.push(m);
+            check(m.cards.length===6,width+' six entries');
+            check(m.cards.every(c=>c.naturalWidth>0&&c.naturalHeight>0&&c.alt===''&&!c.overflow&&c.box.x>=-1&&c.box.right<=width+1),width+' loaded and fitting marks');
+            check(m.scrollWidth<=width+1,width+' document overflow');
+            check(!m.individualLinks.length&&!m.individualText,width+' no individual profile links or names');
+            check(m.cards.find(c=>c.id==='bcbsil').text.includes('Blue Cross Community Health Plans (BCCHP) is not currently in-network.'),width+' BCCHP exclusion');
+            check(m.coverage==='Coverage depends on your specific plan and the service you receive. Stonebridge verifies eligibility before billing. Verification does not guarantee payment.',width+' coverage note');
+            check(JSON.stringify(m.feeAmounts)===JSON.stringify(['$0','$275','$150','$200','$240','$225','$240','$90','$60','$60']),width+' fees unchanged');
+            if(width===390)check(m.cards[0].img.bottom<=844&&m.cards[0].img.y>=m.header.bottom,'390 first complete logo in opening viewport');
+            await page.screenshot({path:'fees-insurance-proof/'+width+'-opening.png',animations:'disabled'});
+            await page.screenshot({path:'fees-insurance-proof/'+width+'-full.png',fullPage:true,animations:'disabled'});
+            const nav=width>1200?page.locator('header .desktop-nav'):page.locator('header .compact nav');
+            if(width<=1200)await page.locator('header .compact > summary').click();
+            const clinicians=nav.locator('.nav-group').filter({has:page.locator('summary',{hasText:'Clinicians'})});
+            await clinicians.locator('summary').click();
+            check(await clinicians.locator('a').count()===1,width+' single team navigation link');
+            check(await clinicians.locator('a').innerText()==='Meet our team',width+' team label');
+            await page.screenshot({path:'fees-insurance-proof/'+width+'-menu.png',animations:'disabled'});
+            await page.keyboard.press('Escape');if(width<=1200)await page.keyboard.press('Escape');
+            for(const [name,target] of [['See accepted insurance','payment-options'],['View fee schedule','fee-schedule']]){
+              await page.getByRole('link',{name,exact:true}).click();
+              await page.waitForTimeout(300);
+              const observed=await page.evaluate(t=>({hash:location.hash,y:document.getElementById(t).getBoundingClientRect().top,header:document.querySelector('header').getBoundingClientRect().bottom}),target);
+              check(observed.hash==='#'+target,width+' '+target+' fragment');check(observed.y>=observed.header-1,width+' '+target+' clearance');
+              results.push({width,anchor:target,...observed});
+              await page.goto(url,{waitUntil:'networkidle'});
+            }
+            check(await page.getByRole('link',{name:'Ask about my plan',exact:true}).getAttribute('href')==='/contact.html#inquiry-form',width+' inquiry route');
+            const axe=await new AxeBuilder({page}).withTags(['wcag2a','wcag2aa','wcag21a','wcag21aa']).analyze();check(!axe.violations.length,width+' axe '+JSON.stringify(axe.violations.map(v=>v.id)));
+            await page.route('**/assets/insurance/**',r=>r.abort());await page.reload({waitUntil:'networkidle'});check(await page.locator('.insurance-plan-copy strong').count()===6,width+' readable names without images');await page.close();
           }
-          for name,url in urls.items():
-              try:
-                  with urllib.request.urlopen(urllib.request.Request(url,headers={'User-Agent':'Mozilla/5.0'}),timeout=30) as r:
-                      data=r.read(5*1024*1024)
-                  if name=='aetna':
-                      with zipfile.ZipFile(io.BytesIO(data)) as z:
-                          data=z.read('Aetna_logo_reg_rgb_vio.png')
-                  if data.startswith(b'\x89PNG\r\n\x1a\n'):
-                      w,h=struct.unpack('>II',data[16:24]);kind='png'
-                  else:
-                      root=ET.fromstring(data)
-                      assert root.tag.endswith('svg')
-                      assert not re.search(rb'<\s*(script|foreignObject)\b|\bon\w+\s*=|(?:xlink:)?href\s*=\s*["\']\s*(?:https?:|javascript:|//)',data,re.I)
-                      vb=root.get('viewBox')
-                      if vb: w,h=map(float,vb.replace(',',' ').split()[2:])
-                      else: w,h=[float(re.match(r'[0-9.]+',root.get(k)).group()) for k in ['width','height']]
-                      kind='svg'
-                  assert w>0 and h>0 and len(data)<500000
-                  encoded=base64.b64encode(data).decode()
-                  print('ASSET_META '+json.dumps({'id':name,'kind':kind,'width':w,'height':h,'bytes':len(data),'sha256':hashlib.sha256(data).hexdigest(),'source':url,'chunks':(len(encoded)+1999)//2000}))
-                  for i in range(0,len(encoded),2000):
-                      print('ASSET_CHUNK',name,i//2000,encoded[i:i+2000])
-              except Exception as e:
-                  print('ASSET_ERROR',name,type(e).__name__,str(e)[:300])
-          PY
+          await browser.close();fs.writeFileSync('fees-insurance-proof/results.json',JSON.stringify({results,errors},null,2));console.log(JSON.stringify({results,errors},null,2));if(errors.length)process.exitCode=1;
+          JS
+          node fees-insurance-exact-proof.mjs
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: fees-insurance-exact-proof
+          path: fees-insurance-proof/
+          if-no-files-found: warn
