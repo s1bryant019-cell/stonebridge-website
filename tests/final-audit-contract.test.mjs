@@ -46,14 +46,14 @@ test("fees introduction preserves plan eligibility and six practice-level confir
   assert.match(fees, /href="\/contact\.html#inquiry-form">Request a free consultation<\/a>/);
   assert.match(fees, /href="#pending-insurance-networks">View pending networks<\/a>/);
   assert.match(fees, /<th scope="col">Standard fee<\/th>/);
-  assert.match(fees, /These are Stonebridge’s standard fees\. If you use insurance, your out-of-pocket cost depends on your plan and benefits\./);
+  assert.match(fees, /If you use insurance, your out-of-pocket cost depends on your plan and benefits\./);
   assert.match(fees, /\/assets\/insurance\/optum-horizontal\.svg/);
   assert.equal((fees.match(/<li data-insurer=/g)||[]).length,6);
   assert.match(fees, /Out-of-network reimbursement depends on your plan\./);
   assert.match(fees, /href="#payment-options">See accepted insurance<\/a>/);
   assert.doesNotMatch(fees, /<span class="sb-utility-strip__item">Aetna \+ BCBSIL<\/span>/);
   for(const name of ["Aetna", "Blue Cross Blue Shield of Illinois", "Blue Choice", "Blue High Performance", "Medicare Advantage", "PPO", "UnitedHealthcare", "Optum", "Illinois Medicaid", "Fee-for-service (FFS)", "Guidehealth", "Behavioral Health Network", "Advocate Medical Group West (Site 099)"]) {
-    const active = fees.slice(fees.indexOf('<h2 id="insurance-title">Insurance we accept</h2>'), fees.indexOf("<h3>Private pay and out-of-network benefits</h3>"));
+    const active = fees.slice(fees.indexOf('<h2 id="insurance-title">Insurance we accept</h2>'), fees.indexOf('<section class="fees-section paper fees-pricing-section"'));
     assert.ok(active.includes(name), name);
   }
   assert.match(fees, /Not currently active or billable as in-network/);
@@ -100,14 +100,16 @@ test("owner-approved three inquiry-only pages have exact availability copy and n
 
 test("patient-first fee schedule preserves ten approved rates and accurate inquiry pathways",()=>{
   const fees=read("fees-insurance.html");
-  const section=fees.slice(fees.indexOf('<section class="fees-section paper" id="fee-schedule"'),fees.indexOf('id="pending-insurance-networks"'));
+  const section=fees.slice(fees.indexOf('<section class="fees-section paper fees-pricing-section"'),fees.indexOf('id="pending-insurance-networks"'));
   assert.equal((section.match(/<table class="fee-table">/g)||[]).length,1);
   assert.deepEqual([...section.matchAll(/scope="rowgroup" id="fee-group-[^"]+">([^<]+)/g)].map(m=>m[1]),["Getting started","Therapy sessions","Additional charges"]);
   assert.deepEqual([...section.matchAll(/data-fee-row="([^"]+)"[^>]*>[\s\S]*?class="fee-amount">([^<]+)</g)].map(m=>[m[1],m[2]]),[["intro","$0"],["90791","$275"],["90832","$150"],["90834","$200"],["90837","$240"],["90846","$225"],["90847","$240"],["90853","$90"],["90785","$60"],["admin","$60"]]);
   assert.match(section,/Optional introductory consultation/);assert.match(section,/First clinical appointment/);
-  assert.match(section,/href="tel:\+17734171688">Call \(773\) 417-1688<\/a>/);
+  assert.match(section,/href="tel:\+17734171688">Call about couples therapy fees or coverage<\/a>/);
   assert.match(section,/href="\/group-therapy\.html#groups-forming">View current group availability/);
-  assert.match(fees,/href="\/for-clinicians\.html#services">View professional services and fees/);
+  assert.match(fees,/href="\/for-clinicians\.html#services">Professional service fees/);
   assert.match(fees,/href="tel:\+17734171688">Call about fees or billing/);
   assert.doesNotMatch(fees,/href="(?:\/)?contact\.html#inquiry-form">(?:Ask|Request the written)/);
 });
+
+ test("Forensic-style patient pricing preserves durations and attaches units once",()=>{const h=read("fees-insurance.html");const t=h.match(/<table class="fee-table">[\s\S]*?<\/table>/)[0];assert.match(t,/<thead><tr><th scope="col">Service<\/th><th scope="col">Standard fee<\/th><\/tr><\/thead>/);const rows=[...t.matchAll(/<tr data-fee-row="([^"]+)">([\s\S]*?)<\/tr>/g)];assert.equal(rows.length,10);for(const [i,m] of rows.entries()){assert.equal((m[2].match(/<td /g)||[]).length,2);if(i<7)assert.match(m[2],new RegExp('class="fee-duration"> · '+['10–15','60','30','45','60','60','60'][i]+' minutes'));assert.doesNotMatch(m[2],/<a /);}for(const [id,unit] of [['90853','per session'],['90785','when clinically applicable'],['admin','per 15 minutes']])assert.ok(rows.find(m=>m[1]===id)[2].includes('class="fee-unit">'+unit+'</span>'));assert.match(h,/<h2 id="fee-schedule">Standard therapy fees<\/h2>/);assert.ok(h.indexOf('</table>')<h.indexOf('id="fees-cost-explainer-title"'));assert.match(h,/href="\/forensic\.html#forensic-fees">Forensic service fees/);});

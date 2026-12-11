@@ -27,15 +27,15 @@ test("homepage restores the original composition with a concise appointment-firs
 
 test("fees opening links to insurance directory before cost disclosure",()=>{
   const html=read("fees-insurance.html");
-  const intro=html.split('<section class="fees-cost-explainer"')[1].split("</section>")[0];
+  const intro=html.split('<div class="fees-cost-explainer fees-pricing-details"')[1].split("</div>")[0];
   assert.equal((intro.match(/href="#payment-options"/g)||[]).length,0);
   const opening=html.split('class="fees-hero sb-standard-hero insurance-opening"')[1].split("</section>")[0];
   assert.equal((opening.match(/href="#payment-options"/g)||[]).length,1);
-  assert.ok(html.indexOf('id="payment-options"')<html.indexOf('<section class="fees-cost-explainer"'));
+  assert.ok(html.indexOf('id="payment-options"')<html.indexOf('<div class="fees-cost-explainer fees-pricing-details"'));
   assert.match(opening,/>See accepted insurance<\/a>/);
   assert.doesNotMatch(intro,/>View Accepted Insurance and Fees<\/a>/);
   for (const phrase of ["Private-pay clients","standard fee","Out-of-network reimbursement depends on your plan","Call about fees or billing"])assert.ok(intro.includes(phrase));
-  assert.match(html, /These are Stonebridge’s standard fees\. If you use insurance, your out-of-pocket cost depends on your plan and benefits\./);
+  assert.match(html, /If you use insurance, your out-of-pocket cost depends on your plan and benefits\./);
   assert.match(html,/id="payment-options"/);
 });
 
