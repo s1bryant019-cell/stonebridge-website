@@ -1,4 +1,4 @@
-name: Patient fee schedule exact-candidate verification
+name: Sitewide content placement visitor-path verification
 on:
   push:
     branches: [ops/insurance-logo-source-retrieval]
@@ -8,11 +8,12 @@ permissions:
 jobs:
   verify:
     runs-on: ubuntu-latest
-    timeout-minutes: 10
+    timeout-minutes: 12
     steps:
       - uses: actions/checkout@v4
         with:
-          ref: 09656bc549cec8da01fb5083241056580544aab6
+          ref: 61321ea3b10cf9542881e7fbcedd4014942024ec
+          fetch-depth: 0
       - uses: actions/setup-node@v4
         with:
           node-version: 22
@@ -20,71 +21,56 @@ jobs:
         run: |
           npm install --no-save --no-package-lock --no-audit --no-fund playwright@1.64.1 @axe-core/playwright
           npx playwright install --with-deps chromium
-      - name: Verify patient pricing and navigation
+      - name: Verify changed content and visitor paths
         run: |
-          mkdir -p fees-pricing-proof
-          python -m http.server 4173 > /tmp/fees-server.log 2>&1 &
-          cat > fees-pricing-proof.mjs <<'JS'
+          mkdir -p content-placement-proof
+          python -m http.server 4173 > /tmp/site-server.log 2>&1 &
+          cat > content-placement-proof.mjs <<'JS'
           import {chromium} from 'playwright';
           import AxeBuilder from '@axe-core/playwright';
           import fs from 'node:fs';
-          import crypto from 'node:crypto';
-          const errors=[],results=[];
-          const check=(pass,label)=>{if(!pass)errors.push(label)};
-          const expected=[['intro','10–15 minutes','$0'],['90791','60 minutes','$275'],['90832','30 minutes','$150'],['90834','45 minutes','$200'],['90837','60 minutes','$240'],['90846','60 minutes','$225'],['90847','60 minutes','$240'],['90853','Per group session','$90'],['90785','When clinically applicable','$60'],['admin','15 minutes','$60']];
-          const assets=[['aetna.png','94b0d18406cb0832100d259c1126cd8df62c42e978cb3f6081736452a857224f'],['bcbsil.svg','5b61f17c3e9e098dc70dfbf9861855758b9b4eb98ac4d1498ce0aa0648a3f033'],['unitedhealthcare.svg','075b8dccf351857e469df5edac4e72e074f768dd1853ec9bc7a78b035afd1f13'],['optum-horizontal.svg','b84599d258ab54369b8d103f323134cf3da431e84f5d161bea3a382130a02d9b'],['illinois-medicaid.png','57879e12c9a42c3a943536367ca4e274a71793fbdc567584f0b2ebd29ea5a1e0'],['guidehealth.png','6c6e07c5953acde0096802e143c517a54621280d49bd71c8a1dd3cc69b879022']];
-          for(const [path,sha] of assets)check(crypto.createHash('sha256').update(fs.readFileSync('assets/insurance/'+path)).digest('hex')===sha,path+' official artwork unchanged');
-          const browser=await chromium.launch();const origin='http://127.0.0.1:4173';const url=origin+'/fees-insurance.html';
-          for(const width of [320,390,768,1440]){
-            const context=await browser.newContext({viewport:{width,height:844},reducedMotion:'reduce'});const page=await context.newPage();
-            await page.route('**/*',r=>new URL(r.request().url()).origin===origin?r.continue():r.abort());
-            await page.goto(url,{waitUntil:'networkidle'});await page.evaluate(()=>document.fonts.ready);
-            await page.locator('.insurance-mark img').evaluateAll(async es=>{await Promise.allSettled(es.map(e=>e.decode()))});
-            const m=await page.evaluate(()=>{const rect=e=>{const r=e.getBoundingClientRect();return {x:r.x,y:r.y,w:r.width,h:r.height,right:r.right,bottom:r.bottom}};const t=document.querySelector('.fee-table');return {width:innerWidth,docWidth:document.documentElement.scrollWidth,table:rect(t),wrap:rect(t.parentElement),wrapScroll:t.parentElement.scrollWidth,headings:[...t.tHead.rows[0].cells].map(e=>({text:e.innerText,lines:(()=>{const r=document.createRange();r.selectNodeContents(e);return r.getClientRects().length})(),scope:e.scope})),groups:[...t.querySelectorAll('.fee-group-heading th')].map(e=>({text:e.innerText,scope:e.scope})),rows:[...t.querySelectorAll('[data-fee-row]')].map(e=>({id:e.dataset.feeRow,service:e.cells[0].innerText,duration:e.cells[1].innerText,amount:e.querySelector('.fee-amount').innerText,unit:e.querySelector('.fee-unit')?.innerText??'',cells:[...e.cells].map(c=>({box:rect(c),client:c.clientWidth,scroll:c.scrollWidth})),price:rect(e.querySelector('.fee-amount')),priceAlign:getComputedStyle(e.cells[2]).textAlign})),title:document.querySelector('#standard-therapy-fees-title').innerText,note:document.querySelector('.fees-pricing-heading p').innerText,logos:[...document.querySelectorAll('.insurance-mark img')].map(e=>({src:e.getAttribute('src'),loaded:e.naturalWidth>0,alt:e.alt,box:rect(e)})),bcbs:document.querySelector('[data-insurer="bcbsil"]').innerText,identity:/Jasmine Wilson|Stephen W\. Bryant/i.test(document.body.textContent),individualLinks:[...document.querySelectorAll('a')].filter(a=>/team-founder|team-jasmine-wilson|1052502/i.test(a.href)).length,labels:[...document.querySelectorAll('[aria-label],[title],[alt]')].filter(e=>/Jasmine Wilson|Stephen W\. Bryant/i.test([e.getAttribute('aria-label'),e.getAttribute('title'),e.getAttribute('alt')].join(' '))).length,tableCount:document.querySelectorAll('#fee-schedule table').length}});
-            results.push(m);
-            check(m.tableCount===1,width+' one table');
-            check(JSON.stringify(m.rows.map(r=>[r.id,r.duration,r.amount]))===JSON.stringify(expected),width+' all ten rates and durations');
-            check(JSON.stringify(m.groups.map(g=>g.text))===JSON.stringify(['Getting started','Therapy sessions','Additional charges'])&&m.groups.every(g=>g.scope==='rowgroup'),width+' grouped semantics');
-            check(m.headings.every(h=>h.scope==='col'&&h.lines<=2),width+' column headings readable');
-            check(m.docWidth<=width+1&&m.table.right<=width+1&&m.wrapScroll<=m.wrap.w+1&&m.rows.every(r=>r.cells.every(c=>c.scroll<=c.client+1)),width+' no horizontal overflow');
-            check(m.rows.every(r=>r.priceAlign==='right'&&r.price.right<=r.cells[2].box.right+1),width+' prices aligned and within cells');
-            check(m.rows[0].service.includes('Optional introductory consultation')&&m.rows[1].service.includes('First clinical appointment')&&m.rows[1].service.includes('Initial diagnostic evaluation'),width+' first visit distinction');
-            check(m.rows[3].service.includes('Individual therapy')&&m.rows[3].duration==='45 minutes'&&m.rows[3].amount==='$200',width+' 45-minute session');
-            check(m.rows.find(r=>r.id==='90846').service.includes('Without client present')&&m.rows.find(r=>r.id==='90847').service.includes('With client present'),width+' family distinctions');
-            check(m.rows.find(r=>r.id==='90853').unit==='per group session'&&m.rows.find(r=>r.id==='90785').unit==='when clinically applicable'&&m.rows.find(r=>r.id==='admin').unit==='per 15 minutes',width+' price units attached');
-            check(m.title==='Standard therapy fees'&&m.note==='These are Stonebridge’s standard fees. If you use insurance, your out-of-pocket cost depends on your plan and benefits.',width+' direct pricing answer');
-            check(m.logos.length===6&&m.logos.every(l=>l.loaded&&l.alt==='')&&m.bcbs.includes('Out of network: Blue Cross Community Health Plans (BCCHP).'),width+' accepted plan and exclusion');
-            check(!m.identity&&!m.individualLinks&&!m.labels,width+' practice-only identity');
-            if(width===390)check(m.logos[0].box.bottom<=844,width+' first logo visible');
-            await page.getByRole('link',{name:'View fee schedule',exact:true}).click();await page.waitForTimeout(350);
-            const anchor=await page.evaluate(()=>({hash:location.hash,y:document.getElementById('fee-schedule').getBoundingClientRect().top,header:document.querySelector('header').getBoundingClientRect().bottom,first:document.querySelector('[data-fee-row="intro"]').getBoundingClientRect().top}));
-            results.push({width,anchor});check(anchor.hash==='#fee-schedule'&&anchor.y>=Math.max(0,anchor.header)-1&&anchor.first<844,width+' fee jump shows first price');
-            await page.screenshot({path:'fees-pricing-proof/'+width+'-fee-jump.png',animations:'disabled'});
-            await page.locator('#fee-schedule').screenshot({path:'fees-pricing-proof/'+width+'-fee-section.png',animations:'disabled'});
-            check(await page.locator('.fee-context-row').first().innerText()==='Questions about fees or coverage for couples therapy? Call (773) 417-1688.',width+' couples answer');
-            check(await page.locator('.fee-context-row').first().locator('a').getAttribute('href')==='tel:+17734171688',width+' couples phone');
-            const group=page.getByRole('link',{name:'View current group availability',exact:true});
-            check(await group.getAttribute('href')==='/group-therapy.html#groups-forming',width+' group route');
-            const pro=page.getByRole('link',{name:'View professional services and fees',exact:true});
-            check(await pro.getAttribute('href')==='/for-clinicians.html#services',width+' professional fees route');
-            check(await page.locator('.fees-access-actions .btn').getAttribute('href')==='https://www.therapyportal.com/p/stonebridge60634/appointments/availability/',width+' scheduling preserved');
-            check(await page.locator('.fees-access-consultation').getAttribute('href')==='/contact.html#inquiry-form',width+' consultation route');
-            const formLabels=await page.locator('main a[href$="contact.html#inquiry-form"]').allTextContents();check(formLabels.every(x=>x==='Request a free consultation'),width+' accurate consultation labels');
-            const nav=width>1200?page.locator('header .desktop-nav'):page.locator('header .compact nav');if(width<=1200)await page.locator('header .compact > summary').click();const clinicians=nav.locator('.nav-group').filter({has:page.locator('summary',{hasText:'Clinicians'})});await clinicians.locator('summary').click();check(await clinicians.locator('a').count()===1&&await clinicians.locator('a').innerText()==='Meet our team',width+' practice only menu');await page.keyboard.press('Escape');if(width<=1200)await page.keyboard.press('Escape');
-            const axe=await new AxeBuilder({page}).withTags(['wcag2a','wcag2aa','wcag21a','wcag21aa']).analyze();check(!axe.violations.length,width+' axe '+JSON.stringify(axe.violations.map(v=>v.id)));
-            if(width===390||width===1440){
-              await group.click();await page.waitForTimeout(300);check(new URL(page.url()).pathname==='/group-therapy.html'&&new URL(page.url()).hash==='#groups-forming'&&await page.locator('#groups-forming').count()===1,width+' group live-route equivalent');
-              await page.goto(url,{waitUntil:'networkidle'});await page.getByRole('link',{name:'View professional services and fees',exact:true}).click();await page.waitForTimeout(300);check(new URL(page.url()).pathname==='/for-clinicians.html'&&new URL(page.url()).hash==='#services'&&await page.locator('#services').count()===1&&await page.locator('.service-ledger .price').count()>=5,width+' professional priced engagements destination');
-              await page.screenshot({path:'fees-pricing-proof/'+width+'-professional-destination.png',animations:'disabled'});
+          import {execFileSync} from 'node:child_process';
+          const base='0cdf5df490b1758fd25ade7e40e44cc4759c64db';
+          const paths=['index.html','home-current.html','about.html','team.html','team-founder.html','team-jasmine-wilson.html','services.html','individual-therapy.html','adult-therapy.html','adolescent-therapy.html','couples-therapy.html','family-therapy.html','parent-support.html','group-therapy.html','new-clients.html','contact.html','portal.html','fees-insurance.html','adolescent-therapy-illinois.html','trauma-therapy-illinois.html','bcbs-therapy-illinois.html','for-clinicians.html','assessment-report-support.html','external-clinical-supervision.html','individual-clinical-consultation.html','academic-scholarly-review.html','professional-education-speaking.html','forensic.html','privacy-information.html','careers.html'];
+          const errors=[],results=[];const check=(pass,label)=>{if(!pass)errors.push(label)};
+          for(const path of paths){const before=execFileSync('git',['show',base+':'+path],{encoding:'utf8'}),after=fs.readFileSync(path,'utf8');const get=(s,re)=>[...s.matchAll(re)].map(m=>m[1]);check(JSON.stringify(get(before,/href="(mailto:[^"]+)"/g))===JSON.stringify(get(after,/href="(mailto:[^"]+)"/g)),path+' email links retained');check(JSON.stringify(get(before,/class="fee-amount">(\$\d+)<\/span>/g))===JSON.stringify(get(after,/class="fee-amount">(\$\d+)<\/span>/g)),path+' rates retained');check(JSON.stringify(get(before,/<span>(\$\d+)<\/span>/g))===JSON.stringify(get(after,/<span>(\$\d+)<\/span>/g)),path+' professional prices retained')}
+          check(fs.readFileSync('index.html','utf8')===fs.readFileSync('home-current.html','utf8'),'homepage mirror');
+          check(JSON.stringify(JSON.parse(fs.readFileSync('vercel.json','utf8')).redirects.filter(r=>r.source.startsWith('/fit-safety-check')).map(r=>r.destination))===JSON.stringify(['/new-clients.html','/new-clients.html']),'legacy redirects');
+          const browser=await chromium.launch(),origin='http://127.0.0.1:4173',booking='https://www.therapyportal.com/p/stonebridge60634/appointments/availability/';
+          const closure=/psychotherapy caseload (?:is |currently )?(?:currently )?(?:full|closed)|not accepting routine new psychotherapy clients/i;
+          for(const width of [390,1440]){
+            const ctx=await browser.newContext({viewport:{width,height:844},reducedMotion:'reduce'});await ctx.route('**/*',r=>r.request().url().startsWith(origin+'/')?r.continue():r.abort());const p=await ctx.newPage();
+            for(const path of paths){
+              const response=await p.goto(origin+'/'+path,{waitUntil:'load'});await p.evaluate(()=>document.fonts.ready);const main=p.locator('main');const body=await main.innerText();const data=await p.evaluate(()=>({overflow:document.documentElement.scrollWidth>innerWidth+1,links:[...document.querySelectorAll('main a[href]')].map(a=>({href:a.getAttribute('href'),text:a.textContent.trim()})),form:!!document.querySelector('#consultation-request-form'),status:[...document.querySelectorAll('main [data-clinician]')].map(e=>[e.dataset.clinician,e.dataset.availability]),rates:[...document.querySelectorAll('main .price')].map(e=>e.innerText),logoCount:document.querySelectorAll('.insurance-mark img').length}));
+              check(response.status()===200,width+' '+path+' loaded');check(!data.overflow,width+' '+path+' document fits');
+              if(['for-clinicians.html','assessment-report-support.html','external-clinical-supervision.html','individual-clinical-consultation.html','academic-scholarly-review.html','professional-education-speaking.html','about.html','contact.html','new-clients.html','services.html','individual-therapy.html','adult-therapy.html','adolescent-therapy.html','couples-therapy.html','family-therapy.html','parent-support.html','group-therapy.html','adolescent-therapy-illinois.html','trauma-therapy-illinois.html','bcbs-therapy-illinois.html'].includes(path))check(!closure.test(body),width+' '+path+' no irrelevant closure');
+              if(path==='for-clinicians.html'){check(body.includes('Professional services are led by Dr. Stephen W. Bryant, PsyD, a licensed clinical psychologist and founder of Stonebridge Psychological Group.'),width+' professional byline');check(data.rates.length===5,width+' five priced engagements');check(!data.links.some(a=>a.href.includes('therapyportal.com')),width+' professional route separated')}
+              if(path==='team.html'){check(JSON.stringify(data.status)===JSON.stringify([['bryant','caseload-full'],['wilson','accepting-new-clients']]),width+' one founder-first status per clinician')}
+              if(path==='team-founder.html'){check(closure.test(body)&&!data.links.some(a=>a.href===booking),width+' founder closed and no booking bypass')}
+              if(path==='team-jasmine-wilson.html'){check(body.includes('clinical supervision of Dr. Stephen W. Bryant')&&body.includes('4:00–6:00 PM CT')&&body.includes('8:00 AM–12:00 PM CT')&&data.links.some(a=>a.href===booking),width+' Jasmine supervision and hours')}
+              if(['couples-therapy.html','family-therapy.html','parent-support.html'].includes(path)){check(!data.links.some(a=>a.href===booking)&&data.links.some(a=>a.href.endsWith('contact.html#inquiry-form')),width+' '+path+' inquiry only');check(body.includes('before scheduling'),width+' '+path+' confirmation')}
+              if(path==='group-therapy.html'){check(/gathering interest/i.test(body)&&body.includes('clinical screening')&&data.links.some(a=>a.href.includes('service=teen-group')),width+' group interest and screening')}
+              if(path==='contact.html'){check(data.form&&await p.locator('#consultation-clinician option[value*="Bryant"]').count()===0,width+' form and closed-caseload exclusion')}
+              if(path==='portal.html')check(!/Accepting new clients/i.test(body)&&data.links.some(a=>a.href==='https://www.therapyportal.com/p/stonebridge60634/')&&data.links.some(a=>a.href==='/new-clients'),width+' portal paths');
+              if(path==='fees-insurance.html')check(data.logoCount===6&&!/Jasmine Wilson|Stephen W\. Bryant/i.test(body)&&!body.includes('Accepting new clients · Private pay'),width+' provider-free fee page');
+              if(['adolescent-therapy-illinois.html','trauma-therapy-illinois.html','bcbs-therapy-illinois.html'].includes(path))check(data.links.some(a=>a.href==='/team.html#clinicians')&&data.links.some(a=>a.href===booking),width+' '+path+' directory and appointment route');
+              const axe=await new AxeBuilder({page:p}).withTags(['wcag2a','wcag2aa','wcag21a','wcag21aa']).analyze();check(!axe.violations.length,width+' '+path+' axe '+JSON.stringify(axe.violations.map(v=>v.id)));
+              results.push({width,path,overflow:data.overflow,axe:axe.violations.map(v=>v.id),linkCount:data.links.length});
+              if(['for-clinicians.html','team.html','contact.html','portal.html','new-clients.html','services.html','fees-insurance.html','assessment-report-support.html','family-therapy.html','forensic.html'].includes(path))await p.screenshot({path:'content-placement-proof/'+width+'-'+path+'.png',animations:'disabled'});
             }
-            await context.close();
+            // Local path traversal only. No clinical submissions or actual email/portal actions.
+            await p.goto(origin+'/for-clinicians.html');await p.locator('#writing-review a[href="/assessment-report-support.html"]').click();check(new URL(p.url()).pathname==='/assessment-report-support.html'&&(await p.locator('main').innerText()).includes('$300 per hour')&&await p.locator('main a[href*="Assessment%20Report%20Support%20Inquiry"]').count()>0,width+' psychologist report pathway');
+            await p.goto(origin+'/family-therapy.html');await p.locator('main a[href="fees-insurance.html"]').first().click();check(new URL(p.url()).pathname==='/fees-insurance.html',width+' family fee pathway');await p.goto(origin+'/family-therapy.html');await p.locator('main a[href="contact.html#inquiry-form"]').first().click();check(new URL(p.url()).pathname==='/contact.html'&&new URL(p.url()).hash==='#inquiry-form',width+' family consultation pathway');
+            await p.goto(origin+'/fees-insurance.html');await p.locator('main a[href="/for-clinicians.html#services"]').click();check(new URL(p.url()).hash==='#services'&&await p.locator('.service-ledger .price').count()===5,width+' professional pricing path');
+            await p.goto(origin+'/forensic.html');check(await p.locator('#forensic-fees').count()===1&&await p.locator('main a[href^="mailto:"]').count()>0,width+' attorney pricing and inquiry');
+            await ctx.close();
           }
-          await browser.close();fs.writeFileSync('fees-pricing-proof/results.json',JSON.stringify({results,errors},null,2));console.log(JSON.stringify({results,errors},null,2));if(errors.length)process.exitCode=1;
+          await browser.close();fs.writeFileSync('content-placement-proof/results.json',JSON.stringify({results,errors},null,2));console.log(JSON.stringify({results,errors},null,2));if(errors.length)process.exitCode=1;
           JS
-          node fees-pricing-proof.mjs
+          node content-placement-proof.mjs
       - uses: actions/upload-artifact@v4
         if: always()
         with:
-          name: fees-pricing-proof
-          path: fees-pricing-proof/
+          name: sitewide-content-placement-proof
+          path: content-placement-proof/
           if-no-files-found: warn
