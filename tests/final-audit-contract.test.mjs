@@ -41,7 +41,7 @@ test("fees introduction preserves plan eligibility and six practice-level confir
   assert.match(fees, /Coverage depends on your specific plan and the service you receive\. Stonebridge verifies eligibility before billing\. Verification does not guarantee payment\./);
   assert.doesNotMatch(fees, /Jasmine Wilson|Stephen W\. Bryant|team-founder\.html|team-jasmine-wilson\.html|1052502/i);
   assert.match(fees, /Blue Cross Community Health Plans \(BCCHP\) is not currently in-network\./);
-  assert.equal((fees.match(/data-insurer=/g)||[]).length,6);
+  assert.equal((fees.match(/<li data-insurer=/g)||[]).length,6);
   assert.match(fees, /out-of-pocket cost may depend on your plan’s deductible, copay, coinsurance, and covered services\./);
   assert.match(fees, /href="#payment-options">See accepted insurance<\/a>/);
   assert.doesNotMatch(fees, /<span class="sb-utility-strip__item">Aetna \+ BCBSIL<\/span>/);
