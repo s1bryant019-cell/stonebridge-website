@@ -12,7 +12,7 @@ jobs:
     steps:
       - uses: actions/checkout@v4
         with:
-          ref: f2ed373893f531c7e04cacc02bbb6d9a3ec7cddb
+          ref: 95daa17ea44e3a3c5b7ce13a49fc21f0f36eb3f1
           fetch-depth: 0
           persist-credentials: false
       - uses: actions/setup-node@v4
@@ -96,6 +96,17 @@ jobs:
               await ctx.close();
             }
             await browser.close();
+          }
+          // Emit small JPEG previews of the actual browser screenshots for visual inspection.
+          const {execFileSync:exec}=await import('node:child_process');
+          for(const file of ['390-index.html.png','1440-index.html.png','390-services.html.png','1440-services.html.png','390-team-founder.html.png','1440-team-founder.html.png','390-team-jasmine-wilson.html.png','1440-team-jasmine-wilson.html.png','390-jasmine-appointment-block.png']){
+            const path='clinical-positioning-proof/'+file;
+            if(!fs.existsSync(path))continue;
+            try {
+              const b=exec('python',['-c','from PIL import Image;import sys,io; im=Image.open(sys.argv[1]).convert("RGB");im.thumbnail((900,844));b=io.BytesIO();im.save(b,format="JPEG",quality=52);sys.stdout.buffer.write(b.getvalue())',path]).toString('base64');
+              const chunks=b.match(/.{1,1500}/g);
+              for(let i=0;i<chunks.length;i++)console.log('RENDER '+file+' '+i+'/'+chunks.length+' '+chunks[i]);
+            } catch(e){console.log('Render log unavailable: '+file+' '+e.message);}
           }
           fs.writeFileSync('clinical-positioning-proof/results.json',JSON.stringify({results,errors},null,2));console.log(JSON.stringify({results,errors},null,2));if(errors.length)process.exitCode=1;
           JS
