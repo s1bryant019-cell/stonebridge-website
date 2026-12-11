@@ -41,8 +41,8 @@ test("founder profile retains education, adds licensure above LCPC, and preserve
   for (const education of ["PsyD, Clinical Psychology", "MA, Clinical Psychology", "MA, Forensic Psychology"]) assert.ok(list.includes(education));
   assert.match(founder, /Stonebridge does not provide emergency or crisis services, psychological testing, or independent forensic psychological evaluations\./);
   assert.match(founder, /forensic records review, attorney and guardian ad litem consultation, forensic case consultation, and expert witness services/);
-  assert.match(founder, /<title>Dr\. Stephen W\. Bryant \| Licensed Clinical Psychologist \| Stonebridge<\/title>/);
-  assert.match(founder, /<meta property="og:title" content="Dr\. Stephen W\. Bryant \| Licensed Clinical Psychologist \| Stonebridge">/);
+  assert.match(founder, /<title>Dr\. Stephen W\. Bryant \| Clinical &amp; Forensic Psychologist \| Stonebridge<\/title>/);
+  assert.match(founder, /<meta property="og:title" content="Dr\. Stephen W\. Bryant \| Clinical &amp; Forensic Psychologist \| Stonebridge">/);
   assert.ok(!founder.includes(portal));
   assert.ok(founder.includes('href="/portal.html" class="text-link">Client Portal'));
   assert.ok(founder.includes('Psychotherapy Caseload Currently Full'));

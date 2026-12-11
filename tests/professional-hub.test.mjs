@@ -32,7 +32,7 @@ test('Phase 3 preserves scope, inquiry privacy, peer groups, fee schedule and ca
  assert.ok(main.indexOf('id="organizations"')>main.indexOf('id="professional-education"'));
  assert.ok(main.indexOf('id="peer-groups"')>main.indexOf('id="organizations"'));
  assert.deepEqual([...main.matchAll(/<div class="price"><span>([^<]+)<\/span>/g)].map(m=>m[1]),['$300','$200','$200','$200','$450']);
- assert.ok(h.includes('<title>Clinical Supervision, Consultation &amp; Review | Stonebridge</title>'));
+ assert.ok(h.includes('<title>Professional Psychological Services &amp; Fees | Stonebridge</title>'));
  assert.ok(h.includes('<link rel="canonical" href="https://stonebridgepsychgroup.com/for-clinicians.html">'));
  assert.ok(h.includes('team-consultation-room-1600.webp'));
  assert.ok(read('script.js').includes("if (document.body && document.body.hasAttribute('data-professional-hub')) return;"));
