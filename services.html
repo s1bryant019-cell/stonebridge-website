@@ -351,7 +351,7 @@
       border-left:1px solid var(--services-line);
     }
 
-    .services-primary-item h3{
+    .services-primary-item h3,.services-primary-item .services-standalone-title{
       margin:9px 0 10px;
       color:var(--services-ink);
       font-family:"EB Garamond",Georgia,serif;
@@ -1195,7 +1195,7 @@ body.services-page .services-hero-description-desktop { display:none; }
 }
 </style>
 <link rel="stylesheet" href="/shared-footer.css?v=20261211r1">
-<style id="clinical-positioning-focus">.services-clinical-focus{grid-column:1/-1;min-width:0;border-top:1px solid var(--sb8-line,#d8cfc3);padding:clamp(22px,4vw,44px) 0}.services-clinical-focus h2{margin:0 0 12px;font:500 clamp(1.85rem,3vw,2.6rem)/1.14 "EB Garamond",Georgia,serif;color:var(--sb8-navy,#102e46)}.services-clinical-focus>p{max-width:72ch;margin:0 0 12px}</style>
+<style id="clinical-positioning-focus">body[data-sb8-editorial] .services-primary-item .services-standalone-title{font-family:"EB Garamond",Georgia,serif!important;font-weight:500!important;font-size:clamp(1.7rem,2.4vw,2.3rem)!important;scroll-margin-top:96px}.services-clinical-focus{grid-column:1/-1;min-width:0;border-top:1px solid var(--sb8-line,#d8cfc3);padding:clamp(22px,4vw,44px) 0}.services-clinical-focus h2{margin:0 0 12px;font:500 clamp(1.85rem,3vw,2.6rem)/1.14 "EB Garamond",Georgia,serif;color:var(--sb8-navy,#102e46)}.services-clinical-focus>p{max-width:72ch;margin:0 0 12px}</style>
 </head>
 <body class="services-page" data-static-hero-system="true" data-sb8-editorial="true">
 <a class="skip-link" href="#main-content">Skip to main content</a>
@@ -1261,10 +1261,9 @@ body.services-page .services-hero-description-desktop { display:none; }
 <p>Consultation, family-based work, and education for parents seeking clearer understanding, steadier boundaries, and more workable responses. Inquire about availability.</p>
 <a class="services-primary-link" href="parent-support.html">Explore Parent Support</a>
 </article>
-<h2 class="services-category-heading" id="group-therapy-services">Group care</h2>
 <article class="services-primary-item" id="group-therapy"><figure class="sb8-service-photo"><img src="/group-therapy-hero-960.webp" alt="" width="960" height="644" loading="lazy" decoding="async"></figure>
 <div class="services-item-label">Shared therapeutic work</div>
-<h3>Group Therapy</h3>
+<h2 id="group-therapy-services" class="services-standalone-title">Group Therapy</h2>
 <p>Clinician-led groups organized around a defined population, concern, or therapeutic purpose.</p>
 <div class="services-status"><strong>Currently gathering interest</strong></div>
 <a class="services-primary-link" href="/group-therapy.html">Explore Group Therapy</a>
