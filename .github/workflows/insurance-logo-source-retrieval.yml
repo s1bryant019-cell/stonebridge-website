@@ -1,4 +1,4 @@
-name: Retrieve official horizontal Optum artwork
+name: Fees insurance exact-candidate verification (no deployment)
 on:
   push:
     branches: [ops/insurance-logo-source-retrieval]
@@ -6,25 +6,91 @@ on:
 permissions:
   contents: read
 jobs:
-  retrieve:
+  verify:
     runs-on: ubuntu-latest
-    timeout-minutes: 3
+    timeout-minutes: 12
     steps:
-      - name: Retrieve original official horizontal wordmark
+      - uses: actions/checkout@v4
+        with:
+          ref: 3481b52ef5a4d15b27309bd3526ac87fa7b5b8a9
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: Install browser
         run: |
-          python - <<'PY'
-          import urllib.request, xml.etree.ElementTree as ET, hashlib, base64, json, re
-          url='https://www.unitedhealthgroup.com/content/dam/UHG/icons/WordMarks/optum-wordmark.svg'
-          with urllib.request.urlopen(urllib.request.Request(url,headers={'User-Agent':'Mozilla/5.0'}),timeout=30) as r:
-              data=r.read(500000)
-          root=ET.fromstring(data)
-          assert root.tag.endswith('svg')
-          assert not re.search(rb'<\s*(script|foreignObject)\b|\bon\w+\s*=|(?:xlink:)?href\s*=\s*["\']\s*(?:https?:|javascript:|//)',data,re.I)
-          vb=root.get('viewBox')
-          if vb: w,h=map(float,vb.replace(',',' ').split()[2:])
-          else: w,h=[float(re.match(r'[0-9.]+',root.get(k)).group()) for k in ['width','height']]
-          assert w/h>1.5
-          b=base64.b64encode(data).decode()
-          print('OPTUM_META '+json.dumps({'source':url,'width':w,'height':h,'bytes':len(data),'sha256':hashlib.sha256(data).hexdigest()}))
-          for i in range(0,len(b),2000): print('OPTUM_CHUNK',i//2000,b[i:i+2000])
-          PY
+          npm install --no-save --no-package-lock --no-audit --no-fund playwright@1.64.1 @axe-core/playwright
+          npx playwright install --with-deps chromium
+      - name: Verify six official assets and responsive page
+        run: |
+          mkdir -p fees-insurance-proof
+          python -m http.server 4173 > /tmp/fees-server.log 2>&1 &
+          cat > fees-insurance-exact-proof.mjs <<'JS'
+          import {chromium} from 'playwright';
+          import AxeBuilder from '@axe-core/playwright';
+          import fs from 'node:fs';
+          import crypto from 'node:crypto';
+          const ids=['aetna','bcbsil','unitedhealthcare','optum','illinois-medicaid','guidehealth'];
+          const hashes=['94b0d18406cb0832100d259c1126cd8df62c42e978cb3f6081736452a857224f','5b61f17c3e9e098dc70dfbf9861855758b9b4eb98ac4d1498ce0aa0648a3f033','075b8dccf351857e469df5edac4e72e074f768dd1853ec9bc7a78b035afd1f13','b84599d258ab54369b8d103f323134cf3da431e84f5d161bea3a382130a02d9b','57879e12c9a42c3a943536367ca4e274a71793fbdc567584f0b2ebd29ea5a1e0','6c6e07c5953acde0096802e143c517a54621280d49bd71c8a1dd3cc69b879022'];
+          const errors=[],results=[];
+          const check=(pass,label)=>{if(!pass)errors.push(label)};
+          for(let i=0;i<ids.length;i++){const ext=[1,2,3].includes(i)?'svg':'png';const digest=crypto.createHash('sha256').update(fs.readFileSync('assets/insurance/'+(i===3?'optum-horizontal':ids[i])+'.'+ext)).digest('hex');check(digest===hashes[i],ids[i]+' original-byte checksum')}
+          const browser=await chromium.launch();
+          const url='http://127.0.0.1:4173/fees-insurance.html';
+          for(const width of [320,390,768,1440]){
+            const context=await browser.newContext({viewport:{width,height:844},reducedMotion:'reduce'});const page=await context.newPage();
+            await page.route('**/*',r=>new URL(r.request().url()).origin==='http://127.0.0.1:4173'?r.continue():r.abort());
+            await page.goto(url,{waitUntil:'networkidle'});await page.evaluate(()=>document.fonts.ready);
+            await page.locator('.insurance-mark img').evaluateAll(async es=>{await Promise.allSettled(es.map(e=>e.decode()))});
+            const m=await page.evaluate(()=>{const box=e=>{const r=e.getBoundingClientRect();return {x:r.x,y:r.y,w:r.width,h:r.height,bottom:r.bottom,right:r.right}};return {width:innerWidth,scrollWidth:document.documentElement.scrollWidth,header:box(document.querySelector('header')),directory:box(document.querySelector('.insurance-directory')),cards:[...document.querySelectorAll('[data-insurer]')].map(e=>({id:e.dataset.insurer,text:e.innerText,box:box(e),img:box(e.querySelector('img')),naturalWidth:e.querySelector('img').naturalWidth,naturalHeight:e.querySelector('img').naturalHeight,alt:e.querySelector('img').getAttribute('alt'),overflow:e.scrollWidth>e.clientWidth+1})),feeAmounts:[...document.querySelectorAll('.fee-table tbody tr td:last-child')].map(e=>e.innerText),individualLinks:[...document.querySelectorAll('a')].filter(a=>/team-founder|team-jasmine-wilson|1052502/i.test(a.href)).map(a=>a.href),individualText:/Jasmine Wilson|Stephen W\. Bryant/i.test(document.body.textContent),coverage:document.querySelector('.insurance-coverage-note').innerText}});
+            results.push(m);
+            check(m.cards.length===6,width+' six entries');
+            check(m.cards.every(c=>c.naturalWidth>0&&c.naturalHeight>0&&c.alt===''&&!c.overflow&&c.box.x>=-1&&c.box.right<=width+1),width+' loaded and fitting marks');
+            check(m.scrollWidth<=width+1,width+' document overflow');
+            check(!m.individualLinks.length&&!m.individualText,width+' no individual profile links or names');
+            check(m.cards.find(c=>c.id==='bcbsil').text.includes('Out of network: Blue Cross Community Health Plans (BCCHP).')&&m.cards.find(c=>c.id==='bcbsil').text.includes('Accepted plans:'),width+' BCCHP exclusion and labels');
+            check(m.coverage==='Coverage depends on your specific plan and the service you receive. Stonebridge verifies eligibility before billing. Verification does not guarantee payment.',width+' coverage note');
+            check(JSON.stringify(m.feeAmounts)===JSON.stringify(['$0','$275','$150','$200','$240','$225','$240','$90','$60','$60']),width+' fees unchanged');
+            if(width===390)check(m.cards[0].img.bottom<=844&&m.cards[0].img.y>=m.header.bottom,'390 first complete logo in opening viewport');
+            await page.screenshot({path:'fees-insurance-proof/'+width+'-opening.png',animations:'disabled'});
+            await page.screenshot({path:'fees-insurance-proof/'+width+'-full.png',fullPage:true,animations:'disabled'});
+            const nav=width>1200?page.locator('header .desktop-nav'):page.locator('header .compact nav');
+            if(width<=1200)await page.locator('header .compact > summary').click();
+            const clinicians=nav.locator('.nav-group').filter({has:page.locator('summary',{hasText:'Clinicians'})});
+            await clinicians.locator('summary').click();
+            check(await clinicians.locator('a').count()===1,width+' single team navigation link');
+            check(await clinicians.locator('a').innerText()==='Meet our team',width+' team label');
+            await page.screenshot({path:'fees-insurance-proof/'+width+'-menu.png',animations:'disabled'});
+            await page.keyboard.press('Escape');if(width<=1200)await page.keyboard.press('Escape');
+            for(const [name,target] of [['See accepted insurance','payment-options'],['View fee schedule','fee-schedule'],['Don’t see your insurer? View networks pending participation.','pending-insurance-networks']]){
+              await page.getByRole('link',{name,exact:true}).click();
+              await page.waitForTimeout(300);
+              const observed=await page.evaluate(t=>({hash:location.hash,y:document.getElementById(t).getBoundingClientRect().top,header:document.querySelector('header').getBoundingClientRect().bottom}),target);
+              check(observed.hash==='#'+target,width+' '+target+' fragment');check(observed.y>=observed.header-1,width+' '+target+' clearance');
+              results.push({width,anchor:target,...observed});
+              await page.goto(url,{waitUntil:'networkidle'});
+            }
+            check(await page.locator('.insurance-call').getAttribute('href')==='tel:+17734171688',width+' tap to call');
+            check(await page.locator('.insurance-call').innerText()==='Call about my plan\n(773) 417-1688',width+' visible phone');
+            check(await page.locator('.insurance-consultation').getAttribute('href')==='/contact.html#inquiry-form',width+' consultation route');
+            check(await page.locator('.insurance-consultation').innerText()==='Request a consultation',width+' consultation label');
+            check(await page.locator('.fee-table thead th').last().innerText()==='Standard fee',width+' fee heading');
+            check(await page.locator('.fees-rate-context p').first().innerText()==='These are Stonebridge’s standard fees. If you use insurance, your share depends on your plan and benefits.',width+' fee note');
+            check(await page.locator('[data-insurer="guidehealth"] .insurance-plan-copy').innerText()==='Guidehealth\nBehavioral Health Network\nAdvocate Medical Group West (Site 099)',width+' Guidehealth three blocks');
+            const legibility=await page.evaluate(()=>{const data={};for(const id of ['bcbsil','optum','guidehealth']){const e=document.querySelector('[data-insurer="'+id+'"]');const image=e.querySelector('img');const r=image.getBoundingClientRect();const ratio=image.naturalWidth/image.naturalHeight;const visibleWidth=Math.min(r.width,r.height*ratio);const visibleHeight=visibleWidth/ratio;const copy=e.querySelector('.insurance-plan-copy');data[id]={visibleWidth,visibleHeight,copyWidth:copy.clientWidth,copyScrollWidth:copy.scrollWidth,wordBreak:getComputedStyle(copy).wordBreak,overflowWrap:getComputedStyle(copy).overflowWrap}}return data});
+            results.push({width,legibility});
+            check(legibility.bcbsil.visibleWidth>=(width<=480?200:120),width+' BCBS legibility');
+            check(legibility.optum.visibleWidth>=95&&legibility.optum.visibleHeight>=22,width+' Optum legibility');
+            check(Object.values(legibility).every(x=>x.copyWidth+1>=x.copyScrollWidth&&x.wordBreak==='normal'&&x.overflowWrap==='normal'),width+' no mid-word breaks or overflow');
+            if(width<=1000)check(await page.locator('.insurance-plans').evaluate(e=>getComputedStyle(e).gridTemplateColumns.split(' ').length===1),width+' single column directory');
+            const axe=await new AxeBuilder({page}).withTags(['wcag2a','wcag2aa','wcag21a','wcag21aa']).analyze();check(!axe.violations.length,width+' axe '+JSON.stringify(axe.violations.map(v=>v.id)));
+            await page.route('**/assets/insurance/**',r=>r.abort());await page.reload({waitUntil:'networkidle'});check(await page.locator('.insurance-plan-copy strong').count()===6,width+' readable names without images');await context.close();
+          }
+          await browser.close();fs.writeFileSync('fees-insurance-proof/results.json',JSON.stringify({results,errors},null,2));console.log(JSON.stringify({results,errors},null,2));if(errors.length)process.exitCode=1;
+          JS
+          node fees-insurance-exact-proof.mjs
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: fees-insurance-exact-proof
+          path: fees-insurance-proof/
+          if-no-files-found: warn
