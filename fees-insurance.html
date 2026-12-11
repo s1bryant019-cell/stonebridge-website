@@ -1738,6 +1738,57 @@ body.fees-page main [data-insurer="illinois-medicaid"]{--insurance-mark-width:20
  body.fees-page main [data-insurer="bcbsil"]{--insurance-mark-width:238px}
 }
 </style>
+<link rel="stylesheet" href="/shared-footer.css?v=20261211r1">
+<style id="dec11-fees-refinement">
+/* Consistent, compact marks and meaningful plan qualifications. */
+body.fees-page main .insurance-plans li{align-items:center;padding:13px 0 14px}
+body.fees-page main .insurance-mark{min-height:0;padding:0!important}
+body.fees-page main .insurance-mark img{height:auto!important;max-height:52px!important;object-fit:contain;object-position:left center}
+body.fees-page main [data-insurer="aetna"]{--insurance-mark-width:116px}
+body.fees-page main [data-insurer="optum"]{--insurance-mark-width:112px}
+body.fees-page main [data-insurer="bcbsil"]{--insurance-mark-width:210px}
+body.fees-page main [data-insurer="illinois-medicaid"]{--insurance-mark-width:210px}
+body.fees-page main [data-insurer="illinois-medicaid"] .insurance-mark img{max-height:58px!important}
+body.fees-page main .insurance-plan-copy{padding:0!important}
+body.fees-page main .insurance-plan-copy strong{font:500 .88rem/1.4 Inter,Arial,sans-serif!important;color:#435262!important}
+body.fees-page main [data-insurer="illinois-medicaid"] .insurance-plan-copy strong,body.fees-page main [data-insurer="bcbsil"] .insurance-plan-copy strong{font-weight:600!important;color:#213142!important;font-size:.98rem!important}
+body.fees-page main .insurance-plan-copy span{font:400 .98rem/1.5 Inter,Arial,sans-serif!important;color:#213142!important;margin-top:4px!important}
+body.fees-page main .insurance-plan-copy .insurance-network-name{font-weight:500!important}
+body.fees-page main .insurance-plan-detail b{font-weight:700!important;color:#163b61!important}
+body.fees-page main .insurance-contact{margin-top:12px;padding-top:16px;gap:12px 24px}
+body.fees-page main .insurance-actions{gap:8px 18px}
+body.fees-page main .insurance-consultation{font-size:.9rem}
+body.fees-page main .fees-pricing-section #fee-schedule{font-weight:500!important;color:#102e46!important}
+body.fees-page main .fees-pricing-section .fee-table tr[data-fee-row]>td{padding-top:10px!important;padding-bottom:10px!important}
+body.fees-page main .fees-pricing-section .fee-table .fee-group-heading th{font:600 .84rem/1.4 Inter,Arial,sans-serif!important;padding:10px 0 7px!important;background:rgba(16,46,70,.035)!important}
+body.fees-page main .fees-pricing-section .fee-code,body.fees-page main .fees-pricing-section .fee-secondary{font:400 .76rem/1.35 Inter,Arial,sans-serif!important;margin:2px 0 0!important}
+body.fees-page main .fees-pricing-section .fee-secondary-line{display:block!important;margin-top:2px;line-height:1.35}
+body.fees-page main .fees-pricing-section .fee-secondary-line .fee-secondary,body.fees-page main .fees-pricing-section .fee-secondary-line .fee-code{display:inline!important;margin:0!important}
+body.fees-page main .fees-pricing-section .fee-secondary-line .fee-code::before{content:" · "}
+body.fees-page main .fees-pricing-section .fee-amount{display:block!important;font-weight:700!important}
+body.fees-page main .fees-pricing-section .fee-unit{display:block!important;font-size:.75rem!important;line-height:1.35!important}
+body.fees-page main .fees-pricing-section .fee-table .fee-therapy-actions td{padding:9px 0!important}
+body.fees-page main .fees-pricing-details .fees-billing-contact{margin:14px 0!important}
+body.fees-page main #billing-contact{scroll-margin-top:110px;scroll-margin-bottom:100px}
+body.fees-page main #pending-insurance-networks .fees-payment-list>p{font-size:.95rem;line-height:1.6;margin:0 0 14px}
+body.fees-page main #pending-insurance-networks .fees-pending-list{margin:0 0 14px}
+@media(max-width:760px){
+ html:has(body.fees-page){scroll-padding-bottom:calc(82px + env(safe-area-inset-bottom))}
+ body.fees-page main a,body.fees-page main tr[data-fee-row]{scroll-margin-bottom:84px}
+ body.fees-page main .fees-pricing-section .fee-table tr[data-fee-row]>td{padding-top:8px!important;padding-bottom:8px!important}
+ body.fees-page main .fees-pricing-section .fee-service-col{width:73%}
+ body.fees-page main .fees-pricing-section .fee-price-col{width:27%}
+ body.fees-page main .insurance-plans li{padding:10px 0 12px;gap:5px}
+ body.fees-page main .insurance-contact{margin-top:8px}
+}
+@media(max-width:480px){
+ body.fees-page main .insurance-mark img{max-height:44px!important}
+ body.fees-page main [data-insurer="bcbsil"]{--insurance-mark-width:252px}
+ body.fees-page main [data-insurer="illinois-medicaid"]{--insurance-mark-width:224px}
+ body.fees-page main [data-insurer="illinois-medicaid"] .insurance-mark img{max-height:60px!important}
+ body.fees-page main .insurance-actions{gap:4px}
+}
+</style>
 </head>
 
 <body class="fees-page" data-static-hero-system="true" data-sb8-editorial="true">
@@ -1776,10 +1827,9 @@ body.fees-page main [data-insurer="illinois-medicaid"]{--insurance-mark-width:20
           <li data-insurer="illinois-medicaid"><div class="insurance-mark"><img src="/assets/insurance/illinois-medicaid.png" alt="" width="281" height="75" loading="eager" decoding="async"></div><div class="insurance-plan-copy"><strong>Illinois Medicaid</strong><span>Fee-for-service (FFS)</span></div></li>
           <li data-insurer="guidehealth"><div class="insurance-mark"><img src="/assets/insurance/guidehealth.png" alt="" width="585" height="120" loading="eager" decoding="async"></div><div class="insurance-plan-copy"><strong>Guidehealth</strong><span class="insurance-network-name">Behavioral Health Network</span><span>Advocate Medical Group West (Site 099)</span></div></li>
         </ul>
-        <p class="insurance-pending-link"><a href="#pending-insurance-networks">View pending networks</a></p>
         <div class="insurance-contact">
           <p class="insurance-coverage-note">Coverage depends on your specific plan and the service you receive. Stonebridge verifies eligibility before billing. Verification does not guarantee payment.</p>
-          <div class="insurance-actions"><a class="btn btn-primary insurance-call" href="tel:+17734171688"><span>Call about my plan</span><span class="insurance-call-number">(773) 417-1688</span></a><a class="insurance-consultation" href="/contact.html#inquiry-form">Request a free consultation</a></div>
+          <div class="insurance-actions"><a class="btn btn-primary insurance-call" href="tel:+17734171688"><span>Call about my plan</span><span class="insurance-call-number">(773) 417-1688</span></a><a class="insurance-consultation" href="#pending-insurance-networks">View pending networks</a></div>
         </div>
       </div>
     </section>
@@ -1799,15 +1849,15 @@ body.fees-page main [data-insurer="illinois-medicaid"]{--insurance-mark-width:20
             <tbody class="fee-group" aria-labelledby="fee-group-start">
               <tr class="fee-group-heading"><th colspan="2" scope="rowgroup" id="fee-group-start">Getting started</th></tr>
               <tr data-fee-row="intro"><td data-label="Service"><span class="fee-service">Optional introductory consultation</span><span class="fee-duration"> · 10–15 minutes</span></td><td data-label="Standard fee"><span class="fee-amount">$0</span></td></tr>
-              <tr data-fee-row="90791"><td data-label="Service"><span class="fee-service">First clinical appointment</span><span class="fee-duration"> · 60 minutes</span><span class="fee-secondary">Initial diagnostic evaluation</span><span class="fee-code">90791</span></td><td data-label="Standard fee"><span class="fee-amount">$275</span></td></tr>
+              <tr data-fee-row="90791"><td data-label="Service"><span class="fee-service">First clinical appointment</span><span class="fee-duration"> · 60 minutes</span><span class="fee-secondary-line"><span class="fee-secondary">Initial diagnostic evaluation</span> <span class="fee-code">90791</span></span></td><td data-label="Standard fee"><span class="fee-amount">$275</span></td></tr>
             </tbody>
             <tbody class="fee-group" aria-labelledby="fee-group-therapy">
               <tr class="fee-group-heading"><th colspan="2" scope="rowgroup" id="fee-group-therapy">Therapy sessions</th></tr>
               <tr data-fee-row="90832"><td data-label="Service"><span class="fee-service">Individual therapy</span><span class="fee-duration"> · 30 minutes</span><span class="fee-code">90832</span></td><td data-label="Standard fee"><span class="fee-amount">$150</span></td></tr>
               <tr data-fee-row="90834"><td data-label="Service"><span class="fee-service">Individual therapy</span><span class="fee-duration"> · 45 minutes</span><span class="fee-code">90834</span></td><td data-label="Standard fee"><span class="fee-amount">$200</span></td></tr>
               <tr data-fee-row="90837"><td data-label="Service"><span class="fee-service">Individual therapy</span><span class="fee-duration"> · 60 minutes</span><span class="fee-code">90837</span></td><td data-label="Standard fee"><span class="fee-amount">$240</span></td></tr>
-              <tr data-fee-row="90846"><td data-label="Service"><span class="fee-service">Family psychotherapy</span><span class="fee-duration"> · 60 minutes</span><span class="fee-secondary">Without client present</span><span class="fee-code">90846</span></td><td data-label="Standard fee"><span class="fee-amount">$225</span></td></tr>
-              <tr data-fee-row="90847"><td data-label="Service"><span class="fee-service">Family psychotherapy</span><span class="fee-duration"> · 60 minutes</span><span class="fee-secondary">With client present</span><span class="fee-code">90847</span></td><td data-label="Standard fee"><span class="fee-amount">$240</span></td></tr>
+              <tr data-fee-row="90846"><td data-label="Service"><span class="fee-service">Family psychotherapy</span><span class="fee-duration"> · 60 minutes</span><span class="fee-secondary-line"><span class="fee-secondary">Without client present</span> <span class="fee-code">90846</span></span></td><td data-label="Standard fee"><span class="fee-amount">$225</span></td></tr>
+              <tr data-fee-row="90847"><td data-label="Service"><span class="fee-service">Family psychotherapy</span><span class="fee-duration"> · 60 minutes</span><span class="fee-secondary-line"><span class="fee-secondary">With client present</span> <span class="fee-code">90847</span></span></td><td data-label="Standard fee"><span class="fee-amount">$240</span></td></tr>
               <tr data-fee-row="90853"><td data-label="Service"><span class="fee-service">Group psychotherapy</span><span class="fee-code">90853</span></td><td data-label="Standard fee"><span class="fee-amount">$90</span> <span class="fee-unit">per session</span></td></tr>
               <tr class="fee-context-row fee-therapy-actions"><td colspan="2"><div class="fee-therapy-links"><a href="/group-therapy.html#groups-forming">View current group availability</a><a href="tel:+17734171688">Call about couples therapy fees or coverage</a></div></td></tr>
             </tbody>
@@ -1820,26 +1870,20 @@ body.fees-page main [data-insurer="illinois-medicaid"]{--insurance-mark-width:20
           </div>
           <div class="fees-cost-explainer fees-pricing-details" aria-labelledby="fees-cost-explainer-title">
             <h3 id="fees-cost-explainer-title">Private pay and out-of-network benefits</h3>
-            <p>Private-pay clients are generally responsible for the standard fee. Limited reduced-fee arrangements may depend on service type, availability, and practice capacity. Out-of-network reimbursement depends on your plan. <a href="tel:+17734171688">Call about fees or billing</a> before scheduling.</p>
-            <p><strong>Additional clinical-administration charges.</strong> The published care coordination / clinical administration rate may apply to clinically necessary work outside a standard session. <a href="tel:+17734171688">Call about fees or billing</a> before requesting this work to ask whether a charge applies and how it would be calculated.</p>
+            <p>Private-pay clients are generally responsible for the standard fee. Limited reduced-fee arrangements may depend on service type, availability, and practice capacity. Out-of-network reimbursement depends on your plan.</p>
+            <p class="fees-billing-contact" id="billing-contact"><strong>Questions about fees or billing?</strong> <a href="tel:+17734171688">Call (773) 417-1688</a> before scheduling or requesting additional clinical work.</p>
             <p class="fees-table-note fees-good-faith-note"><strong>Good Faith Estimates.</strong> If you are uninsured or choose not to use insurance, you have the right to receive a written Good Faith Estimate of expected charges under applicable federal rules. Stonebridge provides estimates when required, including for qualifying services scheduled at least three business days in advance. You may also request an estimate before scheduling. <a href="https://www.cms.gov/initiatives/your-patient-rights/medical-bill-rights/know-your-rights/without-insurance" target="_blank" rel="noopener noreferrer">Learn about Good Faith Estimates (CMS)</a>.</p>
           </div>
         </div>
       </div>
     </section>
 
-    <section class="fees-section" id="pending-insurance-networks" aria-label="Insurance networks not yet active">
+    <section class="fees-section" id="pending-insurance-networks" aria-labelledby="pending-networks-title">
       <div class="fees-shell fees-relational-layout">
-        <div class="fees-relational-intro">
-          <div class="fees-label">Future network updates</div>
-          <h2>Networks not currently active.</h2>
-        </div>
+        <div class="fees-relational-intro"><h2 id="pending-networks-title">Networks pending participation</h2></div>
         <div class="fees-payment-list">
-          <article class="fees-payment-row">
-            <h3>Credentialing in progress</h3>
-            <div class="fees-payment-copy">
-              <p>Stonebridge is pursuing participation with the following plans and networks:</p>
-              <ul class="fees-pending-list">
+          <p><strong>Not currently active or billable as in-network.</strong> Stonebridge is pursuing participation with these networks:</p>
+          <ul class="fees-pending-list">
                 <li>Blue Cross Community Health Plans (BCCHP)</li>
                 <li>Cigna Health Plans</li>
                 <li>Evernorth</li>
@@ -1847,9 +1891,7 @@ body.fees-page main [data-insurer="illinois-medicaid"]{--insurance-mark-width:20
                 <li>TRICARE West</li>
                 <li>Duly Health and Care</li>
               </ul>
-              <p class="fees-pending-status"><strong>Not currently active or billable as in-network.</strong> Credentialing or contracting does not guarantee future participation or an effective date. Status may vary by service and specific plan. <a href="tel:+17734171688">Call about your coverage options</a> before scheduling.</p>
-            </div>
-          </article>
+          <p class="fees-pending-status">Credentialing or contracting does not guarantee future participation or an effective date. Status may vary by service and specific plan. <a href="#payment-options">View accepted insurance</a>.</p>
         </div>
       </div>
     </section>
@@ -1860,14 +1902,15 @@ body.fees-page main [data-insurer="illinois-medicaid"]{--insurance-mark-width:20
           <article class="fees-policy">
             <div class="fees-policy-heading">
               <div class="fees-label">Appointments and payment</div>
-              <h3>Appointment and cancellation policies.</h3>
+              <h3>Appointment and billing policies.</h3>
             </div>
             <div class="fees-policy-content">
               <ul>
                 <li>A free 10–15 minute consultation remains available before the first full clinical session when requested or when Stonebridge needs additional review before scheduling.</li>
                 <li>The initial diagnostic evaluation is the first full appointment.</li>
                 <li>At least 24 hours’ notice is requested for cancellation or rescheduling.</li>
-                <li>Non-covered services may result in separate charges. Late cancellations and missed appointments may be charged and cannot be billed to insurance. <a href="tel:+17734171688">Call to request the written cancellation policy and applicable fee</a> before scheduling.</li>
+                <li>The published care coordination / clinical administration rate may apply to clinically necessary work outside a standard session. Confirm whether a charge applies and how it would be calculated before requesting this work.</li>
+                <li>Non-covered services may result in separate charges. Late cancellations and missed appointments may be charged and cannot be billed to insurance. <a href="#billing-contact">Request the written cancellation policy and applicable fee by phone</a> before scheduling.</li>
               </ul>
             </div>
           </article>
@@ -1894,50 +1937,45 @@ body.fees-page main [data-insurer="illinois-medicaid"]{--insurance-mark-width:20
 
   </main>
 
-  <footer class="site-footer">
-    <div class="container footer-grid">
-      <div>
-        <picture class="sb-footer-wordmark"><source type="image/webp" srcset="stonebridge-logo-400.webp 400w, stonebridge-logo-800.webp 800w" sizes="(max-width:700px) 183px, 198px"><img src="stonebridge-logo.png" alt="Stonebridge Psychological Group logo" width="800" height="340" loading="eager" decoding="sync"></picture>
-        <p class="footer-copy">Thoughtful online care for Illinois clients.</p>
-      </div>
-      <div>
-        <div class="footer-title" role="heading" aria-level="2">Care</div>
-        <div class="footer-links">
-          <a href="services.html">Clinical services</a>
-          <a href="new-clients.html">New clients</a>
-          <a href="fees-insurance.html">Fees &amp; insurance</a>
-          <a href="portal.html">Client Portal</a>
-        </div>
-      </div>
-      <div>
-        <div class="footer-title" role="heading" aria-level="2">Practice</div>
-        <div class="footer-links">
-          <a href="about.html">About</a>
-          <a href="team.html">Meet our team</a>
-          <a href="for-clinicians.html">Professional Services</a>
-          <a href="forensic.html">Forensic Services</a>
-          <a href="careers.html">Careers</a>
-        </div>
-      </div>
-      <div>
-        <div class="footer-title" role="heading" aria-level="2">Connect</div>
-        <div class="footer-links">
-          <span>Serving Illinois via telehealth</span>
-          <a href="mailto:info@stonebridgepsychgroup.com">info@stonebridgepsychgroup.com</a>
-          <a href="tel:+17734171688">(773) 417-1688</a>
-          <a href="privacy-information.html">Privacy &amp; information use</a>
-          <a href="https://www.linkedin.com/company/stonebridge-psychological-group/" target="_blank" rel="noopener noreferrer" aria-label="Stonebridge Psychological Group on LinkedIn">LinkedIn</a>
-          <a href="https://www.facebook.com/profile.php?id=61590354182651" target="_blank" rel="noopener noreferrer" aria-label="Stonebridge Psychological Group on Facebook">Facebook</a>
-        </div>
-      </div>
-      
+  <footer class="site-footer sb-shared-footer" data-sb-footer="practice-only">
+  <div class="footer-grid">
+    <div class="sb-footer-brand">
+      <picture class="sb-footer-wordmark"><source type="image/webp" srcset="/stonebridge-logo-400.webp 400w, /stonebridge-logo-800.webp 800w" sizes="(max-width:700px) 183px, 198px"><img src="/stonebridge-logo.png" alt="Stonebridge Psychological Group logo" width="800" height="340" loading="eager" decoding="async"></picture>
+      <p class="footer-copy">Care begins with fit.</p>
+      <p class="footer-copy">Serving Illinois via telehealth</p>
     </div>
-
-    <div class="container footer-bottom">
-      <div class="footer-small">© 2026 Stonebridge Psychological Group. All rights reserved.</div>
-      
+    <div class="sb-footer-column">
+      <div class="footer-title" role="heading" aria-level="2">Care</div>
+      <div class="footer-links">
+        <a href="services.html">Clinical services</a>
+        <a href="new-clients.html">New clients</a>
+        <a href="fees-insurance.html">Fees &amp; insurance</a>
+        <a href="portal.html">Client Portal</a>
+      </div>
     </div>
-  </footer>
+    <div class="sb-footer-column">
+      <div class="footer-title" role="heading" aria-level="2">Practice</div>
+      <div class="footer-links">
+        <a href="about.html">About</a>
+        <a href="team.html">Meet our team</a>
+        <a href="for-clinicians.html">Professional Services</a>
+        <a href="forensic.html">Forensic Services</a>
+        <a href="careers.html">Careers</a>
+      </div>
+    </div>
+    <div class="sb-footer-column">
+      <div class="footer-title" role="heading" aria-level="2">Connect</div>
+      <div class="footer-links">
+        <a href="mailto:info@stonebridgepsychgroup.com">info@stonebridgepsychgroup.com</a>
+        <a href="tel:+17734171688">(773) 417-1688</a>
+        <a href="privacy-information.html">Privacy &amp; information use</a>
+        <a href="https://www.linkedin.com/company/stonebridge-psychological-group/" target="_blank" rel="noopener noreferrer" aria-label="Stonebridge Psychological Group on LinkedIn">LinkedIn</a>
+        <a href="https://www.facebook.com/profile.php?id=61590354182651" target="_blank" rel="noopener noreferrer" aria-label="Stonebridge Psychological Group on Facebook">Facebook</a>
+      </div>
+    </div>
+  </div>
+  <div class="footer-bottom"><span class="footer-small">© 2026 Stonebridge Psychological Group. All rights reserved.</span></div>
+</footer>
 
   
 <script id="stonebridge-services-dropdown-script">

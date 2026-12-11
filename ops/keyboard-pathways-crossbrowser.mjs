@@ -32,7 +32,7 @@ for(const [browserName,engine] of Object.entries({chromium,firefox,webkit})){
 fs.mkdirSync('release-candidate-proof',{recursive:true});fs.writeFileSync('release-candidate-proof/keyboard-pathways.json',JSON.stringify(rows,null,2));
 // Two primary intake actions plus the approved clinician and insurance review links.
 const expectedPaths = new Map([
- ['clinician profiles and availability','team.html#clinicians'],
+ ['current clinician availability','team.html#clinicians'],
  ['insurance and fees','fees-insurance.html'],
  ['Request an Appointment','https://www.therapyportal.com/p/stonebridge60634/appointments/availability/'],
  ['Request a Free Consultation','/contact.html#inquiry-form']
