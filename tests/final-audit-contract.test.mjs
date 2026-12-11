@@ -40,12 +40,19 @@ test("fees introduction preserves plan eligibility and six practice-level confir
   const fees = read("fees-insurance.html");
   assert.match(fees, /Coverage depends on your specific plan and the service you receive\. Stonebridge verifies eligibility before billing\. Verification does not guarantee payment\./);
   assert.doesNotMatch(fees, /Jasmine Wilson|Stephen W\. Bryant|team-founder\.html|team-jasmine-wilson\.html|1052502/i);
-  assert.match(fees, /Blue Cross Community Health Plans \(BCCHP\) is not currently in-network\./);
+  assert.match(fees, /<b>Accepted plans:<\/b> Blue Choice, Blue High Performance, Medicare Advantage, and PPO\./);
+  assert.match(fees, /<b>Out of network:<\/b> Blue Cross Community Health Plans \(BCCHP\)\./);
+  assert.match(fees, /href="tel:\+17734171688"><span>Call about my plan<\/span><span class="insurance-call-number">\(773\) 417-1688<\/span>/);
+  assert.match(fees, /href="\/contact\.html#inquiry-form">Request a consultation<\/a>/);
+  assert.match(fees, /href="#pending-insurance-networks">Don’t see your insurer\? View networks pending participation\.<\/a>/);
+  assert.match(fees, /<th scope="col">Standard fee<\/th>/);
+  assert.match(fees, /These are Stonebridge’s standard fees\. If you use insurance, your share depends on your plan and benefits\./);
+  assert.match(fees, /\/assets\/insurance\/optum-horizontal\.svg/);
   assert.equal((fees.match(/<li data-insurer=/g)||[]).length,6);
   assert.match(fees, /out-of-pocket cost may depend on your plan’s deductible, copay, coinsurance, and covered services\./);
   assert.match(fees, /href="#payment-options">See accepted insurance<\/a>/);
   assert.doesNotMatch(fees, /<span class="sb-utility-strip__item">Aetna \+ BCBSIL<\/span>/);
-  for(const name of ["Aetna", "Blue Cross Blue Shield of Illinois", "Blue Choice", "Blue High Performance", "Medicare Advantage", "PPO", "UnitedHealthcare", "Optum", "Illinois Medicaid", "Fee-for-service (FFS)", "Guidehealth Behavioral Health Network", "Advocate Medical Group West (Site 099)"]) {
+  for(const name of ["Aetna", "Blue Cross Blue Shield of Illinois", "Blue Choice", "Blue High Performance", "Medicare Advantage", "PPO", "UnitedHealthcare", "Optum", "Illinois Medicaid", "Fee-for-service (FFS)", "Guidehealth", "Behavioral Health Network", "Advocate Medical Group West (Site 099)"]) {
     const active = fees.slice(fees.indexOf('<h2 id="insurance-title">Insurance we accept</h2>'), fees.indexOf("<h3>Private pay and out-of-network benefits</h3>"));
     assert.ok(active.includes(name), name);
   }

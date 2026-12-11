@@ -1611,8 +1611,8 @@ body.fees-page .insurance-plans{display:grid;grid-template-columns:repeat(2,minm
 body.fees-page .insurance-plans li{min-width:0;display:grid;grid-template-columns:minmax(0,158px) minmax(0,1fr);gap:20px;align-items:start;padding:20px 0;border:0;border-top:1px solid var(--sb8-line);border-radius:0;box-shadow:none;background:transparent}
 body.fees-page .insurance-mark{min-width:0;min-height:76px;display:flex;align-items:center;justify-content:center;background:#fff;padding:10px 12px;box-sizing:border-box}
 body.fees-page .insurance-mark img{display:block;width:100%;height:56px;max-width:100%;object-fit:contain;object-position:center}
-body.fees-page [data-insurer="optum"] .insurance-mark img{height:76px}
-body.fees-page .insurance-plan-copy{min-width:0;overflow-wrap:anywhere;padding:4px 0}
+body.fees-page [data-insurer="optum"] .insurance-mark img{height:56px}
+body.fees-page .insurance-plan-copy{min-width:0;overflow-wrap:normal;word-break:normal;hyphens:none;padding:4px 0}
 body.fees-page .insurance-plan-copy strong{display:block;color:var(--sb8-navy);font:500 clamp(1.45rem,1.8vw,1.85rem)/1.12 'EB Garamond',Georgia,serif;letter-spacing:-.015em}
 body.fees-page .insurance-plan-copy span{display:block;margin-top:7px;font-size:.94rem;line-height:1.58;color:#435262}
 body.fees-page .insurance-exclusion{font-weight:600}
@@ -1643,9 +1643,37 @@ body.fees-page .insurance-directory .insurance-heading{margin-bottom:16px}
 body.fees-page .insurance-directory .fees-shell{width:calc(100% - 40px)!important}
 body.fees-page .insurance-mark{padding:8px;min-height:68px}
 body.fees-page .insurance-mark img{height:52px}
-body.fees-page [data-insurer="optum"] .insurance-mark img{height:68px}
+body.fees-page [data-insurer="optum"] .insurance-mark img{height:52px}
 }
 @media(max-width:350px){body.fees-page .insurance-plans li{grid-template-columns:minmax(0,92px) minmax(0,1fr);gap:12px}body.fees-page .insurance-opening .fees-hero-actions>a{flex-basis:120px!important}}
+
+/* Live feedback: visible plan qualifiers and legible original wordmarks. */
+body.fees-page #pending-insurance-networks{scroll-margin-top:104px}
+body.fees-page .insurance-directory h2{margin-top:0}
+body.fees-page .insurance-plan-detail b{font-weight:700;color:var(--sb8-navy)}
+body.fees-page .insurance-exclusion{font-weight:400}
+body.fees-page .insurance-plan-copy .insurance-network-name{font-size:1.05rem;font-weight:600;color:var(--sb8-navy);margin-top:3px}
+body.fees-page .insurance-pending-link{margin:0;padding:16px 0;font-size:.94rem;line-height:1.55}
+body.fees-page .insurance-pending-link a,body.fees-page .insurance-consultation{color:var(--sb8-navy);font-weight:600;text-decoration:underline;text-underline-offset:3px;overflow-wrap:break-word}
+body.fees-page .insurance-actions{gap:14px 22px}
+body.fees-page .insurance-actions .insurance-call{display:inline-flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;line-height:1.3;padding:10px 20px}
+body.fees-page .insurance-call-number{font-size:.9rem;font-weight:500;white-space:nowrap;font-variant-numeric:tabular-nums}
+body.fees-page .insurance-consultation{display:inline-flex;align-items:center;min-height:44px}
+body.fees-page #fee-schedule .fees-rate-context p+p{margin-top:7px}
+@media(min-width:1001px){body.fees-page .insurance-plans li{grid-template-columns:minmax(0,180px) minmax(0,1fr);gap:20px}}
+@media(max-width:1000px){body.fees-page .insurance-plans{grid-template-columns:minmax(0,1fr)}body.fees-page .insurance-plans li{grid-template-columns:minmax(0,190px) minmax(0,1fr);gap:20px;padding:16px 0;align-items:center}}
+@media(max-width:480px){
+ body.fees-page .insurance-plans li{grid-template-columns:minmax(0,116px) minmax(0,1fr);gap:14px}
+ body.fees-page .insurance-plans li:is([data-insurer="bcbsil"],[data-insurer="guidehealth"]){grid-template-columns:minmax(0,1fr);gap:6px}
+ body.fees-page .insurance-plans li[data-insurer="bcbsil"] .insurance-mark{width:min(100%,238px);min-height:54px;padding:8px}
+ body.fees-page .insurance-plans li[data-insurer="guidehealth"] .insurance-mark{width:min(100%,180px);min-height:54px;padding:8px}
+ body.fees-page .insurance-plans li:is([data-insurer="bcbsil"],[data-insurer="guidehealth"]) .insurance-mark img{height:38px}
+ body.fees-page .insurance-plan-copy strong{font-size:1.4rem}
+ body.fees-page [data-insurer="unitedhealthcare"] .insurance-plan-copy strong{font-size:clamp(1.13rem,5vw,1.4rem)}
+ body.fees-page .insurance-actions{align-items:flex-start;flex-direction:column;gap:6px}
+ body.fees-page .insurance-actions .insurance-call{width:100%}
+}
+@media(max-width:760px){body.fees-page .fee-table thead th:last-child{white-space:normal!important}}
 </style>
 </head>
 
@@ -1675,19 +1703,19 @@ body.fees-page [data-insurer="optum"] .insurance-mark img{height:68px}
     <section id="payment-options" class="insurance-directory" aria-labelledby="insurance-title">
       <div class="fees-shell">
         <div class="insurance-heading">
-          <div class="fees-label">Payment and insurance</div>
           <h2 id="insurance-title">Insurance we accept</h2>
         </div>
         <ul class="insurance-plans" role="list">
           <li data-insurer="aetna"><div class="insurance-mark"><img src="/assets/insurance/aetna.png" alt="" width="2400" height="475" loading="eager" decoding="async"></div><div class="insurance-plan-copy"><strong>Aetna</strong></div></li>
-          <li data-insurer="bcbsil"><div class="insurance-mark"><img src="/assets/insurance/bcbsil.svg" alt="" width="276" height="39" loading="eager" decoding="async"></div><div class="insurance-plan-copy"><strong>Blue Cross Blue Shield of Illinois</strong><span>Blue Choice, Blue High Performance, Medicare Advantage, and PPO.</span><span class="insurance-exclusion">Blue Cross Community Health Plans (BCCHP) is not currently in-network.</span></div></li>
+          <li data-insurer="bcbsil"><div class="insurance-mark"><img src="/assets/insurance/bcbsil.svg" alt="" width="276" height="39" loading="eager" decoding="async"></div><div class="insurance-plan-copy"><strong>Blue Cross Blue Shield of Illinois</strong><span class="insurance-plan-detail"><b>Accepted plans:</b> Blue Choice, Blue High Performance, Medicare Advantage, and PPO.</span><span class="insurance-plan-detail insurance-exclusion"><b>Out of network:</b> Blue Cross Community Health Plans (BCCHP).</span></div></li>
           <li data-insurer="unitedhealthcare"><div class="insurance-mark"><img src="/assets/insurance/unitedhealthcare.svg" alt="" width="326" height="99" loading="eager" decoding="async"></div><div class="insurance-plan-copy"><strong>UnitedHealthcare</strong><span>Commercial plans</span></div></li>
-          <li data-insurer="optum"><div class="insurance-mark"><img src="/assets/insurance/optum.png" alt="" width="1080" height="1080" loading="eager" decoding="async"></div><div class="insurance-plan-copy"><strong>Optum</strong><span>Commercial plans</span></div></li>
+          <li data-insurer="optum"><div class="insurance-mark"><img src="/assets/insurance/optum-horizontal.svg" alt="" width="300" height="87" loading="eager" decoding="async"></div><div class="insurance-plan-copy"><strong>Optum</strong><span>Commercial plans</span></div></li>
           <li data-insurer="illinois-medicaid"><div class="insurance-mark"><img src="/assets/insurance/illinois-medicaid.png" alt="" width="281" height="75" loading="eager" decoding="async"></div><div class="insurance-plan-copy"><strong>Illinois Medicaid</strong><span>Fee-for-service (FFS)</span></div></li>
-          <li data-insurer="guidehealth"><div class="insurance-mark"><img src="/assets/insurance/guidehealth.png" alt="" width="585" height="120" loading="eager" decoding="async"></div><div class="insurance-plan-copy"><strong>Guidehealth Behavioral Health Network</strong><span>Advocate Medical Group West (Site 099)</span></div></li>
+          <li data-insurer="guidehealth"><div class="insurance-mark"><img src="/assets/insurance/guidehealth.png" alt="" width="585" height="120" loading="eager" decoding="async"></div><div class="insurance-plan-copy"><strong>Guidehealth</strong><span class="insurance-network-name">Behavioral Health Network</span><span>Advocate Medical Group West (Site 099)</span></div></li>
         </ul>
+        <p class="insurance-pending-link"><a href="#pending-insurance-networks">Don’t see your insurer? View networks pending participation.</a></p>
         <p class="insurance-coverage-note">Coverage depends on your specific plan and the service you receive. Stonebridge verifies eligibility before billing. Verification does not guarantee payment.</p>
-        <div class="insurance-actions"><a class="btn btn-primary" href="/contact.html#inquiry-form">Ask about my plan</a></div>
+        <div class="insurance-actions"><a class="btn btn-primary insurance-call" href="tel:+17734171688"><span>Call about my plan</span><span class="insurance-call-number">(773) 417-1688</span></a><a class="insurance-consultation" href="/contact.html#inquiry-form">Request a consultation</a></div>
       </div>
     </section>
 
@@ -1718,7 +1746,7 @@ body.fees-page [data-insurer="optum"] .insurance-mark img{height:68px}
         <div class="fees-fee-content">
           <div class="fees-rate-context" aria-label="Insurance costs and standard fees">
             <strong>Using insurance?</strong>
-            <p>These are Stonebridge’s standard fees, not a guarantee of your out-of-pocket responsibility. Non-covered services and late cancellations or missed appointments may result in separate charges.</p>
+            <p>These are Stonebridge’s standard fees. If you use insurance, your share depends on your plan and benefits.</p><p>Non-covered services and late cancellations or missed appointments may result in separate charges.</p>
           </div>
 
           <div class="fee-table-wrap" role="region" aria-label="Standard fee schedule" tabindex="0">
@@ -1728,7 +1756,7 @@ body.fees-page [data-insurer="optum"] .insurance-mark img{height:68px}
               <tr>
                 <th scope="col">Service</th>
                 <th scope="col">Duration</th>
-                <th scope="col">Fee</th>
+                <th scope="col">Standard fee</th>
               </tr>
             </thead>
             <tbody>
