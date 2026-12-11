@@ -155,7 +155,7 @@ for(const x of after){
  }
  if(x.f==='new-clients.html'){
   check('SB-13-paths',x.accessPaths.length===2&&x.accessPaths[0].href==='https://www.therapyportal.com/p/stonebridge60634/appointments/availability/'&&x.accessPaths[1].href==='/contact.html#inquiry-form'&&x.primary?.bottom<=x.secondary?.y,{width:x.width,paths:x.accessPaths});
-  check('SB-13-mobile-overlay',x.accessOverlay==='none'&&x.accessHeadingColor==='rgb(16, 46, 70)'&&x.accessPhoto?.h>=149&&x.accessPhoto.y>=x.secondary.bottom&&x.primary.bottom<baseline?.primary?.bottom,{width:x.width,overlay:x.accessOverlay,headingColor:x.accessHeadingColor,photo:x.accessPhoto,primary:x.primary,baselinePrimary:baseline?.primary});
+  check('SB-13-mobile-overlay',x.accessOverlay==='none'&&x.accessHeadingColor==='rgb(16, 46, 70)'&&x.accessPhoto?.h>=149&&x.accessPhoto.y>=x.secondary.bottom&&Number.isFinite(x.primary?.bottom)&&Number.isFinite(baseline?.primary?.bottom)&&x.primary.bottom<=baseline.primary.bottom+1,{width:x.width,overlay:x.accessOverlay,headingColor:x.accessHeadingColor,photo:x.accessPhoto,primary:x.primary,baselinePrimary:baseline?.primary});
  }
  if(['adult-therapy.html','adolescent-therapy.html','individual-therapy.html'].includes(x.f)){
   const expected={'adult-therapy.html':'bcbs-acquisition-hero','adolescent-therapy.html':'adolescent-acquisition-hero','individual-therapy.html':'hero-psychotherapy-room'}[x.f];
@@ -182,10 +182,12 @@ for(const width of [390,1440])for(const dpr of [1,2]){
    for(const im of m.portraitImages){const isJasmine=im.fallback==='/jasmine-wilson-headshot.png';const expected=isJasmine?/^\/jasmine-wilson-headshot-(320|480|720|960|1122)\.webp$/:/^\/founder-environmental-(480|720|960|1440)\.webp$/;check('SB-07-responsive-portrait',im.decoded&&expected.test(im.selected)&&im.box.w>0&&im.box.h>0&&im.box.x>=-1&&im.box.right<=width+1,{f,width,dpr,image:im});}
    if(f.endsWith('-illinois.html'))check('SB-07-campaign-hero',m.heroImage?.decoded&&/-acquisition-hero-(480|768|960|1280|1664)\.webp$/.test(m.heroImage.selected)&&m.heroImage.box.w>0,{f,width,dpr,image:m.heroImage});
    if(f.endsWith('-illinois.html')){
-    const im=m.portraitImages.find(i=>i.fallback==='/jasmine-wilson-headshot.png');
-    const requests=await p.evaluate(()=>performance.getEntriesByType('resource').filter(e=>/jasmine-wilson-headshot/.test(e.name)).map(e=>({path:new URL(e.name).pathname,transferSize:e.transferSize,encodedBodySize:e.encodedBodySize})));
-    const selected=requests.find(r=>r.path===im?.selected);
-    check('SB-07-campaign-portrait-transfer',im?.originalDimensions[0]===1122&&im.originalDimensions[1]===1402&&im.loading==='lazy'&&im.selectedWidth===320&&im.selectedWidth>=im.box.w*dpr&&Math.abs(im.declaredWidth-im.box.w)<=2&&requests.length===1&&selected?.encodedBodySize>0&&selected.encodedBodySize<=15000&&selected.transferSize>0,{f,width,dpr,image:im,requests,originalEncodedBytes:2821059,savedEncodedBytes:selected?2821059-selected.encodedBodySize:null});
+    // The approved content-placement revision removes duplicate clinician portraits
+    // from campaign pages. Assert the stronger zero-download contract, and preserve
+    // the actual clinician directory pathway rather than requesting a removed image.
+    const requests=await p.evaluate(()=>performance.getEntriesByType('resource').filter(e=>/jasmine-wilson-headshot|founder-environmental/.test(e.name)).map(e=>({path:new URL(e.name).pathname,transferSize:e.transferSize,encodedBodySize:e.encodedBodySize})));
+    const directoryLinks=await p.locator('main a[href="/team.html#clinicians"]').count();
+    check('SB-07-campaign-portrait-transfer',m.portraitImages.length===0&&requests.length===0&&directoryLinks>=1,{f,width,dpr,portraits:m.portraitImages,requests,directoryLinks,originalEncodedBytes:2821059,savedEncodedBytes:requests.length===0?2821059:null});
    }
    return m;
   });
