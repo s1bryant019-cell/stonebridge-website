@@ -35,7 +35,7 @@ test("founder profile retains education, adds licensure above LCPC, and preserve
   const founder = file("team-founder.html");
   assert.match(founder, /<h1 id="study-name">Dr\. Stephen W\.<br>Bryant<\/h1>/);
   assert.match(founder, /PsyD, LCPC, CCTP-I<br>Clinical &amp; Forensic Psychologist/);assert.match(founder,/Founder &amp; Clinical Director/);
-  assert.match(founder, /training spans clinical and forensic psychology/);
+  assert.match(founder, /His background spans clinical and forensic psychology/);
   const list = founder.slice(founder.indexOf('class="founder-credential-list"'));
   assert.ok(list.indexOf("<h3>Licensed Clinical Psychologist</h3>") < list.indexOf("<h3>Licensed Clinical Professional Counselor (LCPC)</h3>"));
   for (const education of ["PsyD, Clinical Psychology", "MA, Clinical Psychology", "MA, Forensic Psychology"]) assert.ok(list.includes(education));

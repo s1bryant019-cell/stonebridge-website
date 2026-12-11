@@ -11,7 +11,7 @@ test("both homepage sources retain the approved headline, imagery and new appoin
     const html = file(name);
     assert.match(html, /A steadier place to/);
     assert.match(html, /begin therapy\./);
-    assert.match(html, /Thoughtful, relational psychotherapy for adults, adolescents, couples and families through secure telehealth across Illinois/);
+    assert.match(html, /Stonebridge is a psychologist-led practice providing thoughtful, relational psychotherapy and evidence-based clinical care for adolescents and adults throughout Illinois, with additional relationship and family services available by inquiry\./);
     assert.doesNotMatch(html, /home-insurance-band|Using Insurance for Therapy\?/);
     assert.match(html, /href="\/fees-insurance\.html">accepted insurance and standard fees\.<\/a>/);
     assert.match(html, /href="\/team\.html#clinicians">See clinician availability<\/a>/);

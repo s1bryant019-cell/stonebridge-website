@@ -43,7 +43,7 @@ test("home canonical resolves to the root URL in both homepage files", () => {
     assert.equal(metas.length, 1);
     assert.equal(canonicals.length, 1);
     assert.equal(attribute(canonicals[0], "href"), ROOT + "/");
-    assert.match(attribute(metas[0], "content"), /appointment requests available through Stonebridge/);
+    assert.match(attribute(metas[0], "content"), /Psychologist-led relational psychotherapy and evidence-based care for adolescents and adults across Illinois via secure telehealth\. Relationship and family services by inquiry\./);
   }
 });
 
