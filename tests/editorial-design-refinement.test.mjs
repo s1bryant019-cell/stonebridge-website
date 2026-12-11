@@ -12,7 +12,8 @@ test("homepage restores the original composition with a concise appointment-firs
     assert.match(html,/href="\/team\.html#clinicians"[^>]*>Meet Our Clinicians<\/a>/);
     assert.match(html,/home-hero-room/);
     assert.match(html,/class="hero-fact"/);
-    assert.match(html,/Aetna, BCBSIL, UHC, Optum, Medicaid FFS and Guidehealth eligibility varies/);
+    assert.match(html,/href="\/fees-insurance\.html">See accepted insurance and standard fees\.<\/a>/);
+    assert.doesNotMatch(html,/Aetna, BCBSIL, UHC, Optum, Medicaid FFS and Guidehealth eligibility varies/);
     assert.match(html,/class="care-gallery"/);
     assert.equal((html.match(/class="care-feature[^"]*"/g)||[]).length,6);
     assert.match(html,/href="\/adult-therapy\.html"/);
