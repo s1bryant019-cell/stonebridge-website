@@ -67,7 +67,7 @@ test("supporting pages distinguish pending appointments from consultation follow
   assert.match(services, /Not Sure Where to Start\?/);
   assert.ok(services.includes('href="/contact.html#inquiry-form">Request a Free Consultation</a>'));
   const fees = file("fees-insurance.html");
-  assert.match(fees, /What Will Therapy Cost\?/);
+  assert.match(fees, /<h2 id="fee-schedule">Standard therapy fees<\/h2>/);
   assert.ok(fees.includes('href="#payment-options">See accepted insurance</a>'));
   assert.ok(!fees.includes('href="#payment-options">View Accepted Insurance and Fees</a>'));
 });
