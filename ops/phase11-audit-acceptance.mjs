@@ -70,7 +70,7 @@ async function metrics(p){return p.evaluate(()=>{
  const text=s=>q(s)?.textContent.trim().replace(/\s+/g,' ')||null;
  const css=(s,p)=>q(s)?getComputedStyle(q(s))[p]:null;
  const paths=[...document.querySelectorAll('.access-path-row .btn')].map(e=>({href:e.getAttribute('href'),label:e.textContent.trim(),box:box(e)}));
- const canonicalFeeRows=t=>[...t.querySelectorAll('tbody tr')].filter(tr=>tr.cells.length===3).map(tr=>{const c=[...tr.cells].map(e=>e.textContent.trim().replace(/\s+/g,' '));const code=c[0].match(/\b\d{5}\b/)?.[0];const id=code||(/consultation/i.test(c[0])?'intro':/care coordination/i.test(c[0])?'admin':c[0]);return [id,c[1],c[2].match(/\$\d+/)?.[0]??c[2]]}); const feeRows=document.querySelector('.fee-table')?canonicalFeeRows(document.querySelector('.fee-table')):[];
+ const canonicalFeeRows=t=>[...t.querySelectorAll('tbody tr')].filter(tr=>tr.cells.length===3).map(tr=>{const c=[...tr.cells].map(e=>e.textContent.trim().replace(/\s+/g,' '));const code=tr.querySelector('.fee-code')?.textContent.trim()||c[0].match(/\b\d{5}\b/)?.[0];const id=code||(/consultation/i.test(c[0])?'intro':/care coordination/i.test(c[0])?'admin':c[0]);return [id,c[1],c[2].match(/\$\d+/)?.[0]??c[2]]}); const feeRows=document.querySelector('.fee-table')?canonicalFeeRows(document.querySelector('.fee-table')):[];
  const heroImage=q('.sb-standard-hero-media img,.paid-hero-media img,.home-hero .hero-photo img');
  // Width descriptors express actual encoded pixels; naturalWidth alone may be density corrected.
  const responsive=i=>{
