@@ -1,4 +1,4 @@
-name: Forensic-reference patient pricing verification
+name: December 11 sitewide release acceptance
 on:
   push:
     branches: [ops/insurance-logo-source-retrieval]
@@ -8,11 +8,11 @@ permissions:
 jobs:
   verify:
     runs-on: ubuntu-latest
-    timeout-minutes: 10
+    timeout-minutes: 15
     steps:
       - uses: actions/checkout@v4
         with:
-          ref: 4e0e96e9ca59e27bb1126781d67fa4596251f8f1
+          ref: 82f3e6a955988bc5266fa6ba3d4b147392fd7b9e
       - uses: actions/setup-node@v4
         with:
           node-version: 22
@@ -61,6 +61,12 @@ jobs:
             const axe=await new AxeBuilder({page:p}).withTags(['wcag2a','wcag2aa','wcag21a','wcag21aa']).analyze();check(!axe.violations.length,width+' axe '+JSON.stringify(axe.violations.map(v=>({id:v.id,targets:v.nodes.map(n=>n.target)}))));
             await p.locator('.fees-pricing-section').screenshot({path:'fees-forensic-proof/'+width+'-therapy-pricing.png',animations:'disabled'});
             await p.locator('.insurance-directory').screenshot({path:'fees-forensic-proof/'+width+'-insurance-directory.png',animations:'disabled'});
+            await p.locator('[data-fee-row="admin"]').scrollIntoViewIfNeeded();
+            const lower=await p.evaluate(()=>{const a=document.querySelector('.sb-mobile-consultation-cta');const r=document.querySelector('[data-fee-row="admin"]').getBoundingClientRect();const b=a?.getBoundingClientRect();return {rowBottom:r.bottom,stickyTop:b?.top??innerHeight,stickyVisible:!!a&&getComputedStyle(a).display!=='none'&&b.height>0}});
+            await p.locator('[data-fee-row="admin"]').evaluate(e=>e.scrollIntoView({block:'center'}));await p.waitForTimeout(200);
+            check(await p.locator('[data-fee-row="admin"]').evaluate(e=>{const r=e.getBoundingClientRect(),a=document.querySelector('.sb-mobile-consultation-cta'),b=a?.getBoundingClientRect();return r.top>=0&&r.bottom<=(a&&getComputedStyle(a).display!=='none'&&b.height?b.top:innerHeight)+1}),width+' lower fee row scrollable above sticky action');
+            check(await p.locator('footer[data-sb-footer="practice-only"] .sb-footer-verification,footer a[href*="1052502"],footer a[href*="team-founder"]').count()===0,width+' no individual footer badge');
+            results.push({width,lower});
             if(width!==320){
               await p.goto(origin+'/forensic.html',{waitUntil:'load'});await p.evaluate(()=>document.fonts.ready);
               const f=await p.evaluate(()=>{const rect=e=>{const r=e.getBoundingClientRect();return {x:r.x,y:r.y,w:r.width,h:r.height,right:r.right,bottom:r.bottom}};const style=e=>{const s=getComputedStyle(e);return {font:s.fontFamily,size:s.fontSize,weight:s.fontWeight,line:s.lineHeight,align:s.textAlign,pad:s.padding,color:s.color}};return {heading:rect(document.querySelector('#forensic-fees-title')),table:rect(document.querySelector('.forensic-fee-table')),headingStyle:style(document.querySelector('#forensic-fees-title')),rowStyle:style(document.querySelector('.forensic-fee-table td')),tableStyle:style(document.querySelector('.forensic-fee-table'))}});
@@ -69,6 +75,28 @@ jobs:
               check(m.headingStyle.font===f.headingStyle.font&&m.headingStyle.size===f.headingStyle.size,width+' Forensic heading type match');
               check(width===1440?m.table.x>=m.heading.right+20:m.table.y>=m.heading.bottom,width+' split or stacked pricing');
               await p.locator('#forensic-fees').screenshot({path:'fees-forensic-proof/'+width+'-forensic-pricing.png',animations:'disabled'});
+            }
+            await ctx.close();
+          }
+          const routes=['index.html','home-current.html','about.html','team.html','team-founder.html','team-jasmine-wilson.html','services.html','individual-therapy.html','adult-therapy.html','adolescent-therapy.html','couples-therapy.html','family-therapy.html','parent-support.html','group-therapy.html','assessment.html','new-clients.html','contact.html','portal.html','fees-insurance.html','adolescent-therapy-illinois.html','trauma-therapy-illinois.html','bcbs-therapy-illinois.html','for-clinicians.html','assessment-report-support.html','external-clinical-supervision.html','individual-clinical-consultation.html','academic-scholarly-review.html','professional-education-speaking.html','forensic.html','privacy-information.html','careers.html'];
+          for(const width of [390,1440]){
+            const ctx=await browser.newContext({viewport:{width,height:844},reducedMotion:'reduce'});await ctx.route('**/*',r=>r.request().url().startsWith(origin+'/')?r.continue():r.abort());
+            const p=await ctx.newPage();let common=null;
+            for(const path of routes){
+              const response=await p.goto(origin+'/'+path,{waitUntil:'load'});await p.evaluate(()=>document.fonts.ready);
+              const m=await p.evaluate(()=>{const f=document.querySelector('footer.sb-shared-footer');const r=e=>{const b=e.getBoundingClientRect();return {x:b.x,w:b.width,h:b.height}};if(!f)return null;const g=f.querySelector('.footer-grid'),b=f.querySelector('.footer-bottom'),style=getComputedStyle(g);return {variant:f.dataset.sbFooter,grid:r(g),cols:style.gridTemplateColumns,gap:style.gap,wordmark:r(f.querySelector('.sb-footer-wordmark')),legal:b.innerText,groups:[...f.querySelectorAll('.footer-title')].map(e=>e.innerText),team:[...f.querySelectorAll('a[href="team.html"]')].map(a=>a.innerText),badges:f.querySelectorAll('.sb-psychology-today-footer-seal').length,personal:[...f.querySelectorAll('a')].filter(a=>/team-founder|team-jasmine-wilson|1052502/.test(a.href)).length,overflow:document.documentElement.scrollWidth>innerWidth+1,main:document.querySelector('main')?.innerText??'',footerText:f.innerText}});
+              check(response.status()===200&&!!m,width+' '+path+' footer exists');if(!m)continue;
+              const metrics=JSON.stringify([m.grid.x,m.grid.w,m.cols,m.gap,m.wordmark.w,m.legal,m.groups,m.team]);if(common===null)common=metrics;
+              check(common===metrics,width+' '+path+' identical footer grid, wordmark, groups and legal line');
+              check(!m.overflow,width+' '+path+' no document overflow');
+              check(m.variant===(path==='fees-insurance.html'?'practice-only':'standard')&&m.badges===(path==='fees-insurance.html'?0:1),width+' '+path+' badge variant');
+              if(path==='fees-insurance.html')check(!m.personal&&!/Jasmine Wilson|Stephen W\. Bryant/.test(m.main+' '+m.footerText),width+' Fees practice only');
+              if(['for-clinicians.html','assessment-report-support.html','external-clinical-supervision.html','individual-clinical-consultation.html','academic-scholarly-review.html','professional-education-speaking.html','services.html','adult-therapy.html','adolescent-therapy.html','individual-therapy.html','couples-therapy.html','family-therapy.html','parent-support.html','group-therapy.html','about.html','new-clients.html','contact.html'].includes(path))check(!/psychotherapy caseload (?:is |currently )?(?:currently )?(?:full|closed)|not accepting routine new psychotherapy clients/i.test(m.main),width+' '+path+' no irrelevant closure');
+              if(['for-clinicians.html','assessment-report-support.html','external-clinical-supervision.html','individual-clinical-consultation.html','academic-scholarly-review.html','professional-education-speaking.html'].includes(path))check(/licensed clinical psychologist/i.test(m.main),width+' '+path+' credential');
+              const axe=await new AxeBuilder({page:p}).withTags(['wcag2a','wcag2aa','wcag21a','wcag21aa']).analyze();check(!axe.violations.length,width+' '+path+' axe '+JSON.stringify(axe.violations.map(v=>({id:v.id,targets:v.nodes.map(n=>n.target)}))));
+              results.push({width,path,footer:{...m,main:undefined,footerText:undefined},axe:axe.violations.map(v=>v.id)});
+              if(['index.html','services.html','for-clinicians.html','team.html','contact.html','fees-insurance.html'].includes(path))await p.locator('footer').screenshot({path:'fees-forensic-proof/'+width+'-footer-'+path+'.png',animations:'disabled'});
+              if(width===390&&['index.html','services.html','for-clinicians.html','team.html','contact.html','fees-insurance.html'].includes(path)){const summary=p.locator('header .compact > summary');if(await summary.count()&&await summary.isVisible()){await summary.click();const clinician=p.locator('header .compact nav .nav-group').filter({has:p.locator('summary',{hasText:'Clinicians'})});if(await clinician.count()){await clinician.locator('summary').click();if(path==='fees-insurance.html')check(await clinician.locator('a').count()===1&&await clinician.locator('a').innerText()==='Meet our team',width+' practice only menu');await p.keyboard.press('Escape');}await p.keyboard.press('Escape');}}
             }
             await ctx.close();
           }
