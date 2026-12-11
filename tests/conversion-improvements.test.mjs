@@ -13,7 +13,8 @@ test("both homepage sources retain the approved headline, imagery and new appoin
     assert.match(html, /begin therapy\./);
     assert.match(html, /Thoughtful, relational psychotherapy for adults, adolescents, couples and families through secure telehealth across Illinois/);
     assert.doesNotMatch(html, /home-insurance-band|Using Insurance for Therapy\?/);
-    assert.match(html, /Aetna, BCBSIL, UHC, Optum, Medicaid FFS and Guidehealth eligibility varies/);
+    assert.match(html, /href="\/fees-insurance\.html">See accepted insurance and standard fees\.<\/a>/);
+    assert.doesNotMatch(html, /Aetna, BCBSIL, UHC, Optum, Medicaid FFS and Guidehealth eligibility varies/);
     assert.ok(new RegExp('href="'+portal+'"[^>]*rel="noreferrer"[^>]*>Request an Appointment</a>').test(html));
     assert.ok(/href="\/team\.html#clinicians"[^>]*>Meet Our Clinicians<\/a>/.test(html));
     assert.match(html, /href="\/adult-therapy\.html"/);

@@ -90,7 +90,9 @@ test("owner-approved three inquiry-only pages have exact availability copy and n
     assert.equal(links.length,h.includes('data-sb8-navigation="true"')?4:3,path);
     if(h.includes('data-sb8-navigation="true"')){const header=h.match(/<header\b[\s\S]*?<\/header>/)[0];assert.equal([...header.matchAll(/<a\b[^>]*href="contact\.html#inquiry-form"[^>]*>Inquire About Availability<\/a>/g)].length,2,path+' both header CTAs');}
     assert.ok(h.includes('<span class="sb-utility-strip__item">Inquire About Availability</span>'));
-    assert.ok(h.includes('Please inquire about '+service+' availability. Clinician availability and clinical fit must be confirmed before scheduling. An inquiry does not confirm an appointment.'));
+    assert.ok(h.includes('Contact Stonebridge to ask about '+service+'. We’ll confirm whether the service is available and appropriate for '));
+    assert.match(h,/before scheduling\./);
+    assert.doesNotMatch(h.match(/<main\b[\s\S]*?<\/main>/)[0],/routine psychotherapy caseload is closed/i);
     assert.ok(h.includes('Request a free 10–15 minute consultation to discuss availability, clinical fit, and possible next steps.'));
     assert.ok(h.includes('href="fees-insurance.html"'));
     assert.doesNotMatch(h,/href="contact.html\?service=/);
