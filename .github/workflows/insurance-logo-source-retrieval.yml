@@ -1,0 +1,50 @@
+name: Insurance logo source retrieval (read only)
+on:
+  push:
+    branches: [ops/insurance-logo-source-retrieval]
+    paths: [.github/workflows/insurance-logo-source-retrieval.yml]
+permissions:
+  contents: read
+jobs:
+  retrieve:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - name: Inspect official public artwork sources
+        shell: bash
+        run: |
+          python - <<'PY'
+          import urllib.request, urllib.parse, re, io, zipfile, hashlib, base64
+          from html.parser import HTMLParser
+          class Tags(HTMLParser):
+              def handle_starttag(self, tag, attrs):
+                  a=dict(attrs)
+                  if tag not in ('img','source','a','link','svg','use'): return
+                  vals=' '.join(str(x) for x in a.values())
+                  if re.search(r'logo|brandmark|wordmark|brand-logo',vals,re.I):
+                      print('CANDIDATE',tag,str(a)[:1000])
+          urls={
+              'aetna':'https://assets.aetna.com/content/dam/aetna/zip/aetna_logo_png.zip',
+              'optum':'https://www.optum.com/content/dam/optum-dam/images/corporate/newsroom/logos/optum-orange-wordmark-on-white-background.png',
+              'uhc':'https://www.unitedhealthgroup.com/newsroom/media-resources.html',
+              'bcbsil':'https://www.bcbsil.com/find-care',
+              'hfs':'https://hfs.illinois.gov/medicalproviders/medicaidreimbursement/individualpractitioner.html',
+              'guidehealth':'https://secure.guidehealth.com/Contact'
+          }
+          for name,url in urls.items():
+              try:
+                  req=urllib.request.Request(url,headers={'User-Agent':'Mozilla/5.0'})
+                  with urllib.request.urlopen(req,timeout=20) as response:
+                      content=response.read(8*1024*1024)
+                      print('SOURCE',name,response.status,response.geturl(),response.headers.get('Content-Type'),len(content))
+                  if name=='aetna':
+                      with zipfile.ZipFile(io.BytesIO(content)) as z:
+                          for f in z.infolist():
+                              print('ZIP_ENTRY',f.filename,f.file_size)
+                  elif name=='optum':
+                      print('SHA256',name,hashlib.sha256(content).hexdigest())
+                  else:
+                      Tags().feed(content.decode('utf-8',errors='replace'))
+              except Exception as e:
+                  print('RETRIEVAL_ERROR',name,type(e).__name__,str(e)[:300])
+          PY
