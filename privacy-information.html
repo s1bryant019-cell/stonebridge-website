@@ -300,6 +300,7 @@ html body[data-static-hero-system] .sb-standard-hero.sb-standard-hero::before{
   <meta name="twitter:image" content="https://stonebridgepsychgroup.com/hero-contact-desk.jpg">
   <link rel="stylesheet" href="/phase8b-navigation.css?v=20261209b1">
   <link rel="stylesheet" href="/phase8b-editorial.css?v=20261209b1">
+<link rel="stylesheet" href="/shared-footer.css?v=20261211r1">
 </head>
 
 <body class="privacy-page" data-static-hero-system="true" data-sb8-editorial="true">
@@ -313,7 +314,7 @@ html body[data-static-hero-system] .sb-standard-hero.sb-standard-hero::before{
         <div class="privacy-hero-rule"></div>
         <div class="privacy-kicker">Website information</div>
         <h1>Privacy &amp; Information Use</h1>
-        <p>This page explains how Stonebridge handles appointment requests through TherapyPortal, optional consultation requests, and a separate screening tool retained for selective use.</p>
+        <p>This page explains what TherapyPortal collects for appointment requests and what Stonebridge receives through optional consultation requests.</p>
       </div>
       <figure class="privacy-hero-media sb-standard-hero-media">
         <picture>
@@ -327,21 +328,14 @@ html body[data-static-hero-system] .sb-standard-hero.sb-standard-hero::before{
       <div class="sb-utility-strip__inner">
         <span class="sb-utility-strip__item">TherapyPortal appointment requests</span>
         <span class="sb-utility-strip__item">Optional consultations</span>
-        <span class="sb-utility-strip__item">Screening retained for selective use</span>
       </div>
     </section>
 
     <section class="privacy-main">
       <div class="privacy-shell">
-        <div class="privacy-intro">
-          <p>Prospective clients can request an available appointment directly through TherapyPortal. Stonebridge confirms fit and availability before finalizing a request. A brief consultation is optional for those who prefer to speak first. A separate Fit &amp; Safety Check is retained for possible selective future use but is not part of the routine public appointment pathway. Neither an appointment request nor a consultation request is an emergency service.</p>
-        </div>
+        <div class="privacy-intro"><p>Neither an appointment request nor a consultation request is an emergency service.</p></div>
 
-        <section class="privacy-section">
-          <h2>Optional clinical screening</h2>
-          <p>Stonebridge has retained a separate browser-based Fit &amp; Safety Check for possible selective future use. It is not part of the routine public appointment-request flow, and the public URL currently redirects to New Clients.</p>
-          <p>If this optional check is used separately, responses are evaluated within the browser and are not sent to advertising or analytics services.</p>
-        </section>
+        
 
         <section class="privacy-section">
           <h2>Routing and appointment requests</h2>
@@ -353,6 +347,12 @@ html body[data-static-hero-system] .sb-standard-hero.sb-standard-hero::before{
           <h2>Speaking with Stonebridge first</h2>
           <p>If you want to speak with Stonebridge before requesting an appointment, you can call (773) 417-1688 or send a brief consultation request.</p>
           <p>The consultation form sends your name, email, and any optional phone number or scheduling preferences through Stonebridge's server to the configured email delivery service for administrative consultation follow-up. The form is not a clinical intake; please do not include clinical details. You remain on the Stonebridge website and see a submission confirmation only when the email service accepts the request for sending. This does not guarantee delivery to an inbox.</p>
+        </section>
+
+        <section class="privacy-section">
+          <h2>Retained screening tool</h2>
+          <p>Stonebridge has retained a separate browser-based Fit &amp; Safety Check for possible selective future use. It is not part of the routine public appointment-request flow, and the public URL currently redirects to New Clients.</p>
+          <p>If this optional check is used separately, responses are evaluated within the browser and are not sent to advertising or analytics services.</p>
         </section>
 
         <section class="privacy-section">
@@ -389,50 +389,43 @@ html body[data-static-hero-system] .sb-standard-hero.sb-standard-hero::before{
     </section>
   </main>
 
-  <footer class="site-footer">
-    <div class="container footer-grid">
-      <div>
-        <picture class="sb-footer-wordmark"><source type="image/webp" srcset="stonebridge-logo-400.webp 400w, stonebridge-logo-800.webp 800w" sizes="(max-width:700px) 183px, 198px"><img src="stonebridge-logo.png" alt="Stonebridge Psychological Group logo" width="800" height="340" loading="eager" decoding="sync"></picture>
-        <p class="footer-copy">Thoughtful online care for Illinois clients.</p>
+  <footer class="site-footer sb-shared-footer" data-sb-footer="standard">
+  <div class="footer-grid">
+    <div class="sb-footer-brand">
+      <picture class="sb-footer-wordmark"><source type="image/webp" srcset="/stonebridge-logo-400.webp 400w, /stonebridge-logo-800.webp 800w" sizes="(max-width:700px) 183px, 198px"><img src="/stonebridge-logo.png" alt="Stonebridge Psychological Group logo" width="800" height="340" loading="eager" decoding="async"></picture>
+      <p class="footer-copy">Care begins with fit.</p>
+      <p class="footer-copy">Serving Illinois via telehealth</p>
+    </div>
+    <div class="sb-footer-column">
+      <div class="footer-title" role="heading" aria-level="2">Care</div>
+      <div class="footer-links">
+        <a href="services.html">Clinical services</a>
+        <a href="new-clients.html">New clients</a>
+        <a href="fees-insurance.html">Fees &amp; insurance</a>
+        <a href="portal.html">Client Portal</a>
       </div>
-
-      <div>
-        <div class="footer-title" role="heading" aria-level="2">Care</div>
-        <div class="footer-links">
-          <a href="services.html">Clinical services</a>
-          <a href="new-clients.html">New clients</a>
-          <a href="fees-insurance.html">Fees &amp; insurance</a>
-          <a href="portal.html">Client Portal</a>
-        </div>
+    </div>
+    <div class="sb-footer-column">
+      <div class="footer-title" role="heading" aria-level="2">Practice</div>
+      <div class="footer-links">
+        <a href="about.html">About</a>
+        <a href="team.html">Meet our team</a>
+        <a href="team-founder.html">Founder</a>
+        <a href="for-clinicians.html">Professional Services</a>
+        <a href="forensic.html">Forensic Services</a>
+        <a href="careers.html">Careers</a>
       </div>
-
-      <div>
-        <div class="footer-title" role="heading" aria-level="2">Practice</div>
-        <div class="footer-links">
-          <a href="about.html">About</a>
-          <a href="team.html">Clinicians</a>
-          <a href="team-founder.html">Founder</a>
-          <a href="for-clinicians.html">Professional Services</a>
-          <a href="forensic.html">Forensic Services</a>
-          <a href="careers.html">Careers</a>
-        </div>
+    </div>
+    <div class="sb-footer-column">
+      <div class="footer-title" role="heading" aria-level="2">Connect</div>
+      <div class="footer-links">
+        <a href="mailto:info@stonebridgepsychgroup.com">info@stonebridgepsychgroup.com</a>
+        <a href="tel:+17734171688">(773) 417-1688</a>
+        <a href="privacy-information.html">Privacy &amp; information use</a>
+        <a href="https://www.linkedin.com/company/stonebridge-psychological-group/" target="_blank" rel="noopener noreferrer" aria-label="Stonebridge Psychological Group on LinkedIn">LinkedIn</a>
+        <a href="https://www.facebook.com/profile.php?id=61590354182651" target="_blank" rel="noopener noreferrer" aria-label="Stonebridge Psychological Group on Facebook">Facebook</a>
       </div>
-
-      <div>
-        <div class="footer-title" role="heading" aria-level="2">Connect</div>
-        <div class="footer-links">
-          <span>Serving Illinois via telehealth</span>
-          <a href="mailto:info@stonebridgepsychgroup.com">info@stonebridgepsychgroup.com</a>
-          <a href="tel:+17734171688">(773) 417-1688</a>
-          <a href="privacy-information.html" aria-current="page">Privacy &amp; information use</a>
-          <a href="https://www.linkedin.com/company/stonebridge-psychological-group/" target="_blank" rel="noopener noreferrer" aria-label="Stonebridge Psychological Group on LinkedIn">LinkedIn</a>
-          <a href="https://www.facebook.com/profile.php?id=61590354182651" target="_blank" rel="noopener noreferrer" aria-label="Stonebridge Psychological Group on Facebook">Facebook</a>
-        </div>
-      </div>
-
-      <div class="footer-logo-right sb-pt-seal-static">
-        
-        <!-- Psychology Today: official small neutral verified seal for Dr. Stephen W. Bryant -->
+      <div class="sb-footer-verification">
         <div class="sb-psychology-today-footer-seal">
           <a href="https://www.psychologytoday.com/profile/1052502" class="sx-verified-seal" aria-label="View Dr. Stephen W. Bryant's verified Psychology Today profile"></a>
           <script type="text/javascript" src="https://member.psychologytoday.com/verified-seal.js" data-badge="13" data-id="1052502" data-code="aHR0cHM6Ly93d3cucHN5Y2hvbG9neXRvZGF5LmNvbS9hcGkvdmVyaWZpZWQtc2VhbC9zZWFscy8xMy9wcm9maWxlLzEwNTI1MDI/Y2FsbGJhY2s9c3hjYWxsYmFjaw=="></script>
@@ -440,12 +433,9 @@ html body[data-static-hero-system] .sb-standard-hero.sb-standard-hero::before{
         </div>
       </div>
     </div>
-
-    <div class="container footer-bottom">
-      <div class="footer-small">© 2026 Stonebridge Psychological Group. All rights reserved.</div>
-      
-    </div>
-  </footer>
+  </div>
+  <div class="footer-bottom"><span class="footer-small">© 2026 Stonebridge Psychological Group. All rights reserved.</span></div>
+</footer>
 
   <script id="stonebridge-services-dropdown-script">
     (function(){
