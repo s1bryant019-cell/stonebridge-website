@@ -1,4 +1,4 @@
-name: December 11 sitewide release acceptance
+name: Clinical positioning exact-candidate acceptance
 on:
   push:
     branches: [ops/insurance-logo-source-retrieval]
@@ -8,104 +8,76 @@ permissions:
 jobs:
   verify:
     runs-on: ubuntu-latest
-    timeout-minutes: 15
+    timeout-minutes: 10
     steps:
       - uses: actions/checkout@v4
         with:
-          ref: fa4bb91f65533e6c9fd35cf617c7909b5c53aa94
+          ref: 600c487a549b2732e06b95a4d65c79aa83fde2b8
+          fetch-depth: 0
+          persist-credentials: false
       - uses: actions/setup-node@v4
         with:
           node-version: 22
       - name: Install browser tools
         run: |
           npm install --no-save --no-package-lock --no-audit --no-fund playwright@1.64.1 @axe-core/playwright
-          npx playwright install --with-deps webkit
-      - name: Compare pricing sections and validate visitor tasks
+          npx playwright install --with-deps chromium webkit
+      - name: Check content, routes and responsive layouts
         run: |
-          mkdir -p fees-forensic-proof
-          python -m http.server 4173 > /tmp/fees-server.log 2>&1 &
-          cat > fees-forensic-proof.mjs <<'JS'
-          import {webkit} from 'playwright';
+          mkdir -p clinical-positioning-proof
+          python -m http.server 4173 > /tmp/site-server.log 2>&1 &
+          cat > clinical-positioning-proof.mjs <<'JS'
+          import {chromium,webkit} from 'playwright';
           import AxeBuilder from '@axe-core/playwright';
           import fs from 'node:fs';
-          const errors=[],results=[];
-          const check=(pass,label)=>{if(!pass)errors.push(label)};
-          const expected=[['intro','10–15 minutes','$0'],['90791','60 minutes','$275'],['90832','30 minutes','$150'],['90834','45 minutes','$200'],['90837','60 minutes','$240'],['90846','60 minutes','$225'],['90847','60 minutes','$240'],['90853','','$90'],['90785','','$60'],['admin','','$60']];
-          const browser=await webkit.launch(),origin='http://127.0.0.1:4173';
-          for(const width of [320,390,1440]){
-            const ctx=await browser.newContext({viewport:{width,height:844},reducedMotion:'reduce'});
-            await ctx.route('**/*',r=>r.request().url().startsWith(origin+'/')?r.continue():r.abort());
-            const p=await ctx.newPage();await p.goto(origin+'/fees-insurance.html',{waitUntil:'load'});await p.evaluate(()=>document.fonts.ready);
-            await p.locator('.insurance-mark img').evaluateAll(async es=>{await Promise.allSettled(es.map(e=>e.decode()))});
-            const m=await p.evaluate(()=>{const rect=e=>{const r=e.getBoundingClientRect();return {x:r.x,y:r.y,w:r.width,h:r.height,right:r.right,bottom:r.bottom}};const q=s=>document.querySelector(s);const t=q('.fee-table');const style=e=>{const s=getComputedStyle(e);return {font:s.fontFamily,size:s.fontSize,weight:s.fontWeight,line:s.lineHeight,align:s.textAlign,pad:s.padding,color:s.color}};return {docWidth:document.documentElement.scrollWidth,heading:rect(q('#fee-schedule')),table:rect(t),wrap:rect(t.parentElement),wrapScroll:t.parentElement.scrollWidth,headingStyle:style(q('#fee-schedule')),tableStyle:style(t),rowStyle:style(t.querySelector('[data-fee-row] td')),groupStyle:style(t.querySelector('.fee-group-heading th')),groups:[...t.querySelectorAll('.fee-group-heading th')].map(e=>e.innerText),heads:[...t.tHead.rows[0].cells].map(e=>e.innerText),rows:[...t.querySelectorAll('[data-fee-row]')].map(e=>({id:e.dataset.feeRow,service:e.cells[0].innerText,duration:e.querySelector('.fee-duration')?.innerText.trim().replace(/^·\s*/,'')??'',amount:e.querySelector('.fee-amount').innerText,unit:e.querySelector('.fee-unit')?.innerText??'',cells:e.cells.length,links:e.querySelectorAll('a').length,align:style(e.cells[1]).align,right:rect(e.cells[1]).right,price:rect(e.querySelector('.fee-amount')),overflow:[...e.cells].some(c=>c.scrollWidth>c.clientWidth+1)})),logos:[...document.querySelectorAll('.insurance-mark img')].map(e=>{const r=rect(e),ratio=e.naturalWidth/e.naturalHeight;const visibleWidth=Math.min(r.w,r.h*ratio);return {src:e.getAttribute('src'),loaded:e.naturalWidth>0,alt:e.alt,box:r,visibleWidth,visibleHeight:visibleWidth/ratio}}),names:[...document.querySelectorAll('.insurance-plan-copy strong')].map(e=>({text:e.innerText,...style(e)})),qualifiers:[...document.querySelectorAll('.insurance-plan-copy span')].map(e=>({text:e.innerText,...style(e)})),bcbs:q('[data-insurer="bcbsil"]').innerText,copy:q('.fees-pricing-heading p').innerText,details:rect(q('.fees-pricing-details')),noNames:!/Jasmine Wilson|Stephen W\. Bryant/i.test(document.body.textContent),personalLinks:[...document.querySelectorAll('a')].filter(a=>/team-founder|team-jasmine-wilson|1052502/i.test(a.href)).length,contactActions:[...q('.fee-therapy-actions').querySelectorAll('a')].map(a=>[a.innerText,a.getAttribute('href')]),tableCount:document.querySelectorAll('.fee-table').length}});
-            results.push({width,fees:m});
-            check(m.tableCount===1&&JSON.stringify(m.heads)===JSON.stringify(['Service','Standard fee']),width+' two columns');
-            check(JSON.stringify(m.rows.map(r=>[r.id,r.duration,r.amount]))===JSON.stringify(expected),width+' rates and durations');
-            check(JSON.stringify(m.groups)===JSON.stringify(['Getting started','Therapy sessions','Additional charges']),width+' groups');
-            check(m.rows.every(r=>r.cells===2&&r.links===0&&r.align==='right'&&Math.abs(r.right-m.rows[0].right)<=1&&!r.overflow&&r.price.right<=r.right+1),width+' price alignment and wrapping');
-            check(m.docWidth<=width+1&&m.wrapScroll<=m.wrap.w+1&&m.table.right<=width+1,width+' no overflow');
-            check(m.rows[1].service.includes('First clinical appointment')&&m.rows[1].service.includes('Initial diagnostic evaluation'),width+' first appointment');
-            check(m.rows[5].service.includes('Without client present')&&m.rows[6].service.includes('With client present'),width+' family distinctions');
-            check(m.rows[7].unit==='per session'&&m.rows[8].unit==='when clinically applicable'&&m.rows[9].unit==='per 15 minutes',width+' units');
-            check(m.copy==='If you use insurance, your out-of-pocket cost depends on your plan and benefits.'&&m.details.y>=m.table.bottom,width+' one pricing intro before table');
-            check(m.logos.length===6&&m.logos.every(e=>e.loaded&&e.alt==='')&&m.bcbs.includes('Accepted plans:')&&m.bcbs.includes('Out of network: Blue Cross Community Health Plans (BCCHP).'),width+' all six logos and BCBS qualifiers');
-            check(m.names.every(e=>e.font.includes('Inter')&&parseFloat(e.size)<=18)&&m.qualifiers.every(e=>parseFloat(e.size)>=14),width+' compact readable insurance labels');
-            check(m.noNames&&!m.personalLinks,width+' practice-only identity');
-            check(JSON.stringify(m.contactActions)===JSON.stringify([['View current group availability','/group-therapy.html#groups-forming'],['Call about couples therapy fees or coverage','tel:+17734171688']]),width+' secondary actions');
-            check(await p.locator('a[href="/for-clinicians.html#services"]').getByText('Professional service fees',{exact:true}).count()===1,width+' professional link');
-            check(await p.locator('a[href="/forensic.html#forensic-fees"]').getByText('Forensic service fees',{exact:true}).count()===1,width+' forensic link');
-            if(width===390)check(m.logos[0].box.bottom<=844,width+' first logo visible');
-            await p.getByRole('link',{name:'View fee schedule',exact:true}).click();await p.waitForTimeout(350);
-            const anchor=await p.evaluate(()=>({hash:location.hash,y:document.getElementById('fee-schedule').getBoundingClientRect().top,header:document.querySelector('header').getBoundingClientRect().bottom,first:document.querySelector('[data-fee-row="intro"]').getBoundingClientRect().top}));
-            check(anchor.hash==='#fee-schedule'&&anchor.y>=Math.max(0,anchor.header)-1&&anchor.first<844,width+' fee jump first price');results.push({width,anchor});
-            const axe=await new AxeBuilder({page:p}).withTags(['wcag2a','wcag2aa','wcag21a','wcag21aa']).analyze();check(!axe.violations.length,width+' axe '+JSON.stringify(axe.violations.map(v=>({id:v.id,targets:v.nodes.map(n=>n.target)}))));
-            await p.locator('.fees-pricing-section').screenshot({path:'fees-forensic-proof/'+width+'-therapy-pricing.png',animations:'disabled'});
-            await p.locator('.insurance-directory').screenshot({path:'fees-forensic-proof/'+width+'-insurance-directory.png',animations:'disabled'});
-            await p.locator('[data-fee-row="admin"]').scrollIntoViewIfNeeded();
-            const lower=await p.evaluate(()=>{const a=document.querySelector('.sb-mobile-consultation-cta');const r=document.querySelector('[data-fee-row="admin"]').getBoundingClientRect();const b=a?.getBoundingClientRect();return {rowBottom:r.bottom,stickyTop:b?.top??innerHeight,stickyVisible:!!a&&getComputedStyle(a).display!=='none'&&b.height>0}});
-            await p.locator('[data-fee-row="admin"]').evaluate(e=>e.scrollIntoView({block:'center'}));await p.waitForTimeout(200);
-            check(await p.locator('[data-fee-row="admin"]').evaluate(e=>{const r=e.getBoundingClientRect(),a=document.querySelector('.sb-mobile-consultation-cta'),b=a?.getBoundingClientRect();return r.top>=0&&r.bottom<=(a&&getComputedStyle(a).display!=='none'&&b.height?b.top:innerHeight)+1}),width+' lower fee row scrollable above sticky action');
-            check(await p.locator('footer[data-sb-footer="practice-only"] .sb-footer-verification,footer a[href*="1052502"],footer a[href*="team-founder"]').count()===0,width+' no individual footer badge');
-            results.push({width,lower});
-            if(width!==320){
-              await p.goto(origin+'/forensic.html',{waitUntil:'load'});await p.evaluate(()=>document.fonts.ready);
-              const f=await p.evaluate(()=>{const rect=e=>{const r=e.getBoundingClientRect();return {x:r.x,y:r.y,w:r.width,h:r.height,right:r.right,bottom:r.bottom}};const style=e=>{const s=getComputedStyle(e);return {font:s.fontFamily,size:s.fontSize,weight:s.fontWeight,line:s.lineHeight,align:s.textAlign,pad:s.padding,color:s.color}};return {heading:rect(document.querySelector('#forensic-fees-title')),table:rect(document.querySelector('.forensic-fee-table')),headingStyle:style(document.querySelector('#forensic-fees-title')),rowStyle:style(document.querySelector('.forensic-fee-table td')),tableStyle:style(document.querySelector('.forensic-fee-table'))}});
-              results.push({width,reference:f});
-              check(m.rowStyle.font===f.rowStyle.font&&m.rowStyle.size===f.rowStyle.size&&m.rowStyle.weight===f.rowStyle.weight,width+' Forensic body type match');
-              check(m.headingStyle.font===f.headingStyle.font&&m.headingStyle.size===f.headingStyle.size,width+' Forensic heading type match');
-              check(width===1440?m.table.x>=m.heading.right+20:m.table.y>=m.heading.bottom,width+' split or stacked pricing');
-              await p.locator('#forensic-fees').screenshot({path:'fees-forensic-proof/'+width+'-forensic-pricing.png',animations:'disabled'});
+          import {execFileSync} from 'node:child_process';
+          const base='0e2ba40312c5f9477b397ccc8328b5232e29128d',origin='http://127.0.0.1:4173';
+          const paths=['team-founder.html','team-jasmine-wilson.html','index.html','home-current.html','services.html','adult-therapy.html','adolescent-therapy.html','about.html','for-clinicians.html','individual-clinical-consultation.html','assessment-report-support.html','academic-scholarly-review.html','professional-education-speaking.html','forensic.html'];
+          const unchanged=['team.html','new-clients.html','contact.html','fees-insurance.html','couples-therapy.html','family-therapy.html','parent-support.html','group-therapy.html','careers.html','external-clinical-supervision.html','privacy-information.html','sitemap.xml','vercel.json','script.js','script-core.js','shared-footer.css'];
+          const results=[],errors=[],check=(pass,label)=>{if(!pass)errors.push(label)};
+          for(const path of unchanged)check(fs.readFileSync(path,'utf8')===execFileSync('git',['show',base+':'+path],{encoding:'utf8'}),path+' unchanged');
+          for(const path of paths){const old=execFileSync('git',['show',base+':'+path],{encoding:'utf8'}),cur=fs.readFileSync(path,'utf8');const get=(s,re)=>[...s.matchAll(re)].map(x=>x[1]);for(const re of [/href="(mailto:[^"]+)"/g,/href="(https:\/\/www\.therapyportal\.com[^"]+)"/g,/(<link[^>]+rel="canonical"[^>]*>)/g,/(<meta[^>]+name="robots"[^>]*>)/g,/(<footer\b[\s\S]*?<\/footer>)/g])check(JSON.stringify(get(old,re))===JSON.stringify(get(cur,re)),path+' preserved '+re);const main=s=>s.match(/<main\b[\s\S]*?<\/main>/)[0];check(JSON.stringify(get(main(old),/(\$\d+(?:,\d{3})*(?:\.\d{2})?)/g))===JSON.stringify(get(main(cur),/(\$\d+(?:,\d{3})*(?:\.\d{2})?)/g)),path+' unchanged rates')}
+          check(fs.readFileSync('index.html','utf8')===fs.readFileSync('home-current.html','utf8'),'homepage mirror');
+          for(const [name,type] of [['chromium',chromium],['webkit',webkit]]){
+            const browser=await type.launch();
+            for(const width of [320,390,1440]){
+              const ctx=await browser.newContext({viewport:{width,height:844},reducedMotion:'reduce'});await ctx.route('**/*',r=>r.request().url().startsWith(origin+'/')?r.continue():r.abort());
+              const page=await ctx.newPage();
+              for(const path of (width===320?paths.filter(x=>['team-founder.html','team-jasmine-wilson.html','index.html','services.html','adult-therapy.html','adolescent-therapy.html','about.html','for-clinicians.html'].includes(x)):paths)){
+                const response=await page.goto(origin+'/'+path,{waitUntil:'load'});await page.evaluate(()=>document.fonts.ready);
+                const m=await page.evaluate(()=>{const main=document.querySelector('main'),rect=e=>{const r=e.getBoundingClientRect();return {x:r.x,y:r.y,w:r.width,h:r.height,right:r.right,bottom:r.bottom}};const headings=[...main.querySelectorAll('h1,h2,h3')].filter(e=>e.getClientRects().length&&e.offsetWidth>0).map(e=>({text:e.innerText,box:rect(e),overflow:e.scrollWidth>e.clientWidth+1}));const links=[...main.querySelectorAll('a[href]')].map(a=>({text:a.innerText,href:a.getAttribute('href')}));return {docWidth:document.documentElement.scrollWidth,headings,links,visibleH1:[...main.querySelectorAll('h1')].filter(e=>e.getClientRects().length).map(e=>e.innerText),description:document.querySelector('meta[name="description"]')?.content,footer:document.querySelector('footer')?.dataset.sbFooter,body:main.innerText,full:main.textContent,status:main.querySelector('.study-open-status')?.innerText??'',statusBox:main.querySelector('.study-open-status')?rect(main.querySelector('.study-open-status')):null,actions:main.querySelector('.study-opening-copy .study-actions')?rect(main.querySelector('.study-opening-copy .study-actions')):null}});
+                const label=name+' '+width+' '+path;
+                check(response.status()===200&&m.visibleH1.length===1&&m.description&&m.footer==='standard',label+' load, semantic heading and metadata');
+                check(m.docWidth<=width+1&&m.headings.every(h=>!h.overflow&&h.box.x>=-1&&h.box.right<=width+1),label+' headings fit without overflow');
+                if(path==='team-founder.html'){
+                  check(m.status.includes('Caseload Currently Full')&&!m.links.some(a=>a.href.includes('appointments/availability')),label+' founder unavailable for routine psychotherapy');
+                  check(await page.locator('#patient-fit .cp-focus-grid>article').count()===6,label+' six expertise domains');
+                  check(/Distinguished Dissertation Award, The Chicago School, 2024/.test(m.body)&&/Research Poster Presentation Award, Illinois Psychological Association, 2024/.test(m.body)&&/Forensic Student Award for Leadership, The Chicago School, 2020/.test(m.body)&&/Professional Psychology: Research and Practice/.test(m.body),label+' exact accomplishments');
+                  await page.getByRole('link',{name:'Clinical expertise',exact:true}).click();check(new URL(page.url()).hash==='#patient-fit',label+' expertise anchor');
+                  await page.locator('#therapy-style summary').click();const methods=await page.locator('#therapy-style').innerText();check(methods.includes('Exposure and response prevention (ERP)')&&methods.includes('inference-based cognitive behavioral therapy (I-CBT)')&&methods.includes('Profiles of Play-informed')&&methods.includes('digital games'),label+' clinical methods discoverable');
+                  check(await page.locator('#therapy-style .therapy-method-row').count()===7,label+' three experiential and four approach rows');
+                  if(width===390)check(m.statusBox.bottom<=844&&m.actions.bottom<=844,label+' status and pathways first screen');
+                }
+                if(path==='team-jasmine-wilson.html'){check(m.status.includes('Accepting New Clients')&&m.body.includes('Postgraduate Clinical Associate')&&m.body.includes('clinical supervision of Dr. Stephen W. Bryant')&&m.body.includes('Gestalt-informed')&&m.body.includes('ADHD-related concerns')&&m.body.includes('4:00–6:00 PM CT')&&m.body.includes('8:00 AM–12:00 PM CT')&&!/Tuesday|\bERP\b|\bI-CBT\b|autism-informed psychotherapy/.test(m.body)&&m.links.some(a=>a.href.includes('appointments/availability')),label+' Jasmine independent scope and schedule')}
+                if(path==='services.html'){check(await page.locator('.services-clinical-focus-grid>article').count()===6,label+' six practice focus entries');check(await page.locator('main').evaluate(m=>{const group=m.querySelector('#group-therapy'),focus=m.querySelector('.services-clinical-focus'),pro=m.querySelector('#professional-services-section');return !!(group.compareDocumentPosition(focus)&Node.DOCUMENT_POSITION_FOLLOWING)&&!!(focus.compareDocumentPosition(pro)&Node.DOCUMENT_POSITION_FOLLOWING)}),label+' services before focus and professional transition');await page.getByRole('link',{name:'View Service Options',exact:true}).click();check(new URL(page.url()).hash==='#services-offered',label+' service anchor')}
+                if(path==='adult-therapy.html')check(await page.locator('.individual-focus').count()===6&&m.body.includes('Our clinicians bring different clinical strengths'),label+' adult six focus entries and fit');
+                if(path==='adolescent-therapy.html'){check(m.body.includes('Developmentally responsive and play-based approaches')&&m.body.includes('adolescent psychiatric hospitalization')&&m.body.includes('outpatient')&&m.links.some(a=>a.href==='/team-founder.html#therapy-style'),label+' adolescent approach and continuity')}
+                if(path==='for-clinicians.html'||path.includes('consultation.html')||path==='assessment-report-support.html'||path==='academic-scholarly-review.html'||path==='professional-education-speaking.html'||path==='forensic.html')check(!/psychotherapy caseload (?:is |currently )?(?:currently )?(?:full|closed)/i.test(m.body)&&m.links.some(a=>a.href.startsWith('mailto:')),label+' professional boundary');
+                if(width!==320){const axe=await new AxeBuilder({page}).withTags(['wcag2a','wcag2aa','wcag21a','wcag21aa']).analyze();check(!axe.violations.length,label+' axe '+JSON.stringify(axe.violations.map(v=>({id:v.id,targets:v.nodes.map(n=>n.target)}))));}
+                results.push({browser:name,width,path,headingCount:m.headings.length,docWidth:m.docWidth,visibleH1:m.visibleH1,status:m.status,statusBox:m.statusBox,actions:m.actions});
+                if(name==='webkit'&&width!==320&&['team-founder.html','services.html','team-jasmine-wilson.html','index.html','adolescent-therapy.html'].includes(path)){await page.goto(origin+'/'+path);await page.screenshot({path:'clinical-positioning-proof/'+width+'-'+path+'.png',animations:'disabled'});}
+              }
+              if(width===390){await page.goto(origin+'/adolescent-therapy.html');await page.locator('a[href="/team-founder.html#therapy-style"]').click();check(new URL(page.url()).pathname==='/team-founder.html'&&new URL(page.url()).hash==='#therapy-style',name+' adolescent to founder');await page.goto(origin+'/for-clinicians.html');await page.locator('#clinical-consultation a[href="/individual-clinical-consultation.html"]').click();check(new URL(page.url()).pathname==='/individual-clinical-consultation.html',name+' professional consultation detail');}
+              await ctx.close();
             }
-            await ctx.close();
+            await browser.close();
           }
-          const routes=['index.html','home-current.html','about.html','team.html','team-founder.html','team-jasmine-wilson.html','services.html','individual-therapy.html','adult-therapy.html','adolescent-therapy.html','couples-therapy.html','family-therapy.html','parent-support.html','group-therapy.html','assessment.html','new-clients.html','contact.html','portal.html','fees-insurance.html','adolescent-therapy-illinois.html','trauma-therapy-illinois.html','bcbs-therapy-illinois.html','for-clinicians.html','assessment-report-support.html','external-clinical-supervision.html','individual-clinical-consultation.html','academic-scholarly-review.html','professional-education-speaking.html','forensic.html','privacy-information.html','careers.html'];
-          for(const width of [390,1440]){
-            const ctx=await browser.newContext({viewport:{width,height:844},reducedMotion:'reduce'});await ctx.route('**/*',r=>r.request().url().startsWith(origin+'/')?r.continue():r.abort());
-            const p=await ctx.newPage();let common=null;
-            for(const path of routes){
-              const response=await p.goto(origin+'/'+path,{waitUntil:'load'});await p.evaluate(()=>document.fonts.ready);
-              const m=await p.evaluate(()=>{const f=document.querySelector('footer.sb-shared-footer');const r=e=>{const b=e.getBoundingClientRect();return {x:b.x,w:b.width,h:b.height}};if(!f)return null;const g=f.querySelector('.footer-grid'),b=f.querySelector('.footer-bottom'),style=getComputedStyle(g);return {variant:f.dataset.sbFooter,grid:r(g),cols:style.gridTemplateColumns,gap:style.gap,wordmark:r(f.querySelector('.sb-footer-wordmark')),legal:b.innerText,groups:[...f.querySelectorAll('.footer-title')].map(e=>e.innerText),team:[...f.querySelectorAll('a[href="team.html"]')].map(a=>a.innerText),badges:f.querySelectorAll('.sb-psychology-today-footer-seal').length,personal:[...f.querySelectorAll('a')].filter(a=>/team-founder|team-jasmine-wilson|1052502/.test(a.href)).length,overflow:document.documentElement.scrollWidth>innerWidth+1,main:document.querySelector('main')?.innerText??'',footerText:f.innerText}});
-              check(response.status()===200&&!!m,width+' '+path+' footer exists');if(!m)continue;
-              const metrics=JSON.stringify([m.grid.x,m.grid.w,m.cols,m.gap,m.wordmark.w,m.legal,m.groups,m.team]);if(common===null)common=metrics;
-              check(common===metrics,width+' '+path+' identical footer grid, wordmark, groups and legal line');
-              check(!m.overflow,width+' '+path+' no document overflow');
-              check(m.variant===(path==='fees-insurance.html'?'practice-only':'standard')&&m.badges===(path==='fees-insurance.html'?0:1),width+' '+path+' badge variant');
-              if(path==='fees-insurance.html')check(!m.personal&&!/Jasmine Wilson|Stephen W\. Bryant/.test(m.main+' '+m.footerText),width+' Fees practice only');
-              if(['for-clinicians.html','assessment-report-support.html','external-clinical-supervision.html','individual-clinical-consultation.html','academic-scholarly-review.html','professional-education-speaking.html','services.html','adult-therapy.html','adolescent-therapy.html','individual-therapy.html','couples-therapy.html','family-therapy.html','parent-support.html','group-therapy.html','about.html','new-clients.html','contact.html'].includes(path))check(!/psychotherapy caseload (?:is |currently )?(?:currently )?(?:full|closed)|not accepting routine new psychotherapy clients/i.test(m.main),width+' '+path+' no irrelevant closure');
-              if(['for-clinicians.html','assessment-report-support.html','external-clinical-supervision.html','individual-clinical-consultation.html','academic-scholarly-review.html','professional-education-speaking.html'].includes(path))check(/licensed clinical psychologist/i.test(m.main),width+' '+path+' credential');
-              const axe=await new AxeBuilder({page:p}).withTags(['wcag2a','wcag2aa','wcag21a','wcag21aa']).analyze();check(!axe.violations.length,width+' '+path+' axe '+JSON.stringify(axe.violations.map(v=>({id:v.id,targets:v.nodes.map(n=>n.target)}))));
-              results.push({width,path,footer:{...m,main:undefined,footerText:undefined},axe:axe.violations.map(v=>v.id)});
-              if(['index.html','services.html','for-clinicians.html','team.html','contact.html','fees-insurance.html'].includes(path))await p.locator('footer').screenshot({path:'fees-forensic-proof/'+width+'-footer-'+path+'.png',animations:'disabled'});
-              if(width===390&&['index.html','services.html','for-clinicians.html','team.html','contact.html','fees-insurance.html'].includes(path)){const summary=p.locator('header .compact > summary');if(await summary.count()&&await summary.isVisible()){await summary.click();const clinician=p.locator('header .compact nav .nav-group').filter({has:p.locator('summary',{hasText:'Clinicians'})});if(await clinician.count()){await clinician.locator('summary').click();if(path==='fees-insurance.html')check(await clinician.locator('a').count()===1&&await clinician.locator('a').innerText()==='Meet our team',width+' practice only menu');await p.keyboard.press('Escape');}await p.keyboard.press('Escape');}}
-            }
-            await ctx.close();
-          }
-          await browser.close();fs.writeFileSync('fees-forensic-proof/results.json',JSON.stringify({results,errors},null,2));console.log(JSON.stringify({results,errors},null,2));if(errors.length)process.exitCode=1;
+          fs.writeFileSync('clinical-positioning-proof/results.json',JSON.stringify({results,errors},null,2));console.log(JSON.stringify({results,errors},null,2));if(errors.length)process.exitCode=1;
           JS
-          node fees-forensic-proof.mjs
+          node clinical-positioning-proof.mjs
       - uses: actions/upload-artifact@v4
         if: always()
         with:
-          name: fees-forensic-proof
-          path: fees-forensic-proof/
+          name: clinical-positioning-proof
+          path: clinical-positioning-proof/
           if-no-files-found: warn
