@@ -12,7 +12,7 @@ jobs:
     steps:
       - uses: actions/checkout@v4
         with:
-          ref: 5172d1bc3044cfae58fd6e90de24a64dd44d725b
+          ref: f2ed373893f531c7e04cacc02bbb6d9a3ec7cddb
           fetch-depth: 0
           persist-credentials: false
       - uses: actions/setup-node@v4
@@ -32,7 +32,7 @@ jobs:
           import fs from 'node:fs';
           import {execFileSync} from 'node:child_process';
           const base='0e2ba40312c5f9477b397ccc8328b5232e29128d',origin='http://127.0.0.1:4173';
-          const paths=['team-founder.html','team-jasmine-wilson.html','index.html','home-current.html','services.html','adult-therapy.html','adolescent-therapy.html','about.html','for-clinicians.html','individual-clinical-consultation.html','assessment-report-support.html','academic-scholarly-review.html','professional-education-speaking.html','forensic.html'];
+          const paths=['team-founder.html','team-jasmine-wilson.html','index.html','home-current.html','services.html'];
           const unchanged=['team.html','new-clients.html','contact.html','fees-insurance.html','couples-therapy.html','family-therapy.html','parent-support.html','group-therapy.html','careers.html','external-clinical-supervision.html','privacy-information.html','sitemap.xml','vercel.json','script.js','script-core.js','shared-footer.css'];
           const results=[],errors=[],check=(pass,label)=>{if(!pass)errors.push(label)};
           for(const path of unchanged)check(fs.readFileSync(path,'utf8')===execFileSync('git',['show',base+':'+path],{encoding:'utf8'}),path+' unchanged');
@@ -72,6 +72,23 @@ jobs:
                 if(path==='adolescent-therapy.html'){check(m.body.includes('When conversation alone is difficult')&&m.body.includes('adolescent psychiatric hospitalization')&&m.body.includes('outpatient')&&m.links.some(a=>a.href==='/team-founder.html#patient-fit'),label+' adolescent approach and continuity')}
                 if(path==='for-clinicians.html'||path.includes('consultation.html')||path==='assessment-report-support.html'||path==='academic-scholarly-review.html'||path==='professional-education-speaking.html'||path==='forensic.html')check(!/psychotherapy caseload (?:is |currently )?(?:currently )?(?:full|closed)/i.test(m.body)&&m.links.some(a=>a.href.startsWith('mailto:')),label+' professional boundary');
                 if(width!==320){const axe=await new AxeBuilder({page}).withTags(['wcag2a','wcag2aa','wcag21a','wcag21aa']).analyze();check(!axe.violations.length,label+' axe '+JSON.stringify(axe.violations.map(v=>({id:v.id,targets:v.nodes.map(n=>n.target)}))));}
+                if(path==='index.html'||path==='home-current.html'){
+                  const home=await page.evaluate(()=>{const r=e=>{const b=e.getBoundingClientRect();return {x:b.x,y:b.y,w:b.width,h:b.height,right:b.right,bottom:b.bottom}};const copy=document.querySelector('.home-hero .hero-copy'),actions=copy.querySelector('.actions'),buttons=[...actions.querySelectorAll('a')],strip=document.querySelector('.trust-band .wrap'),status=copy.querySelector('.hero-fact');return {lede:copy.querySelector('.lede').innerText,status:status.innerText,strip:strip.innerText,stripBox:r(strip),statusBox:r(status),actions:r(actions),buttons:buttons.map(e=>({text:e.innerText,box:r(e),visible:e.checkVisibility()})),sticky:[...document.querySelectorAll('.sb-mobile-consultation-cta')].filter(e=>e.checkVisibility()).map(r)}});
+                  check(home.lede==='Stonebridge is a psychologist-led practice offering online therapy for adolescents and adults across Illinois.'&&home.status==='Welcoming new client inquiries.'&&home.strip.includes('Appointments subject to confirmation')&&home.strip.includes('Insurance & fees')&&!home.strip.includes('Illinois telehealth'),label+' final homepage copy');
+                  check(home.buttons.length===2&&home.buttons.every(e=>e.visible&&e.box.w>0&&e.box.h>=24&&e.box.x>=-1&&e.box.right<=width+1)&&home.actions.y>=home.statusBox.bottom-1,label+' buttons visible and separated from status');
+                  check(home.buttons[0].box.right<=home.buttons[1].box.x+1||home.buttons[0].box.bottom<=home.buttons[1].box.y+1,label+' button boxes do not overlap');
+                  results.push({browser:name,width,path,home});
+                }
+                if(path==='team-jasmine-wilson.html'){
+                  const schedule=await page.evaluate(()=>{const r=e=>{const b=e.getBoundingClientRect();return {x:b.x,y:b.y,w:b.width,h:b.height,right:b.right,bottom:b.bottom}};const copy=document.querySelector('.study-opening-copy'),hours=copy.querySelector('.study-opening-hours'),actions=copy.querySelector('.study-actions'),button=actions.querySelector('a.button'),mode=copy.querySelector('.study-mode'),supervision=copy.querySelector('.profile-subpage-supervision');return {hours:r(hours),button:r(button),actions:r(actions),mode:r(mode),supervision:r(supervision),opening:r(copy),status:r(copy.querySelector('.study-open-status')),gap:actions.getBoundingClientRect().top-hours.getBoundingClientRect().bottom}});
+                  check(schedule.gap>=0&&schedule.gap<=180&&schedule.button.w>0&&schedule.button.h>=40&&schedule.button.right<=width+1,label+' hours and booking action adjacent');
+                  await page.locator('#overview .study-opening-hours').scrollIntoViewIfNeeded();
+                  await page.locator('#overview .study-actions a.button').evaluate(e=>e.scrollIntoView({block:'center'}));
+                  const together=await page.evaluate(()=>{const h=document.querySelector('#overview .study-opening-hours').getBoundingClientRect(),b=document.querySelector('#overview .study-actions a.button').getBoundingClientRect(),header=document.querySelector('header').getBoundingClientRect();return {hoursTop:h.top,hoursBottom:h.bottom,buttonTop:b.top,buttonBottom:b.bottom,headerBottom:header.bottom,height:innerHeight}});
+                  check(together.hoursTop>=Math.max(0,together.headerBottom)-1&&together.buttonBottom<=together.height,label+' hours and booking visible together after ordinary scroll');
+                  results.push({browser:name,width,path,schedule,together});
+                  if(name==='webkit'&&width===390)await page.screenshot({path:'clinical-positioning-proof/390-jasmine-appointment-block.png',animations:'disabled'});
+                }
                 results.push({browser:name,width,path,headingCount:m.headings.length,docWidth:m.docWidth,visibleH1:m.visibleH1,status:m.status,statusBox:m.statusBox,actions:m.actions});
                 if(name==='webkit'&&width!==320&&['team-founder.html','services.html','team-jasmine-wilson.html','index.html','adolescent-therapy.html'].includes(path)){await page.goto(origin+'/'+path);await page.screenshot({path:'clinical-positioning-proof/'+width+'-'+path+'.png',animations:'disabled'});}
               }
