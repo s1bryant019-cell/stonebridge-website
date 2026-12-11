@@ -147,6 +147,6 @@ test("unconfirmed modalities route exclusively through existing availability inq
   const html=read(page);
   assert.ok(!html.includes(PORTAL+"appointments/availability/"),page);
   assert.match(html,/href="contact\.html#inquiry-form">Inquire About Availability/);
-  assert.match(html,/Clinician availability and clinical fit must be confirmed before scheduling/);
+  assert.match(html,/We’ll confirm whether the service is available and appropriate for [^.]+ before scheduling/);
  }
 });

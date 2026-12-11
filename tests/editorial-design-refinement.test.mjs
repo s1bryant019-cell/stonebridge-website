@@ -12,7 +12,8 @@ test("homepage restores the original composition with a concise appointment-firs
     assert.match(html,/href="\/team\.html#clinicians"[^>]*>Meet Our Clinicians<\/a>/);
     assert.match(html,/home-hero-room/);
     assert.match(html,/class="hero-fact"/);
-    assert.match(html,/Aetna, BCBSIL, UHC, Optum, Medicaid FFS and Guidehealth eligibility varies/);
+    assert.match(html,/href="\/fees-insurance\.html">accepted insurance and standard fees\.<\/a>/);
+    assert.doesNotMatch(html,/Aetna, BCBSIL, UHC, Optum, Medicaid FFS and Guidehealth eligibility varies/);
     assert.match(html,/class="care-gallery"/);
     assert.equal((html.match(/class="care-feature[^"]*"/g)||[]).length,6);
     assert.match(html,/href="\/adult-therapy\.html"/);
@@ -34,7 +35,7 @@ test("fees opening links to insurance directory before cost disclosure",()=>{
   assert.ok(html.indexOf('id="payment-options"')<html.indexOf('<div class="fees-cost-explainer fees-pricing-details"'));
   assert.match(opening,/>See accepted insurance<\/a>/);
   assert.doesNotMatch(intro,/>View Accepted Insurance and Fees<\/a>/);
-  for (const phrase of ["Private-pay clients","standard fee","Out-of-network reimbursement depends on your plan","Call about fees or billing"])assert.ok(intro.includes(phrase));
+  for (const phrase of ["Private-pay clients","standard fee","Out-of-network reimbursement depends on your plan","Questions about fees or billing?"])assert.ok(intro.includes(phrase));
   assert.match(html, /If you use insurance, your out-of-pocket cost depends on your plan and benefits\./);
   assert.match(html,/id="payment-options"/);
 });

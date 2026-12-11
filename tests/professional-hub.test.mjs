@@ -22,7 +22,7 @@ test('Phase 3 service order, exact fees and service-specific inquiry paths',()=>
  }
  const ids=[...main.matchAll(/\bid="([^"]+)"/g)].map(m=>m[1]);assert.equal(ids.length,new Set(ids).size);
  const nav=main.match(/<nav class="wrap sb8-hub-index"[\s\S]*?<\/nav>/)[0];
- assert.deepEqual([...nav.matchAll(/href="#([^"]+)"/g)].map(m=>m[1]),[...expected.map(x=>x[0]),'organizations','peer-groups','professional-fees']);
+ assert.deepEqual([...nav.matchAll(/href="#([^"]+)"/g)].map(m=>m[1]),[...expected.map(x=>x[0]),'organizations','peer-groups','services']);
  for(const id of ['writing-review','consultation-supervision','professional-education','peer-groups','professional-fees'])assert.ok(ids.includes(id));
  assert.doesNotMatch(main,/therapyportal\.com|<form\b/);
 });
