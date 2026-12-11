@@ -1591,6 +1591,17 @@ body.fees-page .fee-table th:last-child{text-align:right!important}
  body.fees-page .fee-table{min-width:19rem!important}
 }
 </style>
+  <style>
+    .insurance-directory { padding: clamp(28px, 5vw, 64px) 0; background: var(--fees-bg); }
+    .insurance-directory h1 { margin: 8px 0 24px; color: var(--fees-navy-deep); font: 600 clamp(2.25rem, 5vw, 4rem)/1.05 "EB Garamond", Georgia, serif; }
+    .insurance-plans { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 280px), 1fr)); gap: 12px; list-style: none; margin: 0 0 22px; padding: 0; }
+    .insurance-plans li { padding: 16px 20px; background: var(--fees-white); border: 1px solid var(--fees-warm-line); border-top: 3px solid var(--fees-gold); }
+    .insurance-plans strong { display: block; color: var(--fees-navy-deep); font: 600 1.45rem/1.15 "EB Garamond", Georgia, serif; }
+    .insurance-plans span { display: block; margin-top: 5px; font-size: .94rem; line-height: 1.45; }
+    .insurance-directory p { max-width: 74ch; margin: 12px 0; }
+    .insurance-actions { display: flex; align-items: center; flex-wrap: wrap; gap: 16px; margin-top: 20px; }
+    .insurance-directory a:not(.btn) { color: var(--fees-navy); text-decoration: underline; }
+  </style>
 </head>
 
 <body class="fees-page" data-static-hero-system="true" data-sb8-editorial="true">
@@ -1599,68 +1610,33 @@ body.fees-page .fee-table th:last-child{text-align:right!important}
   <header class="sb8-header header" data-sb8-navigation="true"><div class="header-inner"><a class="brand" href="/" aria-label="Stonebridge home"><img src="/stonebridge-header-logo.png" alt="Stonebridge Psychological Group" width="310" height="62" decoding="async"></a><nav class="desktop-nav" aria-label="Primary navigation"><details class="nav-group"><summary>Care<span class="chevron" aria-hidden="true"></span></summary><div class="dropdown"><a href="/services.html">Clinical services</a><a href="/new-clients">New clients</a><a href="/fees-insurance.html">Fees &amp; insurance</a><a href="/contact.html#inquiry-form">Free consultation</a></div></details><details class="nav-group"><summary>Clinicians<span class="chevron" aria-hidden="true"></span></summary><div class="dropdown"><a href="/team.html#clinicians">Meet our clinicians</a><a href="/team-founder.html">Dr. Stephen W. Bryant</a><a href="/team-jasmine-wilson.html">Jasmine Wilson, LPC</a></div></details><details class="nav-group"><summary>Professionals<span class="chevron" aria-hidden="true"></span></summary><div class="dropdown"><a href="/for-clinicians.html">Professional services</a><a href="/forensic.html">Forensic services</a></div></details><details class="nav-group"><summary>Practice<span class="chevron" aria-hidden="true"></span></summary><div class="dropdown"><a href="/about.html">About Stonebridge</a><a href="/careers.html">Careers</a><a href="/privacy-information.html">Privacy &amp; information use</a></div></details><a href="/portal.html" class="portal">Client Portal</a></nav><div class="header-action"><a href="https://www.therapyportal.com/p/stonebridge60634/appointments/availability/" class="button" rel="noreferrer">Request an Appointment</a></div><details class="compact"><summary><span>Menu</span><span class="menu-mark" aria-hidden="true"><i></i><i></i></span></summary><nav aria-label="Compact navigation"><details class="nav-group"><summary>Care<span class="chevron" aria-hidden="true"></span></summary><div class="dropdown"><a href="/services.html">Clinical services</a><a href="/new-clients">New clients</a><a href="/fees-insurance.html">Fees &amp; insurance</a><a href="/contact.html#inquiry-form">Free consultation</a></div></details><details class="nav-group"><summary>Clinicians<span class="chevron" aria-hidden="true"></span></summary><div class="dropdown"><a href="/team.html#clinicians">Meet our clinicians</a><a href="/team-founder.html">Dr. Stephen W. Bryant</a><a href="/team-jasmine-wilson.html">Jasmine Wilson, LPC</a></div></details><details class="nav-group"><summary>Professionals<span class="chevron" aria-hidden="true"></span></summary><div class="dropdown"><a href="/for-clinicians.html">Professional services</a><a href="/forensic.html">Forensic services</a></div></details><details class="nav-group"><summary>Practice<span class="chevron" aria-hidden="true"></span></summary><div class="dropdown"><a href="/about.html">About Stonebridge</a><a href="/careers.html">Careers</a><a href="/privacy-information.html">Privacy &amp; information use</a></div></details><a href="/portal.html" class="portal">Client Portal</a><a href="https://www.therapyportal.com/p/stonebridge60634/appointments/availability/" class="button" rel="noreferrer">Request an Appointment</a></nav></details></div></header>
 
   <main id="main-content">
-    <section class="fees-hero sb-standard-hero">
-      <div class="fees-hero-copy sb-standard-hero-copy">
-        <div class="fees-hero-rule"></div>
+    <section id="payment-options" class="insurance-directory" aria-labelledby="insurance-title">
+      <div class="fees-shell">
         <div class="fees-kicker">Fees &amp; Insurance</div>
-        <h1>Understand costs<br class="fees-hero-line-break"> before care begins.</h1>
-        <p>We review insurance, private-pay fees, and estimated out-of-pocket costs with you.</p>
-        <div class="fees-hero-actions">
-          <a class="btn btn-secondary" href="#payment-options">Payment Options</a>
-          <a class="btn btn-primary" href="#fee-schedule">View Fee Schedule</a>
+        <h1 id="insurance-title">Which insurance do you accept?</h1>
+        <ul class="insurance-plans">
+          <li><strong>Aetna</strong></li>
+          <li><strong>Blue Cross Blue Shield of Illinois</strong><span>Blue Choice, Blue High Performance, Medicare Advantage, and PPO.</span><span><a href="#pending-insurance-networks">Blue Cross Community Health Plans (BCCHP)</a> is not currently in-network.</span></li>
+          <li><strong>UnitedHealthcare</strong><span>Commercial plans</span></li>
+          <li><strong>Optum</strong><span>Commercial plans</span></li>
+          <li><strong>Illinois Medicaid</strong><span>Fee-for-service (FFS)</span></li>
+          <li><strong>Guidehealth Behavioral Health Network</strong><span>Advocate Medical Group West (Site 099)</span></li>
+        </ul>
+        <p>Coverage depends on your specific plan, clinician, and service. We verify eligibility before billing. Verification does not guarantee payment.</p>
+        <p><strong>Seeing Jasmine Wilson, LPC?</strong> For new individual therapy clients, her current insurance focus is Blue Cross Blue Shield of Illinois. We’ll confirm her participation in your specific plan.</p>
+        <div class="insurance-actions">
+          <a class="btn btn-primary" href="contact.html#inquiry-form">Ask about my plan</a>
+          <a href="#fee-schedule">View fee schedule</a>
         </div>
       </div>
-
-      <figure class="fees-hero-media sb-standard-hero-media">
-        <picture class="sb-responsive-image" style="display:contents"><source type="image/webp" srcset="fees-hero-960.webp 960w, fees-hero-1600.webp 1600w, fees-hero-2048.webp 2048w" sizes="(max-width:700px) 100vw, 51vw"><img alt="Stone bridge reflected in calm water" decoding="async" fetchpriority="high" height="1152" src="about-bridge-hero.png" width="2048"/></picture>
-      </figure>
     </section>
 
-    <section class="sb-utility-strip sb-utility-strip--beige" aria-label="Page information">
-      <div class="sb-utility-strip__inner">
-        <span class="sb-utility-strip__item">Accepting new clients</span>
-        
-        <span class="sb-utility-strip__item">Private pay + out-of-network options</span>
-      </div>
-    </section>
     <section class="fees-cost-explainer" aria-labelledby="fees-cost-explainer-title">
       <div class="fees-shell">
         <h2 id="fees-cost-explainer-title">What Will Therapy Cost?</h2>
-        <p>Insurance participation varies by clinician and plan. Your out-of-pocket cost may depend on your plan’s deductible, copay, coinsurance, and covered services. Review accepted insurance below and ask Stonebridge about anticipated costs before scheduling.</p>
-        <a href="#payment-options">Review Accepted Insurance</a>
-      </div>
-    </section>
-
-
-    <section class="fees-section" id="payment-options">
-      <div class="fees-shell fees-relational-layout">
-        <div class="fees-relational-intro">
-          <div class="fees-label">Payment and insurance</div>
-          <h2>Insurance and payment options.</h2>
-        </div>
-
-        <div class="fees-payment-list">
-          <article class="fees-payment-row">
-            <h3>Currently accepted insurance</h3>
-            <div class="fees-payment-copy">
-              <p><strong>Aetna</strong></p>
-              <p><strong>Blue Cross Blue Shield of Illinois</strong><br>Blue Choice, Blue High Performance, Medicare Advantage, and PPO</p>
-              <p><strong>UnitedHealthcare</strong> (Commercial)</p>
-              <p><strong>Optum</strong> (Commercial)</p>
-              <p><strong>Illinois Medicaid FFS</strong></p>
-              <p><strong>Guidehealth Behavioral Health Network - Advocate Medical Group West (Site 099)</strong></p>
-              <p class="fees-small-note">Participation varies by clinician, service, and specific plan. Stonebridge verifies eligibility before billing, but verification does not guarantee payment. For new individual psychotherapy inquiries with Jasmine Wilson, LPC, our current insurance focus is BCBS Illinois, subject to verification of the specific plan, clinician participation and coverage. Other listed practice networks are not a statement of Jasmine’s confirmed participation. Blue Cross Community Health Plans (BCCHP) is separate from BCBSIL participation; its status is listed in the <a href="#pending-insurance-networks">networks not currently active section</a> below.</p>
-            </div>
-          </article>
-
-
-
-          <article class="fees-payment-row">
-            <h3>Private pay and out-of-network benefits</h3>
-            <p>Private-pay clients are generally responsible for the standard fee. Limited reduced-fee arrangements may depend on clinician availability, service type, and practice capacity. Out-of-network reimbursement depends on your plan. <a href="contact.html#inquiry-form">Ask about payment options</a> before scheduling.</p>
-          </article>
-
-        </div>
+        <p>Your out-of-pocket cost may depend on your plan’s deductible, copay, coinsurance, and covered services.</p>
+        <h3>Private pay and out-of-network benefits</h3>
+        <p>Private-pay clients are generally responsible for the standard fee. Limited reduced-fee arrangements may depend on clinician availability, service type, and practice capacity. Out-of-network reimbursement depends on your plan. <a href="contact.html#inquiry-form">Ask about payment options</a> before scheduling.</p>
       </div>
     </section>
 
