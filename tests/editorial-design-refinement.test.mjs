@@ -34,7 +34,8 @@ test("fees opening links to insurance directory before cost disclosure",()=>{
   assert.ok(html.indexOf('id="payment-options"')<html.indexOf('<section class="fees-cost-explainer"'));
   assert.match(opening,/>See accepted insurance<\/a>/);
   assert.doesNotMatch(intro,/>View Accepted Insurance and Fees<\/a>/);
-  for (const phrase of ["deductible","copay","coinsurance","out-of-pocket","plan"])assert.ok(intro.includes(phrase));
+  for (const phrase of ["Private-pay clients","standard fee","Out-of-network reimbursement depends on your plan","Call about fees or billing"])assert.ok(intro.includes(phrase));
+  assert.match(html, /These are Stonebridge’s standard fees\. If you use insurance, your out-of-pocket cost depends on your plan and benefits\./);
   assert.match(html,/id="payment-options"/);
 });
 

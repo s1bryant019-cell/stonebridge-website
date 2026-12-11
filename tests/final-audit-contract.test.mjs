@@ -43,13 +43,13 @@ test("fees introduction preserves plan eligibility and six practice-level confir
   assert.match(fees, /<b>Accepted plans:<\/b> Blue Choice, Blue High Performance, Medicare Advantage, and PPO\./);
   assert.match(fees, /<b>Out of network:<\/b> Blue Cross Community Health Plans \(BCCHP\)\./);
   assert.match(fees, /href="tel:\+17734171688"><span>Call about my plan<\/span><span class="insurance-call-number">\(773\) 417-1688<\/span>/);
-  assert.match(fees, /href="\/contact\.html#inquiry-form">Request a consultation<\/a>/);
+  assert.match(fees, /href="\/contact\.html#inquiry-form">Request a free consultation<\/a>/);
   assert.match(fees, /href="#pending-insurance-networks">View pending networks<\/a>/);
   assert.match(fees, /<th scope="col">Standard fee<\/th>/);
-  assert.match(fees, /These are Stonebridge’s standard fees\. If you use insurance, your share depends on your plan and benefits\./);
+  assert.match(fees, /These are Stonebridge’s standard fees\. If you use insurance, your out-of-pocket cost depends on your plan and benefits\./);
   assert.match(fees, /\/assets\/insurance\/optum-horizontal\.svg/);
   assert.equal((fees.match(/<li data-insurer=/g)||[]).length,6);
-  assert.match(fees, /out-of-pocket cost may depend on your plan’s deductible, copay, coinsurance, and covered services\./);
+  assert.match(fees, /Out-of-network reimbursement depends on your plan\./);
   assert.match(fees, /href="#payment-options">See accepted insurance<\/a>/);
   assert.doesNotMatch(fees, /<span class="sb-utility-strip__item">Aetna \+ BCBSIL<\/span>/);
   for(const name of ["Aetna", "Blue Cross Blue Shield of Illinois", "Blue Choice", "Blue High Performance", "Medicare Advantage", "PPO", "UnitedHealthcare", "Optum", "Illinois Medicaid", "Fee-for-service (FFS)", "Guidehealth", "Behavioral Health Network", "Advocate Medical Group West (Site 099)"]) {
@@ -95,4 +95,19 @@ test("owner-approved three inquiry-only pages have exact availability copy and n
     assert.ok(h.includes('href="fees-insurance.html"'));
     assert.doesNotMatch(h,/href="contact.html\?service=/);
   }
+});
+
+
+test("patient-first fee schedule preserves ten approved rates and accurate inquiry pathways",()=>{
+  const fees=read("fees-insurance.html");
+  const section=fees.slice(fees.indexOf('<section class="fees-section paper" id="fee-schedule"'),fees.indexOf('id="pending-insurance-networks"'));
+  assert.equal((section.match(/<table class="fee-table">/g)||[]).length,1);
+  assert.deepEqual([...section.matchAll(/scope="rowgroup" id="fee-group-[^"]+">([^<]+)/g)].map(m=>m[1]),["Getting started","Therapy sessions","Additional charges"]);
+  assert.deepEqual([...section.matchAll(/data-fee-row="([^"]+)"[^>]*>[\s\S]*?class="fee-amount">([^<]+)</g)].map(m=>[m[1],m[2]]),[["intro","$0"],["90791","$275"],["90832","$150"],["90834","$200"],["90837","$240"],["90846","$225"],["90847","$240"],["90853","$90"],["90785","$60"],["admin","$60"]]);
+  assert.match(section,/Optional introductory consultation/);assert.match(section,/First clinical appointment/);
+  assert.match(section,/href="tel:\+17734171688">Call \(773\) 417-1688<\/a>/);
+  assert.match(section,/href="\/group-therapy\.html#groups-forming">View current group availability/);
+  assert.match(fees,/href="\/for-clinicians\.html#services">View professional services and fees/);
+  assert.match(fees,/href="tel:\+17734171688">Call about fees or billing/);
+  assert.doesNotMatch(fees,/href="(?:\/)?contact\.html#inquiry-form">(?:Ask|Request the written)/);
 });
