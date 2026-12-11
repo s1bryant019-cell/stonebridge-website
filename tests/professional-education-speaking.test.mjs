@@ -13,7 +13,7 @@ test('Phase 5E education scope, pricing, continuing education safeguards, confid
  assert.ok(h.match(/<header\b[\s\S]*?<\/header>/)[0].includes('href="'+inquiry+'">Request a Presentation or Workshop</a>'));
  assert.ok(h.includes('rel="canonical" href="https://stonebridgepsychgroup.com/'+page+'"'));
  assert.ok(h.includes('property="og:url" content="https://stonebridgepsychgroup.com/'+page+'"'));
- assert.ok(h.includes('name="description" content="Founder-led presentations, workshops, webinars, and training by Dr. Stephen W. Bryant on clinician burnout, boundaries, and sustainable clinical practice. $450 per event."'));
+ assert.ok(h.includes('name="description" content="Workshops and presentations for clinical teams and organizations on burnout, secondary trauma, compassion fatigue and sustainable practice, informed by doctoral research."'));
  assert.ok(read('sitemap.xml').includes('https://stonebridgepsychgroup.com/'+page));
  const hub=read('for-clinicians.html').match(/<article class="(?:clinicians-service-row hub-service|service-row)" id="professional-education"[\s\S]*?<\/article>/)[0];
  assert.ok(hub.includes('href="/'+page+'"'));assert.ok([...hub.matchAll(/<a\b[^>]*href="([^"]+)"[^>]*>([^<]+)<\/a>/g)].some(m=>m[1]===inquiry&&m[2]==="Request a Presentation or Workshop"));

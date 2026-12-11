@@ -11,7 +11,7 @@ test("both homepage sources retain the approved headline, imagery and new appoin
     const html = file(name);
     assert.match(html, /A steadier place to/);
     assert.match(html, /begin therapy\./);
-    assert.match(html, /Thoughtful, relational psychotherapy for adults, adolescents, couples and families through secure telehealth across Illinois/);
+    assert.match(html, /Stonebridge is a psychologist-led practice offering online therapy for adolescents and adults across Illinois\./);
     assert.doesNotMatch(html, /home-insurance-band|Using Insurance for Therapy\?/);
     assert.match(html, /href="\/fees-insurance\.html">accepted insurance and standard fees\.<\/a>/);
     assert.match(html, /href="\/team\.html#clinicians">See clinician availability<\/a>/);
@@ -57,7 +57,8 @@ test("navigation exposes new clients on existing shared mobile and desktop menu"
 test("supporting pages distinguish pending appointments from consultation follow-up", () => {
   const about = file("about.html");
   assert.ok(about.indexOf('<section class="about-client-experience"') < about.indexOf('<section class="about-origin"'));
-  assert.match(about, /Care That Fits Your Needs/);
+  assert.match(about, /Fit before placement/);
+  assert.match(about, /clinician experience and availability/);
   const newClients = file("new-clients.html");
   assert.match(newClients, /Request an appointment through our scheduling portal/);
   assert.match(newClients, /If you would prefer to speak with Stonebridge before requesting an appointment/);

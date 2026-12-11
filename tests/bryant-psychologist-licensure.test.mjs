@@ -21,7 +21,8 @@ test("team and paid patient entry pages use psychologist credential without addi
   const team = file("team.html");
   assert.match(team, /<h2[^>]*>Dr\. Stephen W\. Bryant<\/h2>/);assert.match(team,/PsyD, LCPC, CCTP-I/);
   assert.match(team, /Founder &amp; Clinical Director/);assert.match(team,/Licensed Clinical Psychologist/);
-  assert.match(team, /Clinical &amp; Forensic Psychology/);
+  assert.match(team, /Clinical &amp; Forensic Psychologist/);
+  assert.doesNotMatch(team, /Clinical &amp; Forensic Psychology</);
   assert.doesNotMatch(team, /Clinical Psychology · Forensic Psychology · Forensic Assessment/);
   for (const page of ["adolescent-therapy-illinois.html", "trauma-therapy-illinois.html", "bcbs-therapy-illinois.html"]) {
     const html = file(page);
@@ -35,14 +36,15 @@ test("founder profile retains education, adds licensure above LCPC, and preserve
   const founder = file("team-founder.html");
   assert.match(founder, /<h1 id="study-name">Dr\. Stephen W\.<br>Bryant<\/h1>/);
   assert.match(founder, /PsyD, LCPC, CCTP-I<br>Clinical &amp; Forensic Psychologist/);assert.match(founder,/Founder &amp; Clinical Director/);
-  assert.match(founder, /training spans clinical and forensic psychology/);
+  assert.match(founder, /licensed Illinois clinical psychologist/);
+  assert.match(founder, /Clinical &amp; Forensic Psychologist/);
   const list = founder.slice(founder.indexOf('class="founder-credential-list"'));
   assert.ok(list.indexOf("<h3>Licensed Clinical Psychologist</h3>") < list.indexOf("<h3>Licensed Clinical Professional Counselor (LCPC)</h3>"));
   for (const education of ["PsyD, Clinical Psychology", "MA, Clinical Psychology", "MA, Forensic Psychology"]) assert.ok(list.includes(education));
   assert.match(founder, /Stonebridge does not provide emergency or crisis services, psychological testing, or independent forensic psychological evaluations\./);
   assert.match(founder, /forensic records review, attorney and guardian ad litem consultation, forensic case consultation, and expert witness services/);
-  assert.match(founder, /<title>Dr\. Stephen W\. Bryant \| Licensed Clinical Psychologist \| Stonebridge<\/title>/);
-  assert.match(founder, /<meta property="og:title" content="Dr\. Stephen W\. Bryant \| Licensed Clinical Psychologist \| Stonebridge">/);
+  assert.match(founder, /<title>Dr\. Stephen W\. Bryant \| Clinical &amp; Forensic Psychologist \| Stonebridge<\/title>/);
+  assert.match(founder, /<meta property="og:title" content="Dr\. Stephen W\. Bryant \| Clinical &amp; Forensic Psychologist \| Stonebridge">/);
   assert.ok(!founder.includes(portal));
   assert.ok(founder.includes('href="/portal.html" class="text-link">Client Portal'));
   assert.ok(founder.includes('Psychotherapy Caseload Currently Full'));

@@ -63,13 +63,13 @@ test('stale or fabricated clinician preference is rejected before email delivery
 
 test('Jasmine accepts new clients with owner-confirmed telehealth patient hours', () => {
   const html = read('team-jasmine-wilson.html');
-  assert.equal(html.split('data-clinician="wilson" data-availability="accepting-new-clients">Accepting New Clients').length - 1, 2);
+  assert.equal(html.split('data-clinician="wilson" data-availability="accepting-new-clients">Accepting New Clients').length - 1, 1);
   assert.equal(html.split('<strong>Friday</strong><span>4:00–6:00 PM CT</span>').length-1,1);
   assert.equal(html.split('<strong>Saturday</strong><span>8:00 AM–12:00 PM CT</span>').length-1,1);
   const main=html.match(/<main\b[\s\S]*?<\/main>/)[0];
   assert.doesNotMatch(main,/Tuesday|planned practice days|Hours pending confirmation|3:00–4:00 PM/i);
   assert.match(main,/telehealth only/i);
-  assert.match(main,/individual psychotherapy for adolescents ages 12 and older and adults/i);
-  assert.match(main,/clinical fit and confirmed availability/);
+  assert.match(main,/individual psychotherapy · Adolescents 12\+ and adults · Illinois telehealth only/i);
+  assert.match(main,/clinician fit and confirmed availability/);
   assert.ok(html.includes(booking));
 });
