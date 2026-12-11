@@ -100,7 +100,7 @@ test("clinician practical sections preserve available booking and closed-caseloa
   for(const page of ["team-founder.html","team-jasmine-wilson.html"]){
     const html=read(page), section=html.match(/<section class="study-practical" id="practical-details"[\s\S]*?<\/section>/)?.[0];assert.ok(section,page);
     if(page==="team-founder.html"){assert.match(section,/href="\/team\.html#clinicians"/);assert.match(section,/Meet Jasmine Wilson/);assert.match(section,/do not indicate availability for new psychotherapy clients/);assert.ok(!html.includes(PORTAL+"appointments/availability/"));}
-    else{assert.ok(section.includes('href="'+PORTAL+'appointments/availability/"'));assert.match(section,/Request an Appointment/);assert.match(section,/Jasmine provides individual psychotherapy/);assert.match(section,/Requests remain pending until clinician fit and availability are confirmed/);}
+    else{const opening=html.match(/<section class="study-opening" id="overview"[\s\S]*?<\/section>/)[0];assert.ok(opening.includes('href="'+PORTAL+'appointments/availability/"'));assert.match(opening,/Request an Appointment/);assert.match(opening,/Individual psychotherapy · Adolescents 12\+ and adults · Illinois telehealth only/);assert.match(opening,/clinician fit and confirmed availability/);assert.match(opening,/Friday<\/strong><span>4:00–6:00 PM CT/);assert.match(opening,/Saturday<\/strong><span>8:00 AM–12:00 PM CT/);assert.match(opening,/clinical supervision of Dr\. Stephen W\. Bryant/);assert.match(section,/Appointment requests remain pending until fit and availability are confirmed/);}
   }
 });
 
