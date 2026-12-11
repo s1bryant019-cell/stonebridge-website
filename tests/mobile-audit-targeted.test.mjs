@@ -18,7 +18,7 @@ test("dedicated adult and adolescent routes are discoverable and legacy overview
 
 test("fees prioritize confirmed coverage and rates before pending networks", () => {
   const page = read("fees-insurance.html");
-  const active = page.indexOf("<h3>Currently accepted insurance</h3>");
+  const active = page.indexOf('<h2 id="insurance-title">Insurance we accept</h2>');
   const feeSchedule = page.indexOf('id="fee-schedule"');
   const pending = page.indexOf('id="pending-insurance-networks"');
   assert.ok(active > 0 && feeSchedule > active && pending > feeSchedule);
