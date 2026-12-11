@@ -29,6 +29,20 @@
 <link rel="stylesheet" href="/phase8b-navigation.css?v=20261209b1">
 <link rel="stylesheet" href="/phase8b-approved-routes.css?v=20261209b1">
 <link rel="stylesheet" href="/shared-footer.css?v=20261211r1">
+<style id="appointment-block-spacing">
+/* Keep hours and the primary appointment action in one compact, readable opening block. */
+body.jasmine-study .study-opening-hours .cp-availability{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px 16px;margin:6px 0 8px}
+body.jasmine-study .study-opening-hours .study-kicker{margin-bottom:4px}
+body.jasmine-study .study-opening-hours .cp-availability article{padding:6px 0;gap:2px;border-color:rgba(235,221,200,.45)}
+body.jasmine-study .study-opening-hours .cp-availability strong,body.jasmine-study .study-opening-hours .cp-availability span{color:inherit}
+body.jasmine-study .study-opening-hours+p{margin-bottom:0}
+@media(max-width:700px){
+ body.jasmine-study .study-opening .profile-subpage-supervision{margin-block:10px}
+ body.jasmine-study .study-opening-copy>.study-mode{margin:6px 0 10px}
+ body.jasmine-study .study-opening .study-open-status{padding-top:9px}
+ body.jasmine-study[data-sb8-approved] .study-opening .study-actions{margin-top:10px}
+}
+</style>
 </head>
 <body class="profile jasmine-profile jasmine-study" data-sb8-approved="true" data-sb8-editorial="true" data-static-hero-system="true">
 <a class="skip skip-link" href="#main-content">Skip to main content</a>

@@ -142,11 +142,11 @@ for(const x of after){
 }
 for(const x of after){
  const baseline=report.geometry.find(b=>b.v==='before'&&b.f===x.f&&b.width===x.width);
- if(x.f==='team-jasmine-wilson.html')check('SB-05',x.philosophyTitle==='Warm, collaborative, and direct.',{width:x.width,title:x.philosophyTitle});
+ if(x.f==='team-jasmine-wilson.html')check('SB-05',x.philosophyTitle==='What sessions feel like.',{width:x.width,title:x.philosophyTitle});
  if(x.f==='team.html#clinicians')check('SB-04-founder-first',x.availabilityText?.indexOf('Dr. Stephen W. Bryant')>=0&&x.availabilityText.indexOf('Dr. Stephen W. Bryant')<x.availabilityText.indexOf('Jasmine Wilson')&&x.availabilityText.includes('Psychotherapy Caseload Currently Full'),{width:x.width,availability:x.availabilityText});
  if(x.f==='home-current.html'){
   check('SB-10-semantic-links',x.cardLinks.length===6&&x.cardLinks.every(c=>c.hrefs.length===1&&c.linkName),{width:x.width,cards:x.cardLinks});
-  check('SB-12',x.trustText?.includes('Illinois telehealth')&&x.trustText.includes('Appointments subject to confirmation'),{width:x.width,trust:x.trustText});
+  check('SB-12',x.trustText?.includes('Appointments subject to confirmation')&&x.trustText.includes('Insurance & fees')&&!x.trustText.includes('Illinois telehealth'),{width:x.width,trust:x.trustText});
   check('SB-15-quotation',!!x.quote&&x.quote===baseline?.quote,{width:x.width,quote:x.quote});
  }
  if(x.f==='fees-insurance.html'){
@@ -186,7 +186,7 @@ for(const width of [390,1440])for(const dpr of [1,2]){
     // from campaign pages. Assert the stronger zero-download contract, and preserve
     // the actual clinician directory pathway rather than requesting a removed image.
     const requests=await p.evaluate(()=>performance.getEntriesByType('resource').filter(e=>/jasmine-wilson-headshot|founder-environmental/.test(e.name)).map(e=>({path:new URL(e.name).pathname,transferSize:e.transferSize,encodedBodySize:e.encodedBodySize})));
-    const directoryLinks=await p.locator('main a[href="/team.html#clinicians"]').count();
+    const directoryLinks=await p.locator('main a[href]').evaluateAll(links=>links.filter(a=>{const u=new URL(a.href);return u.pathname==='/team.html'&&u.hash==='#clinicians'}).length);
     check('SB-07-campaign-portrait-transfer',m.portraitImages.length===0&&requests.length===0&&directoryLinks>=1,{f,width,dpr,portraits:m.portraitImages,requests,directoryLinks,originalEncodedBytes:2821059,savedEncodedBytes:requests.length===0?2821059:null});
    }
    return m;

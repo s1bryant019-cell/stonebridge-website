@@ -140,7 +140,7 @@ try {
     if(!row.closingActions.includes("/contact.html#inquiry-form")||!row.closingActions.includes(row.heroActions[0].href))throw Error("Closing pathways "+row.width);
     if(p.quoteText!=="“We do not choose every part of the story we inherit. We can still become more intentional authors of how we live it.”"||p.labelText!=="The Stonebridge perspective"||p.quoteVisibility!=="visible"||p.quoteOpacity!=="1"||!Number.isFinite(p.quoteWrapWidth)||Math.abs(p.quoteWidth-p.quoteWrapWidth)>2||p.quoteAlignment>2||Math.abs(parseFloat(p.paddingTop)-parseFloat(p.paddingBottom))>8)throw Error("Perspective integrity "+row.width);
     if(!Number.isFinite(row.closingAlignment)||row.closingAlignment>2)throw Error("Closing composition off center "+row.width+" "+row.closingAlignment);
-    if(row.trustVisible!==3||row.trustMaxGap>66)throw Error("Information strip spacing or visibility "+row.width);
+    if(row.trustVisible!==2||row.trustMaxGap>66)throw Error("Information strip spacing or visibility "+row.width);
     if(row.decorativePortraitFigures!==0||row.portraitFallback!=="/jasmine-wilson-headshot.png"||!/^\/jasmine-wilson-headshot(?:\.png|-(?:320|480|720|960|1122)\.webp)$/.test(row.portraitSource)||!row.portraitVisible)throw Error("Jasmine portrait composition "+row.width);
     continue;
   }
