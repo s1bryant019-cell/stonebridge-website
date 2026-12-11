@@ -1,0 +1,20 @@
+/* Canonical footer: page-independent static markup, one practice-only variant. */
+html body footer.site-footer.sb-shared-footer{display:block!important;width:100%!important;max-width:none!important;background:#eee7dd!important;color:#213142!important;padding:38px 0 22px!important;margin:0!important;border:0!important;border-top:1px solid #d8cfc3!important;font:400 .875rem/1.6 Inter,Arial,sans-serif!important;text-align:left!important}
+html body footer.sb-shared-footer>.footer-grid,html body footer.sb-shared-footer>.footer-bottom{width:min(1120px,calc(100% - 64px))!important;max-width:none!important;margin-inline:auto!important;box-sizing:border-box!important}
+html body footer.sb-shared-footer>.footer-grid{display:grid!important;grid-template-columns:minmax(0,1.2fr) minmax(0,.85fr) minmax(0,1fr) minmax(0,1.3fr)!important;align-items:start!important;gap:28px!important;padding:0!important;margin-block:0!important}
+html body footer.sb-shared-footer>.footer-grid>div{display:block!important;min-width:0!important;width:auto!important;max-width:none!important;padding:0!important;margin:0!important;border:0!important}
+html body footer.sb-shared-footer .sb-footer-wordmark{display:block!important;width:198px!important;max-width:100%!important;margin:0 0 13px!important}
+html body footer.sb-shared-footer .sb-footer-wordmark img{display:block!important;width:100%!important;height:auto!important;max-width:none!important;margin:0!important}
+html body footer.sb-shared-footer .footer-copy{font:inherit!important;color:inherit!important;max-width:none!important;margin:0 0 4px!important}
+html body footer.sb-shared-footer .footer-title{font:600 .79rem/1.4 Inter,Arial,sans-serif!important;letter-spacing:.06em!important;text-transform:uppercase!important;color:#102e46!important;margin:0 0 12px!important;padding:0!important}
+html body footer.sb-shared-footer .footer-links{display:flex!important;flex-direction:column!important;gap:7px!important;margin:0!important;padding:0!important}
+html body footer.sb-shared-footer a{display:block!important;font:400 .875rem/1.55 Inter,Arial,sans-serif!important;color:#213142!important;text-decoration:none!important;overflow-wrap:anywhere!important;margin:0!important;padding:0!important}
+html body footer.sb-shared-footer a:hover{text-decoration:underline!important;text-underline-offset:3px}
+html body footer.sb-shared-footer a:focus-visible{outline:2px solid #163b61!important;outline-offset:3px}
+html body footer.sb-shared-footer .sb-footer-verification{margin-top:12px!important;display:block!important}
+html body footer.sb-shared-footer .sb-psychology-today-footer-seal{display:flex!important;flex-direction:column!important;align-items:flex-start!important;justify-content:flex-start!important;gap:4px!important;min-height:0!important;max-width:100%!important}
+html body footer.sb-shared-footer .sb-pt-caption{font-size:.75rem!important}
+html body footer.sb-shared-footer>.footer-bottom{display:block!important;border:0!important;border-top:1px solid #d8cfc3!important;margin-top:26px!important;padding:16px 0 0!important;text-align:left!important}
+html body footer.sb-shared-footer .footer-small{font:400 .78rem/1.55 Inter,Arial,sans-serif!important;color:#435262!important}
+@media(max-width:1000px){html body footer.sb-shared-footer>.footer-grid{grid-template-columns:minmax(0,1fr) minmax(0,1fr)!important;gap:26px 24px!important}}
+@media(max-width:700px){html body footer.site-footer.sb-shared-footer{padding:28px 0 20px!important}html body footer.sb-shared-footer>.footer-grid,html body footer.sb-shared-footer>.footer-bottom{width:calc(100% - 40px)!important}html body footer.sb-shared-footer>.footer-grid{gap:24px 16px!important}html body footer.sb-shared-footer .sb-footer-brand{grid-column:1/-1}html body footer.sb-shared-footer .sb-footer-wordmark{width:183px!important}html body footer.sb-shared-footer .sb-footer-column:last-child{grid-column:1/-1}html body footer.sb-shared-footer>.footer-bottom{margin-top:22px!important}}
