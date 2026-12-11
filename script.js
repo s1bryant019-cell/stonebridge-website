@@ -430,7 +430,8 @@
     }
     var script = document.createElement('script');
     script.id = 'stonebridge-script-core';
-    script.src = document.body && document.body.hasAttribute('data-professional-hub')
+    script.src = document.body && document.body.classList.contains('fees-page')
+      ? 'script-core.js?v=20261210fees101' : document.body && document.body.hasAttribute('data-professional-hub')
       ? 'script-core.js?v=20261208navphase2-hubphase3' : 'script-core.js?v=20261208navphase2';
     script.async = false;
     if (typeof onReady === 'function') {

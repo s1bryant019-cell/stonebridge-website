@@ -25,11 +25,14 @@ test("homepage restores the original composition with a concise appointment-firs
   }
 });
 
-test("fees explainer retains cost disclosure but exactly one insurance jump link",()=>{
+test("fees opening links to insurance directory before cost disclosure",()=>{
   const html=read("fees-insurance.html");
   const intro=html.split('<section class="fees-cost-explainer"')[1].split("</section>")[0];
-  assert.equal((intro.match(/href="#payment-options"/g)||[]).length,1);
-  assert.match(intro,/>Review Accepted Insurance<\/a>/);
+  assert.equal((intro.match(/href="#payment-options"/g)||[]).length,0);
+  const opening=html.split('class="fees-hero sb-standard-hero insurance-opening"')[1].split("</section>")[0];
+  assert.equal((opening.match(/href="#payment-options"/g)||[]).length,1);
+  assert.ok(html.indexOf('id="payment-options"')<html.indexOf('<section class="fees-cost-explainer"'));
+  assert.match(opening,/>See accepted insurance<\/a>/);
   assert.doesNotMatch(intro,/>View Accepted Insurance and Fees<\/a>/);
   for (const phrase of ["deductible","copay","coinsurance","out-of-pocket","plan"])assert.ok(intro.includes(phrase));
   assert.match(html,/id="payment-options"/);

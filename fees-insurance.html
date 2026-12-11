@@ -1591,29 +1591,104 @@ body.fees-page .fee-table th:last-child{text-align:right!important}
  body.fees-page .fee-table{min-width:19rem!important}
 }
 </style>
+  <style id="insurance-first-directory">
+/* Use the established Phase 8B split hero, paper palette, editorial typography,
+   full-width photograph and aligned content rail. Only compact the opening enough
+   to make the directory immediately discoverable on a phone. */
+html body.fees-page[data-static-hero-system][data-sb8-editorial] main .insurance-opening.sb-standard-hero .fees-hero-copy.sb-standard-hero-copy{min-height:0!important;padding:clamp(38px,5vw,74px) clamp(25px,3vw,48px) clamp(38px,5vw,74px) max(32px,calc((100vw - 1180px)/2))!important}
+html body.fees-page[data-static-hero-system][data-sb8-editorial] main .insurance-opening.sb-standard-hero .fees-hero-copy.sb-standard-hero-copy>h1{font:500 clamp(2.8rem,4.6vw,4.65rem)/1.04 'EB Garamond',Georgia,serif!important;letter-spacing:-.025em!important;margin:10px 0 12px!important}
+html body.fees-page[data-static-hero-system][data-sb8-editorial] main .insurance-opening.sb-standard-hero .fees-hero-copy.sb-standard-hero-copy>p{margin:10px 0 0!important;font-size:1.0625rem!important;line-height:1.6!important}
+body.fees-page .insurance-opening .fees-hero-actions{margin-top:24px!important;gap:12px!important}
+body.fees-page .insurance-opening .fees-hero-actions>a[href="#payment-options"]{background:var(--sb8-navy)!important;color:var(--sb8-paper)!important;border:1px solid var(--sb8-navy)!important}
+body.fees-page .insurance-opening .fees-hero-actions>a[href="#fee-schedule"]{background:transparent!important;color:var(--sb8-navy)!important;border:1px solid var(--sb8-navy)!important}
+body.fees-page .insurance-opening .fees-hero-actions>a:hover{outline:2px solid var(--sb8-accent);outline-offset:2px}
+body.fees-page .insurance-directory{padding:clamp(32px,4.2vw,62px) 0;background:var(--sb8-paper);border-bottom:1px solid var(--sb8-line);scroll-margin-top:100px}
+body.fees-page #fee-schedule{scroll-margin-top:100px}
+body.fees-page .insurance-directory .insurance-heading{margin:0 0 24px}
+body.fees-page .insurance-directory .insurance-heading .fees-label{color:var(--sb8-accent)}
+body.fees-page .insurance-directory h2{margin:10px 0 0;color:var(--sb8-navy);font:500 clamp(2rem,3.1vw,3.15rem)/1.12 'EB Garamond',Georgia,serif;letter-spacing:-.02em}
+body.fees-page .insurance-plans{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));column-gap:clamp(24px,4vw,56px);row-gap:0;list-style:none;margin:0;padding:0}
+body.fees-page .insurance-plans li{min-width:0;display:grid;grid-template-columns:minmax(0,158px) minmax(0,1fr);gap:20px;align-items:start;padding:20px 0;border:0;border-top:1px solid var(--sb8-line);border-radius:0;box-shadow:none;background:transparent}
+body.fees-page .insurance-mark{min-width:0;min-height:76px;display:flex;align-items:center;justify-content:center;background:#fff;padding:10px 12px;box-sizing:border-box}
+body.fees-page .insurance-mark img{display:block;width:100%;height:56px;max-width:100%;object-fit:contain;object-position:center}
+body.fees-page [data-insurer="optum"] .insurance-mark img{height:76px}
+body.fees-page .insurance-plan-copy{min-width:0;overflow-wrap:anywhere;padding:4px 0}
+body.fees-page .insurance-plan-copy strong{display:block;color:var(--sb8-navy);font:500 clamp(1.45rem,1.8vw,1.85rem)/1.12 'EB Garamond',Georgia,serif;letter-spacing:-.015em}
+body.fees-page .insurance-plan-copy span{display:block;margin-top:7px;font-size:.94rem;line-height:1.58;color:#435262}
+body.fees-page .insurance-exclusion{font-weight:600}
+body.fees-page .insurance-coverage-note{border-top:1px solid var(--sb8-line);max-width:none;padding-top:20px;margin:0 0 16px;font-size:.94rem;line-height:1.65;color:#435262}
+body.fees-page .insurance-actions{display:flex;align-items:center;flex-wrap:wrap;gap:12px}
+body.fees-page .insurance-actions .btn{min-height:48px;border-radius:2px;background:var(--sb8-navy);border:1px solid var(--sb8-navy);color:var(--sb8-paper);box-shadow:none}
+body.fees-page .insurance-actions .btn:hover{outline:2px solid var(--sb8-accent);outline-offset:2px}
+@media(max-width:1000px){
+html body.fees-page[data-static-hero-system][data-sb8-editorial] main .insurance-opening.sb-standard-hero .fees-hero-copy.sb-standard-hero-copy{padding:36px 28px!important}
+html body.fees-page[data-static-hero-system][data-sb8-editorial] main .insurance-opening.sb-standard-hero .fees-hero-copy.sb-standard-hero-copy>h1{font-size:clamp(2.5rem,5.3vw,3.6rem)!important}
+body.fees-page .insurance-plans li{grid-template-columns:minmax(0,120px) minmax(0,1fr);gap:16px}
+}
+@media(max-width:760px){
+body.fees-page .insurance-plans{grid-template-columns:minmax(0,1fr)}
+body.fees-page .insurance-plans li{grid-template-columns:minmax(0,122px) minmax(0,1fr);gap:16px;padding:15px 0}
+body.fees-page .insurance-plan-copy strong{font-size:1.45rem}
+}
+@media(max-width:700px){
+html body.fees-page[data-static-hero-system][data-sb8-editorial] main .insurance-opening.sb-standard-hero .fees-hero-copy.sb-standard-hero-copy{padding:24px 20px 22px!important}
+html body.fees-page[data-static-hero-system][data-sb8-editorial] main .insurance-opening.sb-standard-hero .fees-hero-copy.sb-standard-hero-copy>h1{font-size:clamp(2.65rem,10vw,3.5rem)!important;margin:8px 0 8px!important}
+html body.fees-page[data-static-hero-system][data-sb8-editorial] main .insurance-opening.sb-standard-hero .fees-hero-copy.sb-standard-hero-copy>p{font-size:1rem!important;margin:6px 0 0!important}
+html body.fees-page[data-static-hero-system][data-sb8-editorial] main .insurance-opening.sb-standard-hero .fees-hero-media.sb-standard-hero-media{height:clamp(140px,40vw,230px)!important}
+body.fees-page .insurance-opening .fees-hero-rule{margin-bottom:12px!important}
+body.fees-page .insurance-opening .fees-hero-actions{margin-top:16px!important;flex-direction:row!important;align-items:stretch;gap:8px!important}
+body.fees-page .insurance-opening .fees-hero-actions>a{flex:1 1 140px!important;width:auto!important;min-height:48px!important;padding:8px 10px!important;white-space:normal!important;text-align:center}
+body.fees-page .insurance-directory{padding:24px 0 32px}
+body.fees-page .insurance-directory .insurance-heading{margin-bottom:16px}
+body.fees-page .insurance-directory .fees-shell{width:calc(100% - 40px)!important}
+body.fees-page .insurance-mark{padding:8px;min-height:68px}
+body.fees-page .insurance-mark img{height:52px}
+body.fees-page [data-insurer="optum"] .insurance-mark img{height:68px}
+}
+@media(max-width:350px){body.fees-page .insurance-plans li{grid-template-columns:minmax(0,92px) minmax(0,1fr);gap:12px}body.fees-page .insurance-opening .fees-hero-actions>a{flex-basis:120px!important}}
+</style>
 </head>
 
 <body class="fees-page" data-static-hero-system="true" data-sb8-editorial="true">
   <a class="skip-link" href="#main-content">Skip to main content</a>
 
-  <header class="sb8-header header" data-sb8-navigation="true"><div class="header-inner"><a class="brand" href="/" aria-label="Stonebridge home"><img src="/stonebridge-header-logo.png" alt="Stonebridge Psychological Group" width="310" height="62" decoding="async"></a><nav class="desktop-nav" aria-label="Primary navigation"><details class="nav-group"><summary>Care<span class="chevron" aria-hidden="true"></span></summary><div class="dropdown"><a href="/services.html">Clinical services</a><a href="/new-clients">New clients</a><a href="/fees-insurance.html">Fees &amp; insurance</a><a href="/contact.html#inquiry-form">Free consultation</a></div></details><details class="nav-group"><summary>Clinicians<span class="chevron" aria-hidden="true"></span></summary><div class="dropdown"><a href="/team.html#clinicians">Meet our clinicians</a><a href="/team-founder.html">Dr. Stephen W. Bryant</a><a href="/team-jasmine-wilson.html">Jasmine Wilson, LPC</a></div></details><details class="nav-group"><summary>Professionals<span class="chevron" aria-hidden="true"></span></summary><div class="dropdown"><a href="/for-clinicians.html">Professional services</a><a href="/forensic.html">Forensic services</a></div></details><details class="nav-group"><summary>Practice<span class="chevron" aria-hidden="true"></span></summary><div class="dropdown"><a href="/about.html">About Stonebridge</a><a href="/careers.html">Careers</a><a href="/privacy-information.html">Privacy &amp; information use</a></div></details><a href="/portal.html" class="portal">Client Portal</a></nav><div class="header-action"><a href="https://www.therapyportal.com/p/stonebridge60634/appointments/availability/" class="button" rel="noreferrer">Request an Appointment</a></div><details class="compact"><summary><span>Menu</span><span class="menu-mark" aria-hidden="true"><i></i><i></i></span></summary><nav aria-label="Compact navigation"><details class="nav-group"><summary>Care<span class="chevron" aria-hidden="true"></span></summary><div class="dropdown"><a href="/services.html">Clinical services</a><a href="/new-clients">New clients</a><a href="/fees-insurance.html">Fees &amp; insurance</a><a href="/contact.html#inquiry-form">Free consultation</a></div></details><details class="nav-group"><summary>Clinicians<span class="chevron" aria-hidden="true"></span></summary><div class="dropdown"><a href="/team.html#clinicians">Meet our clinicians</a><a href="/team-founder.html">Dr. Stephen W. Bryant</a><a href="/team-jasmine-wilson.html">Jasmine Wilson, LPC</a></div></details><details class="nav-group"><summary>Professionals<span class="chevron" aria-hidden="true"></span></summary><div class="dropdown"><a href="/for-clinicians.html">Professional services</a><a href="/forensic.html">Forensic services</a></div></details><details class="nav-group"><summary>Practice<span class="chevron" aria-hidden="true"></span></summary><div class="dropdown"><a href="/about.html">About Stonebridge</a><a href="/careers.html">Careers</a><a href="/privacy-information.html">Privacy &amp; information use</a></div></details><a href="/portal.html" class="portal">Client Portal</a><a href="https://www.therapyportal.com/p/stonebridge60634/appointments/availability/" class="button" rel="noreferrer">Request an Appointment</a></nav></details></div></header>
+  <header class="sb8-header header" data-sb8-navigation="true"><div class="header-inner"><a class="brand" href="/" aria-label="Stonebridge home"><img src="/stonebridge-header-logo.png" alt="Stonebridge Psychological Group" width="310" height="62" decoding="async"></a><nav class="desktop-nav" aria-label="Primary navigation"><details class="nav-group"><summary>Care<span class="chevron" aria-hidden="true"></span></summary><div class="dropdown"><a href="/services.html">Clinical services</a><a href="/new-clients">New clients</a><a href="/fees-insurance.html">Fees &amp; insurance</a><a href="/contact.html#inquiry-form">Free consultation</a></div></details><details class="nav-group"><summary>Clinicians<span class="chevron" aria-hidden="true"></span></summary><div class="dropdown"><a href="/team.html#clinicians">Meet our team</a></div></details><details class="nav-group"><summary>Professionals<span class="chevron" aria-hidden="true"></span></summary><div class="dropdown"><a href="/for-clinicians.html">Professional services</a><a href="/forensic.html">Forensic services</a></div></details><details class="nav-group"><summary>Practice<span class="chevron" aria-hidden="true"></span></summary><div class="dropdown"><a href="/about.html">About Stonebridge</a><a href="/careers.html">Careers</a><a href="/privacy-information.html">Privacy &amp; information use</a></div></details><a href="/portal.html" class="portal">Client Portal</a></nav><div class="header-action"><a href="https://www.therapyportal.com/p/stonebridge60634/appointments/availability/" class="button" rel="noreferrer">Request an Appointment</a></div><details class="compact"><summary><span>Menu</span><span class="menu-mark" aria-hidden="true"><i></i><i></i></span></summary><nav aria-label="Compact navigation"><details class="nav-group"><summary>Care<span class="chevron" aria-hidden="true"></span></summary><div class="dropdown"><a href="/services.html">Clinical services</a><a href="/new-clients">New clients</a><a href="/fees-insurance.html">Fees &amp; insurance</a><a href="/contact.html#inquiry-form">Free consultation</a></div></details><details class="nav-group"><summary>Clinicians<span class="chevron" aria-hidden="true"></span></summary><div class="dropdown"><a href="/team.html#clinicians">Meet our team</a></div></details><details class="nav-group"><summary>Professionals<span class="chevron" aria-hidden="true"></span></summary><div class="dropdown"><a href="/for-clinicians.html">Professional services</a><a href="/forensic.html">Forensic services</a></div></details><details class="nav-group"><summary>Practice<span class="chevron" aria-hidden="true"></span></summary><div class="dropdown"><a href="/about.html">About Stonebridge</a><a href="/careers.html">Careers</a><a href="/privacy-information.html">Privacy &amp; information use</a></div></details><a href="/portal.html" class="portal">Client Portal</a><a href="https://www.therapyportal.com/p/stonebridge60634/appointments/availability/" class="button" rel="noreferrer">Request an Appointment</a></nav></details></div></header>
 
   <main id="main-content">
-    <section class="fees-hero sb-standard-hero">
+    <section class="fees-hero sb-standard-hero insurance-opening">
       <div class="fees-hero-copy sb-standard-hero-copy">
         <div class="fees-hero-rule"></div>
         <div class="fees-kicker">Fees &amp; Insurance</div>
-        <h1>Understand costs<br class="fees-hero-line-break"> before care begins.</h1>
-        <p>We review insurance, private-pay fees, and estimated out-of-pocket costs with you.</p>
+        <h1>Which insurance do you accept?</h1>
+        <p>Find your insurer below and see which plans Stonebridge accepts.</p>
         <div class="fees-hero-actions">
-          <a class="btn btn-secondary" href="#payment-options">Payment Options</a>
-          <a class="btn btn-primary" href="#fee-schedule">View Fee Schedule</a>
+          <a class="btn btn-primary" href="#payment-options">See accepted insurance</a>
+          <a class="btn btn-secondary" href="#fee-schedule">View fee schedule</a>
         </div>
       </div>
 
       <figure class="fees-hero-media sb-standard-hero-media">
         <picture class="sb-responsive-image" style="display:contents"><source type="image/webp" srcset="fees-hero-960.webp 960w, fees-hero-1600.webp 1600w, fees-hero-2048.webp 2048w" sizes="(max-width:700px) 100vw, 51vw"><img alt="Stone bridge reflected in calm water" decoding="async" fetchpriority="high" height="1152" src="about-bridge-hero.png" width="2048"/></picture>
       </figure>
+    </section>
+
+    <section id="payment-options" class="insurance-directory" aria-labelledby="insurance-title">
+      <div class="fees-shell">
+        <div class="insurance-heading">
+          <div class="fees-label">Payment and insurance</div>
+          <h2 id="insurance-title">Insurance we accept</h2>
+        </div>
+        <ul class="insurance-plans" role="list">
+          <li data-insurer="aetna"><div class="insurance-mark"><img src="/assets/insurance/aetna.png" alt="" width="2400" height="475" loading="eager" decoding="async"></div><div class="insurance-plan-copy"><strong>Aetna</strong></div></li>
+          <li data-insurer="bcbsil"><div class="insurance-mark"><img src="/assets/insurance/bcbsil.svg" alt="" width="276" height="39" loading="eager" decoding="async"></div><div class="insurance-plan-copy"><strong>Blue Cross Blue Shield of Illinois</strong><span>Blue Choice, Blue High Performance, Medicare Advantage, and PPO.</span><span class="insurance-exclusion">Blue Cross Community Health Plans (BCCHP) is not currently in-network.</span></div></li>
+          <li data-insurer="unitedhealthcare"><div class="insurance-mark"><img src="/assets/insurance/unitedhealthcare.svg" alt="" width="326" height="99" loading="eager" decoding="async"></div><div class="insurance-plan-copy"><strong>UnitedHealthcare</strong><span>Commercial plans</span></div></li>
+          <li data-insurer="optum"><div class="insurance-mark"><img src="/assets/insurance/optum.png" alt="" width="1080" height="1080" loading="eager" decoding="async"></div><div class="insurance-plan-copy"><strong>Optum</strong><span>Commercial plans</span></div></li>
+          <li data-insurer="illinois-medicaid"><div class="insurance-mark"><img src="/assets/insurance/illinois-medicaid.png" alt="" width="281" height="75" loading="eager" decoding="async"></div><div class="insurance-plan-copy"><strong>Illinois Medicaid</strong><span>Fee-for-service (FFS)</span></div></li>
+          <li data-insurer="guidehealth"><div class="insurance-mark"><img src="/assets/insurance/guidehealth.png" alt="" width="585" height="120" loading="eager" decoding="async"></div><div class="insurance-plan-copy"><strong>Guidehealth Behavioral Health Network</strong><span>Advocate Medical Group West (Site 099)</span></div></li>
+        </ul>
+        <p class="insurance-coverage-note">Coverage depends on your specific plan and the service you receive. Stonebridge verifies eligibility before billing. Verification does not guarantee payment.</p>
+        <div class="insurance-actions"><a class="btn btn-primary" href="/contact.html#inquiry-form">Ask about my plan</a></div>
+      </div>
     </section>
 
     <section class="sb-utility-strip sb-utility-strip--beige" aria-label="Page information">
@@ -1623,44 +1698,13 @@ body.fees-page .fee-table th:last-child{text-align:right!important}
         <span class="sb-utility-strip__item">Private pay + out-of-network options</span>
       </div>
     </section>
+
     <section class="fees-cost-explainer" aria-labelledby="fees-cost-explainer-title">
       <div class="fees-shell">
         <h2 id="fees-cost-explainer-title">What Will Therapy Cost?</h2>
-        <p>Insurance participation varies by clinician and plan. Your out-of-pocket cost may depend on your plan’s deductible, copay, coinsurance, and covered services. Review accepted insurance below and ask Stonebridge about anticipated costs before scheduling.</p>
-        <a href="#payment-options">Review Accepted Insurance</a>
-      </div>
-    </section>
-
-
-    <section class="fees-section" id="payment-options">
-      <div class="fees-shell fees-relational-layout">
-        <div class="fees-relational-intro">
-          <div class="fees-label">Payment and insurance</div>
-          <h2>Insurance and payment options.</h2>
-        </div>
-
-        <div class="fees-payment-list">
-          <article class="fees-payment-row">
-            <h3>Currently accepted insurance</h3>
-            <div class="fees-payment-copy">
-              <p><strong>Aetna</strong></p>
-              <p><strong>Blue Cross Blue Shield of Illinois</strong><br>Blue Choice, Blue High Performance, Medicare Advantage, and PPO</p>
-              <p><strong>UnitedHealthcare</strong> (Commercial)</p>
-              <p><strong>Optum</strong> (Commercial)</p>
-              <p><strong>Illinois Medicaid FFS</strong></p>
-              <p><strong>Guidehealth Behavioral Health Network - Advocate Medical Group West (Site 099)</strong></p>
-              <p class="fees-small-note">Participation varies by clinician, service, and specific plan. Stonebridge verifies eligibility before billing, but verification does not guarantee payment. For new individual psychotherapy inquiries with Jasmine Wilson, LPC, our current insurance focus is BCBS Illinois, subject to verification of the specific plan, clinician participation and coverage. Other listed practice networks are not a statement of Jasmine’s confirmed participation. Blue Cross Community Health Plans (BCCHP) is separate from BCBSIL participation; its status is listed in the <a href="#pending-insurance-networks">networks not currently active section</a> below.</p>
-            </div>
-          </article>
-
-
-
-          <article class="fees-payment-row">
-            <h3>Private pay and out-of-network benefits</h3>
-            <p>Private-pay clients are generally responsible for the standard fee. Limited reduced-fee arrangements may depend on clinician availability, service type, and practice capacity. Out-of-network reimbursement depends on your plan. <a href="contact.html#inquiry-form">Ask about payment options</a> before scheduling.</p>
-          </article>
-
-        </div>
+        <p>Your out-of-pocket cost may depend on your plan’s deductible, copay, coinsurance, and covered services.</p>
+        <h3>Private pay and out-of-network benefits</h3>
+        <p>Private-pay clients are generally responsible for the standard fee. Limited reduced-fee arrangements may depend on service type, availability, and practice capacity. Out-of-network reimbursement depends on your plan. <a href="contact.html#inquiry-form">Ask about payment options</a> before scheduling.</p>
       </div>
     </section>
 
@@ -1731,7 +1775,7 @@ body.fees-page .fee-table th:last-child{text-align:right!important}
                 <li>TRICARE West</li>
                 <li>Duly Health and Care</li>
               </ul>
-              <p class="fees-pending-status"><strong>Not currently active or billable as in-network.</strong> Credentialing or contracting does not guarantee future participation or an effective date. Status may vary by clinician, service, and plan. <a href="contact.html#inquiry-form">Ask about your coverage options</a> before scheduling.</p>
+              <p class="fees-pending-status"><strong>Not currently active or billable as in-network.</strong> Credentialing or contracting does not guarantee future participation or an effective date. Status may vary by service and specific plan. <a href="contact.html#inquiry-form">Ask about your coverage options</a> before scheduling.</p>
             </div>
           </article>
         </div>
@@ -1798,8 +1842,7 @@ body.fees-page .fee-table th:last-child{text-align:right!important}
         <div class="footer-title" role="heading" aria-level="2">Practice</div>
         <div class="footer-links">
           <a href="about.html">About</a>
-          <a href="team.html">Clinicians</a>
-          <a href="team-founder.html">Founder</a>
+          <a href="team.html">Meet our team</a>
           <a href="for-clinicians.html">Professional Services</a>
           <a href="forensic.html">Forensic Services</a>
           <a href="careers.html">Careers</a>
@@ -1816,13 +1859,7 @@ body.fees-page .fee-table th:last-child{text-align:right!important}
           <a href="https://www.facebook.com/profile.php?id=61590354182651" target="_blank" rel="noopener noreferrer" aria-label="Stonebridge Psychological Group on Facebook">Facebook</a>
         </div>
       </div>
-      <div class="footer-logo-right sb-pt-seal-static">
-        <!-- Psychology Today: official small neutral verified seal for Dr. Stephen W. Bryant -->
-        <div class="sb-psychology-today-footer-seal">
-          <a href="https://www.psychologytoday.com/profile/1052502" class="sx-verified-seal" aria-label="View Dr. Stephen W. Bryant's verified Psychology Today profile"></a>
-          <script type="text/javascript" src="https://member.psychologytoday.com/verified-seal.js" data-badge="13" data-id="1052502" data-code="aHR0cHM6Ly93d3cucHN5Y2hvbG9neXRvZGF5LmNvbS9hcGkvdmVyaWZpZWQtc2VhbC9zZWFscy8xMy9wcm9maWxlLzEwNTI1MDI/Y2FsbGJhY2s9c3hjYWxsYmFjaw=="></script>
-          <a href="https://www.psychologytoday.com/profile/1052502" class="sb-pt-caption">Verified by Psychology Today</a>
-        </div></div>
+      
     </div>
 
     <div class="container footer-bottom">
@@ -1893,7 +1930,7 @@ body.fees-page .fee-table th:last-child{text-align:right!important}
   else initServicesDropdown();
 })();
 </script>
-<script src="script.js?v=20261209phase8b1"></script>
+<script src="script.js?v=20261210fees101"></script>
   <script src="/phase8b-navigation.js?v=20261209b1"></script>
 </body>
 </html>

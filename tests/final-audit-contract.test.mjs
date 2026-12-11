@@ -11,7 +11,7 @@ test("every HTML page loads the current sticky-visibility script with targeted c
   assert.ok(paths.length >= 24);
   for (const path of paths) {
     const found = read(path).match(/src="script\.js\?v=([^"]+)"/g) ?? [];
-    const version = read(path).includes('data-sb8-navigation="true"') ? "20261209phase8b1" : path === "professional-education-speaking.html" ? "20261208navphase2-educationphase5e" : path === "academic-scholarly-review.html" ? "20261208navphase2-scholarlyphase5d" : path === "individual-clinical-consultation.html" ? "20261208navphase2-consultationphase5c" : path === "external-clinical-supervision.html" ? "20261208navphase2-supervisionphase5b" : path === "assessment-report-support.html" ? "20261208navphase2-reportphase5a" : path === "for-clinicians.html" ? "20261208navphase2-hubphase3" : ["couples-therapy.html","family-therapy.html","parent-support.html"].includes(path) ? "20261208navphase2-availabilityphase4" : "20261208navphase2";
+    const version = path === "fees-insurance.html" ? "20261210fees101" : read(path).includes('data-sb8-navigation="true"') ? "20261209phase8b1" : path === "professional-education-speaking.html" ? "20261208navphase2-educationphase5e" : path === "academic-scholarly-review.html" ? "20261208navphase2-scholarlyphase5d" : path === "individual-clinical-consultation.html" ? "20261208navphase2-consultationphase5c" : path === "external-clinical-supervision.html" ? "20261208navphase2-supervisionphase5b" : path === "assessment-report-support.html" ? "20261208navphase2-reportphase5a" : path === "for-clinicians.html" ? "20261208navphase2-hubphase3" : ["couples-therapy.html","family-therapy.html","parent-support.html"].includes(path) ? "20261208navphase2-availabilityphase4" : "20261208navphase2";
     assert.deepEqual(found, ['src="script.js?v=' + version + '"'], path);
     assert.ok(read(path).includes('<main'), path + " main present");
   }
@@ -36,14 +36,17 @@ test("available individual therapy and about pages retain the optional consultat
   assert.match(read("group-therapy.html"), /contact\.html\?service=teen-group#inquiry-form/);
 });
 
-test("fees introduction describes clinician/plan eligibility and lists the confirmed networks", () => {
+test("fees introduction preserves plan eligibility and six practice-level confirmed networks", () => {
   const fees = read("fees-insurance.html");
-  assert.match(fees, /Insurance participation varies by clinician and plan\./);
+  assert.match(fees, /Coverage depends on your specific plan and the service you receive\. Stonebridge verifies eligibility before billing\. Verification does not guarantee payment\./);
+  assert.doesNotMatch(fees, /Jasmine Wilson|Stephen W\. Bryant|team-founder\.html|team-jasmine-wilson\.html|1052502/i);
+  assert.match(fees, /Blue Cross Community Health Plans \(BCCHP\) is not currently in-network\./);
+  assert.equal((fees.match(/<li data-insurer=/g)||[]).length,6);
   assert.match(fees, /out-of-pocket cost may depend on your plan’s deductible, copay, coinsurance, and covered services\./);
-  assert.match(fees, /href="#payment-options">Review Accepted Insurance<\/a>/);
+  assert.match(fees, /href="#payment-options">See accepted insurance<\/a>/);
   assert.doesNotMatch(fees, /<span class="sb-utility-strip__item">Aetna \+ BCBSIL<\/span>/);
-  for(const name of ["Aetna", "Blue Cross Blue Shield of Illinois", "Blue Choice", "Blue High Performance", "Medicare Advantage", "PPO", "UnitedHealthcare", "Optum", "Illinois Medicaid FFS", "Guidehealth Behavioral Health Network - Advocate Medical Group West (Site 099)"]) {
-    const active = fees.slice(fees.indexOf("<h3>Currently accepted insurance</h3>"), fees.indexOf("<h3>Private pay and out-of-network benefits</h3>"));
+  for(const name of ["Aetna", "Blue Cross Blue Shield of Illinois", "Blue Choice", "Blue High Performance", "Medicare Advantage", "PPO", "UnitedHealthcare", "Optum", "Illinois Medicaid", "Fee-for-service (FFS)", "Guidehealth Behavioral Health Network", "Advocate Medical Group West (Site 099)"]) {
+    const active = fees.slice(fees.indexOf('<h2 id="insurance-title">Insurance we accept</h2>'), fees.indexOf("<h3>Private pay and out-of-network benefits</h3>"));
     assert.ok(active.includes(name), name);
   }
   assert.match(fees, /Not currently active or billable as in-network/);
