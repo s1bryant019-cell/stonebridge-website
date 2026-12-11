@@ -21,7 +21,8 @@ test("team and paid patient entry pages use psychologist credential without addi
   const team = file("team.html");
   assert.match(team, /<h2[^>]*>Dr\. Stephen W\. Bryant<\/h2>/);assert.match(team,/PsyD, LCPC, CCTP-I/);
   assert.match(team, /Founder &amp; Clinical Director/);assert.match(team,/Licensed Clinical Psychologist/);
-  assert.match(team, /Clinical &amp; Forensic Psychology/);
+  assert.match(team, /Clinical &amp; Forensic Psychologist/);
+  assert.doesNotMatch(team, /Clinical &amp; Forensic Psychology</);
   assert.doesNotMatch(team, /Clinical Psychology · Forensic Psychology · Forensic Assessment/);
   for (const page of ["adolescent-therapy-illinois.html", "trauma-therapy-illinois.html", "bcbs-therapy-illinois.html"]) {
     const html = file(page);
