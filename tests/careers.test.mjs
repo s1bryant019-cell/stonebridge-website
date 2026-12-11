@@ -23,7 +23,7 @@ test('shared navigation and footer preserve Careers, with static fallback and ne
   const h=read(page),nav=h.match(/<nav\b[^>]*class=["'][^"']*\bmenu\b[^"']*["'][^>]*>[\s\S]*?<\/nav>/i)?.[0],foot=h.match(/<footer\b[^>]*>[\s\S]*?<\/footer>/i)?.[0];
   if(grouped(h)){const ns=groupNavs(h);assert.equal(ns.length,2,page);for(const n of ns)assert.ok(n.includes('href="/careers.html"'),page+' static grouped nav');}else assert.ok(nav?.includes('href="careers.html"'),page+' static nav');
   assert.ok(foot?.includes('href="careers.html"'),page+' static footer');
-  assert.match(h,grouped(h)?/script\.js\?v=20261209phase8b1/:/script\.js\?v=20261208navphase2/,page);
+  assert.match(h,page==='fees-insurance.html'?/script\.js\?v=20261210fees101/:grouped(h)?/script\.js\?v=20261209phase8b1/:/script\.js\?v=20261208navphase2/,page);
  }
  const js=read('script.js'),core=read('script-core.js');
  assert.ok(js.includes("navLink('careers.html','Careers','careers',active)"));
