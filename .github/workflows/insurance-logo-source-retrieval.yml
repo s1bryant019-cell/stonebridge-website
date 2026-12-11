@@ -12,7 +12,7 @@ jobs:
     steps:
       - uses: actions/checkout@v4
         with:
-          ref: 718840770a0a6baab8b49f69ed7d0c1078d4af66
+          ref: 8239be77cd368ab4d9f701aacf41f04ffb5d4198
       - uses: actions/setup-node@v4
         with:
           node-version: 22
@@ -61,7 +61,7 @@ jobs:
             check(await clinicians.locator('a').innerText()==='Meet our team',width+' team label');
             await page.screenshot({path:'fees-insurance-proof/'+width+'-menu.png',animations:'disabled'});
             await page.keyboard.press('Escape');if(width<=1200)await page.keyboard.press('Escape');
-            for(const [name,target] of [['See accepted insurance','payment-options'],['View fee schedule','fee-schedule'],['Don’t see your insurer? View networks pending participation.','pending-insurance-networks']]){
+            for(const [name,target] of [['See accepted insurance','payment-options'],['View fee schedule','fee-schedule'],['View pending networks','pending-insurance-networks']]){
               await page.getByRole('link',{name,exact:true}).click();
               await page.waitForTimeout(300);
               const observed=await page.evaluate(t=>({hash:location.hash,y:document.getElementById(t).getBoundingClientRect().top,header:document.querySelector('header').getBoundingClientRect().bottom}),target);
@@ -81,7 +81,27 @@ jobs:
             check(legibility.bcbsil.visibleWidth>=(width<=480?200:120),width+' BCBS legibility');
             check(legibility.optum.visibleWidth>=95&&legibility.optum.visibleHeight>=22,width+' Optum legibility');
             check(Object.values(legibility).every(x=>x.copyWidth+1>=x.copyScrollWidth&&x.wordBreak==='normal'&&x.overflowWrap==='normal'),width+' no mid-word breaks or overflow');
-            if(width<=1000)check(await page.locator('.insurance-plans').evaluate(e=>getComputedStyle(e).gridTemplateColumns.split(' ').length===1),width+' single column directory');
+            const structure=await page.evaluate(()=>{const rect=e=>{const r=e.getBoundingClientRect();return {x:r.x,y:r.y,w:r.width,h:r.height,bottom:r.bottom}};const list=document.querySelector('.insurance-plans');const items=[...list.children].map(e=>({id:e.dataset.insurer,box:rect(e),mark:rect(e.querySelector('.insurance-mark')),copy:rect(e.querySelector('.insurance-plan-copy')),background:getComputedStyle(e.querySelector('.insurance-mark')).backgroundColor,border:getComputedStyle(e).borderTopWidth,overflow:e.querySelector('.insurance-plan-copy').scrollWidth>e.querySelector('.insurance-plan-copy').clientWidth+1}));const actions=[...document.querySelectorAll('.fees-hero-actions a')].map(e=>({text:e.innerText,...rect(e),padding:getComputedStyle(e).padding,borderRadius:getComputedStyle(e).borderRadius,background:getComputedStyle(e).backgroundColor}));return {columns:getComputedStyle(list).columnCount,items,actions,contact:!!document.querySelector('.insurance-contact .insurance-actions')&&!!document.querySelector('.insurance-contact .insurance-coverage-note'),privatePay:document.querySelector('.fees-cost-explainer').innerText.includes('Private pay + out-of-network options'),strip:!!document.querySelector('main > .sb-utility-strip'),namedLabels:[...document.querySelectorAll('[aria-label],[title],[alt]')].filter(e=>/Jasmine Wilson|Stephen W\\. Bryant/i.test([e.getAttribute('aria-label'),e.getAttribute('title'),e.getAttribute('alt')].join(' '))).length}});
+            results.push({width,structure});
+            check(structure.items.every(e=>!e.overflow&&e.background==='rgba(0, 0, 0, 0)'&&e.border==='1px'),width+' transparent uniform logo holders and no word overflow');
+            check(structure.contact&&structure.privatePay&&!structure.strip&&!structure.namedLabels,width+' grouped contact and cost status, practice-level labels');
+            if(width<=1100){check(structure.columns==='1',width+' single column directory');check(structure.items.every((e,i)=>i===0||e.box.y>=structure.items[i-1].box.bottom-1),width+' preserved source reading order')}
+            if(width<=480)check(structure.items.every(e=>e.copy.y>=e.mark.bottom-1&&Math.abs(e.copy.x-e.mark.x)<=1),width+' all six logos above copy');
+            if(width>480)check(structure.items.every(e=>e.copy.x>=e.mark.x+e.mark.w-1),width+' all six logos left of copy');
+            if(width===1440){const [a,b,c,d,e,f]=structure.items;check(structure.columns==='2'&&a.box.x===b.box.x&&b.box.x===c.box.x&&d.box.x===e.box.x&&e.box.x===f.box.x&&d.box.x>a.box.x+100, width+' two independent source-order columns');check(Math.abs(a.box.y-d.box.y)<=1&&Math.abs(b.box.y-a.box.bottom)<=1&&Math.abs(c.box.y-b.box.bottom)<=1&&Math.abs(e.box.y-d.box.bottom)<=1&&Math.abs(f.box.y-e.box.bottom)<=1,width+' no shared grid row gap')}
+            if(width<=700){const [a,b]=structure.actions;check(a.text==='See accepted insurance'&&b.text==='View fee schedule'&&Math.abs(a.x-b.x)<=1&&Math.abs(a.w-b.w)<=1&&a.w>=width-42&&Math.abs(a.h-b.h)<=1&&b.y>=a.bottom+8,width+' stacked full width hero buttons')}
+            if(width===390||width===1440){
+              const comparisons=[];
+              for(const route of ['services.html','new-clients.html']){
+                const ref=await context.newPage();await ref.goto('http://127.0.0.1:4173/'+route,{waitUntil:'networkidle'});await ref.evaluate(()=>document.fonts.ready);
+                const data=await ref.evaluate(()=>{const hero=document.querySelector('.sb-standard-hero');const rect=e=>{const r=e.getBoundingClientRect();return {x:r.x,y:r.y,w:r.width,h:r.height,bottom:r.bottom}};return {heroBackground:getComputedStyle(hero).backgroundColor,headingColor:getComputedStyle(hero.querySelector('h1')).color,headingFont:getComputedStyle(hero.querySelector('h1')).fontFamily,actions:[...hero.querySelectorAll('a.btn')].map(e=>({text:e.innerText,...rect(e),padding:getComputedStyle(e).padding,borderRadius:getComputedStyle(e).borderRadius}))}});
+                comparisons.push({route,...data});await ref.screenshot({path:'fees-insurance-proof/'+width+'-'+route.replace('.html','')+'-opening.png',animations:'disabled'});await ref.close();
+              }
+              const own=await page.evaluate(()=>{const hero=document.querySelector('.sb-standard-hero');return {heroBackground:getComputedStyle(hero).backgroundColor,headingColor:getComputedStyle(hero.querySelector('h1')).color,headingFont:getComputedStyle(hero.querySelector('h1')).fontFamily}});
+              results.push({width,comparison:{fees:{...own,actions:structure.actions},references:comparisons}});
+              check(comparisons.every(c=>c.heroBackground===own.heroBackground&&c.headingColor===own.headingColor&&c.headingFont===own.headingFont),width+' reference hero palette and typography');
+              if(width===390){const a=structure.actions[0],n=comparisons.find(c=>c.route==='new-clients.html').actions[0];check(Math.abs(a.h-n.h)<=2&&a.padding===n.padding&&a.borderRadius===n.borderRadius,width+' New Clients button sizing');check(comparisons.every(c=>Math.abs(c.actions[0].w-a.w)<=2),width+' reference mobile full width')}
+            }
             const axe=await new AxeBuilder({page}).withTags(['wcag2a','wcag2aa','wcag21a','wcag21aa']).analyze();check(!axe.violations.length,width+' axe '+JSON.stringify(axe.violations.map(v=>v.id)));
             await page.route('**/assets/insurance/**',r=>r.abort());await page.reload({waitUntil:'networkidle'});check(await page.locator('.insurance-plan-copy strong').count()===6,width+' readable names without images');await context.close();
           }
