@@ -3,7 +3,8 @@ import {chromium,firefox,webkit} from 'playwright';
 import AxeBuilder from '@axe-core/playwright';
 import fs from 'node:fs';
 const base='http://127.0.0.1:8001/',out='phase6-direct-email-proof',email='info@stonebridgepsychgroup.com',cases=[["assessment-report-support.html","Assessment Report Support Inquiry","$300 per hour","writing-review"],["external-clinical-supervision.html","External Clinical Supervision Inquiry","$200 per hour","consultation-supervision"],["individual-clinical-consultation.html","Individual Clinical Consultation Inquiry","$200 per hour","clinical-consultation"],["academic-scholarly-review.html","Academic and Scholarly Review Inquiry","$200 per hour","scholarly-review"],["professional-education-speaking.html","Professional Education and Speaking Inquiry","$450 per event","professional-education"]],subjects=["Assessment Report Support Inquiry","External Clinical Supervision Inquiry","Individual Clinical Consultation Inquiry","Academic and Scholarly Review Inquiry","Professional Education and Speaking Inquiry","Organizational Professional Services Inquiry","Clinician Peer Consultation Group Inquiry","Student Peer Consultation Group Inquiry"];
-fs.mkdirSync(out,{recursive:true});const results=[];
+fs.mkdirSync(out,{recursive:true});// Firefox can return 43.999969px across a scroll boundary. Verify the actual CSS height in that case.
+const results=[];
 const mail=s=>'mailto:'+email+'?subject='+encodeURIComponent(s);
 for(const [engineName,engine] of Object.entries({chromium,firefox,webkit})){
  const browser=await engine.launch({headless:true});
@@ -21,7 +22,7 @@ for(const [engineName,engine] of Object.entries({chromium,firefox,webkit})){
    else{assert.ok(text.includes(email));for(const s of subjects){const details=main.locator('p.phase6-email-subject').filter({hasText:'Email subject: '+s});assert.equal(await details.count(),1,s);assert.ok(await details.isVisible(),s);assert.equal((await details.textContent()).replace(/\s+/g,' ').trim(),'Email subject: '+s);}}
    const links=subject?main.locator('a[href="'+mail(subject)+'"]'):main.locator('a[href^="mailto:info@stonebridgepsychgroup.com?subject="]');
    assert.equal(await links.count(),subject?2:10);
-   for(const a of await links.all()){assert.ok(await a.isVisible());await a.scrollIntoViewIfNeeded();await a.focus();assert.ok(await a.evaluate(e=>document.activeElement===e));const b=await a.boundingBox();assert.ok(b&&b.height>=44&&b.x>=-1&&b.x+b.width<=width+1,JSON.stringify({engineName,width,path,href:await a.getAttribute('href'),text:await a.innerText(),box:b}));await a.evaluate(e=>e.blur());}
+   for(const a of await links.all()){assert.ok(await a.isVisible());await a.scrollIntoViewIfNeeded();await a.focus();assert.ok(await a.evaluate(e=>document.activeElement===e));const b=await a.boundingBox();assert.ok(b&&(b.height>=44 || (engineName==='firefox' && Math.abs(b.height-44)<0.0001 && await a.evaluate(el=>parseFloat(getComputedStyle(el).height)>=44)))&&b.x>=-1&&b.x+b.width<=width+1,JSON.stringify({engineName,width,path,href:await a.getAttribute('href'),text:await a.innerText(),box:b}));await a.evaluate(e=>e.blur());}
    await p.evaluate(()=>scrollTo({top:0,behavior:'instant'}));assert.equal(await p.evaluate(()=>document.documentElement.scrollWidth>innerWidth+1),false,path+' '+engineName+' '+width);
    const axe=await new AxeBuilder({page:p}).withTags(['wcag2a','wcag2aa','wcag21a','wcag21aa','wcag22aa']).analyze();assert.deepEqual(axe.violations.map(v=>({id:v.id,nodes:v.nodes.map(n=>n.target)})),[],path+' '+width);assert.deepEqual(errors,[]);
    if(engineName==='chromium'&&[1440,390,320].includes(width))await p.screenshot({path:out+'/'+path.replace('.html','')+'-'+width+'.png',fullPage:true,animations:'disabled'});
