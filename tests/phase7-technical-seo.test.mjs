@@ -6,7 +6,7 @@ const attr=(tag,k)=>tag.match(new RegExp('\\b'+k+'=["\\x27]([^"\\x27]*)["\\x27]'
 const locs=[...read('sitemap.xml').matchAll(/<loc>([^<]+)<\/loc>/g)].map(m=>m[1]);
 const file=url=>url===root+'/'?'home-current.html':url.slice(root.length+1)+(url.endsWith('.html')?'':'.html');
 test('Phase 7 canonical inventory, social metadata and indexing eligibility',()=>{
- assert.equal(locs.length,28);assert.equal(new Set(locs).size,28);
+ assert.equal(locs.length,29);assert.equal(new Set(locs).size,29);
  const titles=new Set();
  for(const url of locs){
   const path=file(url),h=read(path).split('</head>')[0],tags=[...h.matchAll(/<(?:meta|link)\b[^>]*>/gi)].map(m=>m[0]);
@@ -20,7 +20,7 @@ test('Phase 7 canonical inventory, social metadata and indexing eligibility',()=
   const image=attr(one('property','og:image'),'content');assert.ok(image.startsWith(root+'/'));assert.ok(existsSync(new URL('../'+image.slice(root.length+1),import.meta.url)),path+' image');
   assert.equal(attr(one('name','twitter:image'),'content'),image);
  }
- assert.equal(readdirSync(new URL('../',import.meta.url)).filter(x=>x.endsWith('.html')).length,33);
+ assert.equal(readdirSync(new URL('../',import.meta.url)).filter(x=>x.endsWith('.html')).length,34);
  for(const path of ['assessment.html','forensic.html','fit-safety-check.html','psychotherapy.html']){assert.match(read(path),/name="robots" content="noindex/);assert.ok(!locs.includes(root+'/'+path));}
  assert.match(read('robots.txt'),/Sitemap: https:\/\/stonebridgepsychgroup\.com\/sitemap\.xml/);
 });
