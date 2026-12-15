@@ -30,3 +30,8 @@ html body footer.sb-shared-footer .sb-footer-verification{justify-self:start}
 html body footer.sb-shared-footer .footer-links a,html body footer.sb-shared-footer>.footer-bottom>a,html body footer.sb-shared-footer .sb-pt-caption{display:flex!important;align-items:center;min-height:36px}
 html body footer.sb-shared-footer .footer-links{gap:2px!important}
 }
+/* Allow for the Education & Training link without increasing desktop footer height beyond 280px. */
+@media(min-width:1001px){
+  html body footer.site-footer.sb-shared-footer{padding-block:20px 10px!important}
+  html body footer.sb-shared-footer>.footer-bottom{margin-top:13px!important;padding-top:10px!important}
+}
