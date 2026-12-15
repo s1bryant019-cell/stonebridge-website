@@ -60,6 +60,25 @@ try{
      await Promise.all(images.map(img=>Promise.race([img.decode().catch(()=>null),new Promise(r=>setTimeout(r,1800))])));
    });
    await sleep(150);
+   const footerCheck=await page.evaluate(()=>{
+     const f=document.querySelector('footer.sb-shared-footer');
+     if(!f)return null;
+     const grid=f.querySelector('.footer-grid'),bottom=f.querySelector('.footer-bottom');
+     const visible=el=>Boolean(el && el.getClientRects().length);
+     const profile=[...f.querySelectorAll('a[href*="psychologytoday.com/profile"]')].filter(visible);
+     const issues=[];
+     if(profile.length!==(f.dataset.sbFooter==='practice-only'?0:1))issues.push('profile links');
+     if(!visible(bottom.querySelector('a[href="privacy-information.html"]')))issues.push('privacy');
+     if(parseFloat(getComputedStyle(grid).borderBottomWidth)||!parseFloat(getComputedStyle(bottom).borderTopWidth))issues.push('divider');
+     if(f.scrollWidth>f.clientWidth+1||[...f.querySelectorAll('a')].some(a=>visible(a)&&a.scrollWidth>a.clientWidth+2))issues.push('overflow');
+     const height=Math.round(f.getBoundingClientRect().height);
+     if(innerWidth>=1200 && height>280)issues.push('desktop height');
+     return {height,profile:profile[0]?.className,issues};
+   });
+   if(footerCheck){
+     if(['careers.html','home-current.html','fees-insurance.html'].includes(file)||footerCheck.issues.length)console.log('Footer check',file,width,JSON.stringify(footerCheck));
+     if(footerCheck.issues.length)errors.push('Footer '+footerCheck.issues.join(', '));
+   }
    const metric=await page.evaluate(()=>{
      const sectionNames=[['hero','.home-hero'],['recognition','.home-recognition'],['services','.home-services'],['clinicians','.home-clinicians'],['perspective','.home-perspective'],['getting-started','.home-start-steps'],['final','.home-final'],['header','header'],['footer','footer']];
      const styleInfo=el=>{if(!el)return null;const s=getComputedStyle(el),r=el.getBoundingClientRect();return {text:el.textContent?.trim().replace(/\s+/g,' ').slice(0,180),color:s.color,backgroundColor:s.backgroundColor,backgroundImage:s.backgroundImage.slice(0,160),fontSize:s.fontSize,fontFamily:s.fontFamily,lineHeight:s.lineHeight,display:s.display,visibility:s.visibility,opacity:s.opacity,outlineStyle:s.outlineStyle,outlineWidth:s.outlineWidth,rect:{x:r.x,y:r.y,w:r.width,h:r.height}}};
