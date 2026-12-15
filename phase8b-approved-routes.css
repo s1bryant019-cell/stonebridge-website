@@ -50,14 +50,18 @@ body.home[data-sb8-approved] .care-section .section-heading{margin-bottom:12px}
 body.home[data-sb8-approved] .sb8-recognition{margin-bottom:10px}
 body.home[data-sb8-approved] .care-section .sb8-recognition summary{min-height:45px;padding-block:9px}
 /* Gallery geometry, content, artwork and card spacing intentionally unchanged. */
-body.home[data-sb8-approved] .sb8-perspective{padding-block:clamp(38px,4.8vw,70px)}
-body.home[data-sb8-approved] .sb8-perspective blockquote{width:100%;max-width:none;font-size:clamp(2.05rem,3.4vw,3.55rem);line-height:1.18;text-wrap:balance}
-body.home[data-sb8-approved] .home-closing .split{width:100%;max-width:1000px;margin-inline:auto}
+body.home[data-sb8-approved] .sb8-perspective{padding-block:clamp(24px,2.8vw,38px)}
+body.home[data-sb8-approved] .sb8-perspective blockquote{width:100%;max-width:none;font-size:clamp(1.8rem,3vw,2.625rem);line-height:1.18;text-wrap:balance}
+body.home[data-sb8-approved] .sb8-perspective .eyebrow,body.home[data-sb8-approved] .home-closing .eyebrow{margin-bottom:9px}
+body.home[data-sb8-approved] .home-closing{padding-block:clamp(26px,3vw,40px) clamp(16px,1.6vw,24px)}
+body.home[data-sb8-approved] .home-closing .actions{margin-top:16px}
+body.home[data-sb8-approved] .home-closing .split{width:100%;max-width:var(--max);margin-inline:auto}
 body.home[data-sb8-approved] .home-closing .split>div:first-child{width:100%;max-width:780px;margin-inline:auto;text-align:center}
-body.home[data-sb8-approved] .home-closing .split>div:first-child h2{max-width:none;margin-inline:auto;text-align:center}
-body.home[data-sb8-approved] .home-closing .closing-details{width:100%;max-width:100%;margin-inline:auto;padding-inline:0;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px 32px}
+body.home[data-sb8-approved] .home-closing .split>div:first-child h2{max-width:none;margin-bottom:8px;margin-inline:auto;text-align:center}
+body.home[data-sb8-approved] .home-closing .closing-details{width:100%;max-width:100%;margin:20px auto 0;padding:14px 0 0;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px 32px}
 body.home[data-sb8-approved] .home-closing .closing-details>p{max-width:none;margin:0;text-align:left}
 body.home[data-sb8-approved] .home-closing .closing-details .disclosure{grid-column:1/-1}
+body.home[data-sb8-approved] .home-closing .disclosure summary{padding-block:7px}
 /* One authentic clinician portrait and a properly proportioned copy block; no decorative filler. */
 body.home[data-sb8-approved] .portrait-a .jasmine-spread,
 body.team[data-sb8-approved] .jasmine-spread{grid-template-columns:minmax(0,.76fr) minmax(0,1.24fr);max-width:1000px;margin-inline:auto;gap:clamp(26px,5vw,74px);align-items:center}

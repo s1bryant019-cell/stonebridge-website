@@ -16,7 +16,9 @@ test('LCPC opportunity has owner-approved details and an active Indeed applicati
 });
 test('future pathways are separate from current recruitment and not advertised as open',()=>{
  const h=read('careers.html');const s=h.split('id="future-opportunities"')[1].split('</section>')[0];
- for(const expected of ['Independently licensed clinical practice','Clinical supervision and mentorship','Psychological assessment and testing','Doctoral practicum training','Postdoctoral clinical training','not currently open positions or confirmed training placements'])assert.ok(s.includes(expected),expected);
+ assert.doesNotMatch(s,/doctoral practicum training/i);
+ assert.ok(h.includes('2027–2028 doctoral therapy practicum and ACEPT application dates'));
+ for(const expected of ['Independently licensed clinical practice','Clinical supervision and mentorship','Psychological assessment and testing','Postdoctoral clinical training','not currently open positions or confirmed training placements'])assert.ok(s.includes(expected),expected);
 });
 test('shared navigation and footer preserve Careers, with static fallback and new cache version',()=>{
  for(const page of pages){

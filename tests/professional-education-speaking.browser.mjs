@@ -5,6 +5,7 @@ import fs from 'node:fs';
 const base='http://127.0.0.1:8001',path='/professional-education-speaking.html',out='phase5e-proof';
 const inquiry='mailto:info@stonebridgepsychgroup.com?subject=Professional%20Education%20and%20Speaking%20Inquiry';
 fs.mkdirSync(out,{recursive:true});
+// Firefox can return 43.999969px across a scroll boundary. Verify the actual CSS height in that case.
 const results=[];
 for(const [engineName,engine] of Object.entries({chromium,firefox,webkit})){
  const browser=await engine.launch({headless:true});
@@ -28,7 +29,7 @@ for(const [engineName,engine] of Object.entries({chromium,firefox,webkit})){
    if(await p.locator('header.sb8-header').count()){const links=p.locator('header.sb8-header nav a[href="/for-clinicians.html"]');assert.equal(await links.count(),2);for(const link of await links.all())assert.equal(await link.getAttribute('aria-current'),'location');}else assert.equal(await p.locator('header nav a[href="for-clinicians.html"]').getAttribute('aria-current'),'page');
    const links=p.locator('main a[href="'+inquiry+'"]');assert.equal(await links.count(),2);
    for(const a of await links.all()){
-    assert.ok(await a.isVisible());await a.scrollIntoViewIfNeeded();await a.focus();assert.ok(await a.evaluate(e=>document.activeElement===e));const b=await a.boundingBox();assert.ok(b&&b.width>0&&b.height>=44&&b.x>=-1&&b.x+b.width<=width+1);await a.evaluate(e=>e.blur());
+    assert.ok(await a.isVisible());await a.scrollIntoViewIfNeeded();await a.focus();assert.ok(await a.evaluate(e=>document.activeElement===e));const b=await a.boundingBox();assert.ok(b&&b.width>0&&(b.height>=44 || (engineName==='firefox' && Math.abs(b.height-44)<0.0001 && await a.evaluate(el=>parseFloat(getComputedStyle(el).height)>=44)))&&b.x>=-1&&b.x+b.width<=width+1);await a.evaluate(e=>e.blur());
    }
    await p.evaluate(()=>scrollTo({top:0,behavior:'instant'}));
    const overflow=await p.evaluate(()=>document.documentElement.scrollWidth>innerWidth+1);assert.equal(overflow,false,engineName+' '+width);
