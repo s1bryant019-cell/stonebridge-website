@@ -60,6 +60,26 @@ try{
      await Promise.all(images.map(img=>Promise.race([img.decode().catch(()=>null),new Promise(r=>setTimeout(r,1800))])));
    });
    await sleep(150);
+   if(file==='home-current.html'){
+     const closing=await page.evaluate(()=>{
+       const quote=document.querySelector('.sb8-perspective'),section=document.querySelector('.home-closing');
+       const details=section.querySelector('details'),summary=details.querySelector('summary');
+       const height=el=>Math.round(el.getBoundingClientRect().height);
+       const result={quote:height(quote),closing:height(section),issues:[]};
+       if(innerWidth>=1440 && (result.quote>280 || result.closing>420))result.issues.push('excess height');
+       for(const el of [quote,section,summary,...section.querySelectorAll('.actions a')]){
+         if(el.scrollWidth>el.clientWidth+1)result.issues.push('overflow');
+       }
+       if(height(summary)<44||[...section.querySelectorAll('.actions a')].some(a=>height(a)<44))result.issues.push('tap size');
+       summary.click();
+       if(!details.open||!height(details.querySelector('.detail-body')))result.issues.push('expand');
+       summary.click();
+       if(details.open)result.issues.push('collapse');
+       return result;
+     });
+     console.log('Homepage spacing',width,JSON.stringify(closing));
+     if(closing.issues.length)errors.push('Homepage closing: '+closing.issues.join(', '));
+   }
    const footerCheck=await page.evaluate(()=>{
      const f=document.querySelector('footer.sb-shared-footer');
      if(!f)return null;
