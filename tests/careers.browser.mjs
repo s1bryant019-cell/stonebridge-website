@@ -18,6 +18,17 @@ for(const [name,engine] of Object.entries({chromium,firefox,webkit})){
    await page.locator('header.sb8-header,header .menu a[href="careers.html"]').first().waitFor({state:'attached'});
    await page.waitForFunction(()=>document.querySelector('footer a[href="careers.html"]') && document.getElementById('stonebridge-script-core'));
    await page.evaluate(()=>document.fonts.ready);
+   const heading=await page.locator('#current-opening .team-intro h2').evaluate(el=>({
+    lines:Math.round(el.getBoundingClientRect().height/parseFloat(getComputedStyle(el).lineHeight)),
+    width:el.getBoundingClientRect().width,
+    available:el.closest('.team-shell').getBoundingClientRect().width,
+    overflow:el.scrollWidth>el.clientWidth+1
+   }));
+   assert.equal(heading.overflow,false,name+' recruitment heading overflow at '+width);
+   if(width>=1080){
+    assert.ok(heading.width>=heading.available-2,name+' narrow recruitment heading at '+width);
+    assert.ok(heading.lines<=2,name+' recruitment heading wraps to '+heading.lines+' lines at '+width);
+   }
    const role=page.locator('.careers-position');
    assert.equal(await role.count(),1);
    const apply=role.getByRole('link',{name:'View Full Position & Apply on Indeed'});
