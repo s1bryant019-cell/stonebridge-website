@@ -76,7 +76,7 @@ try{
      return {height,profile:profile[0]?.className,issues};
    });
    if(footerCheck){
-     if(file==='careers.html'||footerCheck.issues.length)console.log('Footer check',file,width,JSON.stringify(footerCheck));
+     if(['careers.html','home-current.html','fees-insurance.html'].includes(file)||footerCheck.issues.length)console.log('Footer check',file,width,JSON.stringify(footerCheck));
      if(footerCheck.issues.length)errors.push('Footer '+footerCheck.issues.join(', '));
    }
    const metric=await page.evaluate(()=>{
