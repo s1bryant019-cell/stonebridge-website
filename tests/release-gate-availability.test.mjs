@@ -23,7 +23,7 @@ test("adolescent Group Therapy remains explicitly interest-gathering",()=>{
   assert.doesNotMatch(group, /The Lobby (?:is )?(?:actively enrolling|open for enrollment)/i);
 });
 
-test("professional student group follows the January 2027 schedule",()=>{
+test("student peer group lists the approved January 2027 schedule",()=>{
   const professionals=read("for-clinicians.html");
   assert.match(professionals, /Student Peer Consultation Group/);
   assert.match(professionals, /third Thursday of each month from 9:00 to 10:00 AM CT/);
