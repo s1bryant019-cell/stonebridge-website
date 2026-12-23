@@ -4,6 +4,17 @@
   var form=document.getElementById("consultation-request-form");
   if(!form) return;
 
+  // Accept only the approved clinician preference; do not include it in advertising measurement.
+  var preferredClinicianParam=new URLSearchParams(window.location.search).get("clinician");
+  if(preferredClinicianParam==="jasmine"){
+    var clinicianSelect=document.getElementById("consultation-clinician");
+    if(clinicianSelect && Array.from(clinicianSelect.options).some(function(option){return option.value==="Jasmine Wilson, LPC";})){
+      clinicianSelect.value="Jasmine Wilson, LPC";
+      var optionalFields=clinicianSelect.closest("details");
+      if(optionalFields) optionalFields.open=true;
+    }
+  }
+
   // Preserve only this approved, non-clinical inquiry context.
   var service=new URLSearchParams(window.location.search).get("service")==="teen-group" ? "teen-group" : "";
   var serviceInput=document.getElementById("consultation-service");
