@@ -78,9 +78,16 @@
     return ['couples-therapy.html', 'family-therapy.html', 'parent-support.html'].indexOf(page) !== -1;
   }
 
+  // The two patient-acquisition pages use consultation-led access.
+  function isConsultationLandingPage(page) {
+    return ['trauma-therapy-illinois.html', 'trauma-therapy-illinois', 'adolescent-therapy-illinois.html', 'adolescent-therapy-illinois'].indexOf(page) !== -1 ||
+      Boolean(document.body && document.body.matches('.paid-search-page.paid-search-trauma, .paid-search-page.paid-search-adolescent'));
+  }
+
   function configureHeaderAccess(header) {
     if (!header) return;
     var page = pageName();
+    if (isConsultationLandingPage(page)) return; // Retain the attributed consultation link in the page markup.
     // Founder and professional pages use their own context-appropriate paths.
     var contextualOnly = [
       'contact.html', 'assessment.html', 'forensic.html',
@@ -611,11 +618,15 @@
     var cta = document.createElement('a');
     cta.className = 'sb-mobile-consultation-cta';
     cta.href = 'https://www.therapyportal.com/p/stonebridge60634/appointments/availability/';
+    var consultationLanding = isConsultationLandingPage(page);
+    var consultationLink = consultationLanding && document.querySelector('.paid-hero a[data-landing-consultation]');
+    if (consultationLink) cta.href = consultationLink.href;
+    else if (consultationLanding) cta.href = 'contact.html#inquiry-form';
     if (page === 'team-founder.html') cta.href = 'team.html#clinicians';
     var availabilityInquiry = isAvailabilityInquiryPage(page);
     if (availabilityInquiry) cta.href = 'contact.html#inquiry-form';
-    if (page !== 'team-founder.html' && !availabilityInquiry) cta.rel = 'noreferrer';
-    cta.textContent = page === 'team-founder.html' ? 'Explore Care at Stonebridge' : availabilityInquiry ? 'Inquire About Availability' : 'Request an Appointment';
+    if (page !== 'team-founder.html' && !availabilityInquiry && !consultationLanding) cta.rel = 'noreferrer';
+    cta.textContent = consultationLanding ? 'Request a free consultation' : page === 'team-founder.html' ? 'Explore Care at Stonebridge' : availabilityInquiry ? 'Inquire About Availability' : 'Request an Appointment';
     cta.setAttribute('aria-label', cta.textContent);
     // Never forward advertising identifiers or healthcare information to TherapyPortal.
     document.body.appendChild(cta);
