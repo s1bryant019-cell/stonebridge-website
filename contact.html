@@ -1621,7 +1621,7 @@ body.contact-page #inquiry-form{scroll-margin-top:103px}
             <div class="contact-form-head">
               <div class="form-eyebrow">Consultation request</div>
               <h2 id="consultation-request-title">Request a brief introductory conversation.</h2>
-              <p>Send Stonebridge your contact information and we’ll follow up to discuss clinician fit, preferences, availability and next steps. This is not an appointment request or waitlist. Please do not include clinical details here.</p>
+              <p>Both psychotherapy caseloads are currently full. You can still contact Stonebridge with general questions about care, fees or insurance. This is not an appointment request or waitlist. Please do not include clinical details here.</p>
               <p class="contact-required-note"><span><span aria-hidden="true">*</span> Required</span></p>
             </div>
 
@@ -1666,16 +1666,7 @@ body.contact-page #inquiry-form{scroll-margin-top:103px}
                     </select>
                   </div>
 
-                  <div class="contact-field">
-                    <label class="field-label-row" for="consultation-clinician">
-                      <span>Clinician preference</span>
-                      <span class="field-optional">Optional</span>
-                    </label>
-                    <select id="consultation-clinician" name="preferredClinician">
-                      <option value="">No preference — help me determine fit</option>
-                      <option value="Jasmine Wilson, LPC">Jasmine Wilson, LPC</option>
-                    </select>
-                  </div>
+                  <input type="hidden" id="consultation-clinician" name="preferredClinician" value="">
 
                   <div class="contact-field contact-field-full contact-field-availability">
                     <label class="field-label-row" for="consultation-availability">
@@ -1827,8 +1818,8 @@ body.contact-page #inquiry-form{scroll-margin-top:103px}
     })();
   </script>
 
-  <script src="script.js?v=20261209phase8b1"></script>
-  <script src="consultation-request.js?v=20261223clinician1"></script>
+  <script src="script.js?v=20261228practice"></script>
+  <script src="consultation-request.js?v=20261228practice"></script>
 
   <script src="/phase8b-navigation.js?v=20261209b1"></script>
 </body>
