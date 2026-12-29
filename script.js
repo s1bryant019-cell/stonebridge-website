@@ -51,7 +51,7 @@
       navLink('careers.html','Careers','careers',active),
       navLink('portal.html','Portal','portal',active),
       '      </nav>',
-      '      <div class="header-cta"><a class="btn btn-primary" href="https://www.therapyportal.com/p/stonebridge60634/appointments/availability/" rel="noreferrer">Request an Appointment</a></div>',
+      '      <div class="header-cta"><a class="btn btn-primary" href="/contact.html#inquiry-form" rel="noreferrer">Request a Consultation</a></div>',
       '    </div>',
       '  </div>',
       '</header>'
@@ -91,7 +91,7 @@
       return;
     }
     var group = page === 'group-therapy.html';
-    var founder = page === 'team-founder.html';
+    var founder = page === 'team-founder.html' || page === 'team-jasmine-wilson.html';
     var reportSupport = page === 'assessment-report-support.html';
     var externalSupervision = page === 'external-clinical-supervision.html';
     var individualConsultation = page === 'individual-clinical-consultation.html';
@@ -100,8 +100,8 @@
     var professional = page === 'for-clinicians.html' || reportSupport || externalSupervision || individualConsultation || scholarlyReview || educationSpeaking;
     var availabilityInquiry = isAvailabilityInquiryPage(page);
     header.querySelectorAll('.header-cta a, .home-header-cta a').forEach(function (link) {
-      link.textContent = educationSpeaking ? 'Request a Presentation or Workshop' : scholarlyReview ? 'Request Scholarly Review' : individualConsultation ? 'Request Clinical Consultation' : externalSupervision ? 'Inquire About External Supervision' : professional ? 'Professional Services Inquiry' : founder ? 'Explore Care at Stonebridge' : group ? 'Request a Group Consultation' : availabilityInquiry ? 'Inquire About Availability' : 'Request an Appointment';
-      link.href = educationSpeaking ? 'mailto:info@stonebridgepsychgroup.com?subject=Professional%20Education%20and%20Speaking%20Inquiry' : scholarlyReview ? 'mailto:info@stonebridgepsychgroup.com?subject=Academic%20and%20Scholarly%20Review%20Inquiry' : individualConsultation ? 'mailto:info@stonebridgepsychgroup.com?subject=Individual%20Clinical%20Consultation%20Inquiry' : externalSupervision ? 'mailto:info@stonebridgepsychgroup.com?subject=External%20Clinical%20Supervision%20Inquiry' : reportSupport ? 'mailto:info@stonebridgepsychgroup.com?subject=Assessment%20Report%20Support%20Inquiry' : professional ? 'mailto:info@stonebridgepsychgroup.com?subject=Professional%20Services%20Inquiry' : founder ? 'team.html#clinicians' : group ? 'contact.html?service=teen-group#inquiry-form' : availabilityInquiry ? 'contact.html#inquiry-form' : 'https://www.therapyportal.com/p/stonebridge60634/appointments/availability/';
+      link.textContent = educationSpeaking ? 'Request a Presentation or Workshop' : scholarlyReview ? 'Request Scholarly Review' : individualConsultation ? 'Request Clinical Consultation' : externalSupervision ? 'Inquire About External Supervision' : professional ? 'Professional Services Inquiry' : founder ? 'Explore Care at Stonebridge' : group ? 'Request a Group Consultation' : availabilityInquiry ? 'Inquire About Availability' : 'Request a Consultation';
+      link.href = educationSpeaking ? 'mailto:info@stonebridgepsychgroup.com?subject=Professional%20Education%20and%20Speaking%20Inquiry' : scholarlyReview ? 'mailto:info@stonebridgepsychgroup.com?subject=Academic%20and%20Scholarly%20Review%20Inquiry' : individualConsultation ? 'mailto:info@stonebridgepsychgroup.com?subject=Individual%20Clinical%20Consultation%20Inquiry' : externalSupervision ? 'mailto:info@stonebridgepsychgroup.com?subject=External%20Clinical%20Supervision%20Inquiry' : reportSupport ? 'mailto:info@stonebridgepsychgroup.com?subject=Assessment%20Report%20Support%20Inquiry' : professional ? 'mailto:info@stonebridgepsychgroup.com?subject=Professional%20Services%20Inquiry' : founder ? 'team.html#clinicians' : group ? 'contact.html?service=teen-group#inquiry-form' : availabilityInquiry ? 'contact.html#inquiry-form' : '/contact.html#inquiry-form';
       if (!group && !founder && !professional && !availabilityInquiry) link.setAttribute('rel', 'noreferrer');
       else link.removeAttribute('rel');
       link.removeAttribute('data-new-client-link');
@@ -610,12 +610,13 @@
     if (eligible.indexOf(page) === -1 || document.querySelector('.sb-mobile-consultation-cta')) return;
     var cta = document.createElement('a');
     cta.className = 'sb-mobile-consultation-cta';
-    cta.href = 'https://www.therapyportal.com/p/stonebridge60634/appointments/availability/';
-    if (page === 'team-founder.html') cta.href = 'team.html#clinicians';
+    var fullProfile = page === 'team-founder.html' || page === 'team-jasmine-wilson.html';
+    cta.href = '/contact.html#inquiry-form';
+    if (fullProfile) cta.href = 'team.html#clinicians';
     var availabilityInquiry = isAvailabilityInquiryPage(page);
     if (availabilityInquiry) cta.href = 'contact.html#inquiry-form';
-    if (page !== 'team-founder.html' && !availabilityInquiry) cta.rel = 'noreferrer';
-    cta.textContent = page === 'team-founder.html' ? 'Explore Care at Stonebridge' : availabilityInquiry ? 'Inquire About Availability' : 'Request an Appointment';
+    if (!fullProfile && !availabilityInquiry) cta.rel = 'noreferrer';
+    cta.textContent = fullProfile ? 'Explore Care at Stonebridge' : availabilityInquiry ? 'Inquire About Availability' : 'Request a Consultation';
     cta.setAttribute('aria-label', cta.textContent);
     // Never forward advertising identifiers or healthcare information to TherapyPortal.
     document.body.appendChild(cta);
